@@ -66,11 +66,11 @@ describe("load balancing shared project machines", () => {
   });
 });
 const repositoryIdentity = {
-  canonicalKey: "github.com/quantron/qcode",
+  canonicalKey: "github.com/t3tools/t3code",
   locator: {
     source: "git-remote" as const,
     remoteName: "upstream",
-    remoteUrl: "https://github.com/quantron/qcode.git",
+    remoteUrl: "https://github.com/t3tools/t3code.git",
   },
   provider: SourceControlProviderKind.make("github"),
   owner: "t3tools",
@@ -257,7 +257,7 @@ describe("buildProjectGroups", () => {
 
     const groups = buildProjectGroups({ projects, settings: settings("repository") });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.com/quantron/qcode",
+      "github.com/t3tools/t3code",
       "github.com/julius/t3code-fork",
     ]);
     expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);

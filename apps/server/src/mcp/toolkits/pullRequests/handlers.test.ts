@@ -72,7 +72,7 @@ const invocation = (
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.com/quantron/qcode",
+    canonicalKey: "github.com/t3tools/t3code",
     locator: {
       source: "git-remote",
       remoteName: "origin",
@@ -128,7 +128,7 @@ function makeLink(
     host: "github.com",
     repository: "t3tools/t3code",
     number,
-    url: `https://github.com/quantron/qcode/pull/${number}`,
+    url: `https://github.com/t3tools/t3code/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -460,7 +460,7 @@ describe("pull request toolkit handlers", () => {
           command.type === "thread.pull-request.link" ? "already linked" : null,
       });
       const result = yield* harness.call("link_pull_request", {
-        url: "https://github.com/quantron/qcode/pull/123",
+        url: "https://github.com/t3tools/t3code/pull/123",
       });
       expect(result.alreadyLinked).toBe(true);
     }),
@@ -486,7 +486,7 @@ describe("pull request toolkit handlers", () => {
         wasLinked: true,
       });
       const missing = yield* harness.call("unlink_pull_request", {
-        url: "https://github.com/quantron/qcode/pull/9",
+        url: "https://github.com/t3tools/t3code/pull/9",
       });
       expect(missing.wasLinked).toBe(false);
       expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -500,7 +500,7 @@ describe("pull request toolkit handlers", () => {
       const harness = yield* makeHarness({
         thread: makeThread([makeLink(1), { ...makeLink(2), source: "stack-dismissed" }]),
       });
-      const url = (number: number) => `https://github.com/quantron/qcode/pull/${number}`;
+      const url = (number: number) => `https://github.com/t3tools/t3code/pull/${number}`;
       const result = yield* harness.call("link_pull_requests", {
         urls: [url(1), url(2), url(3), url(3), "https://example.com/not-a-pr"],
       });
@@ -567,7 +567,7 @@ describe("pull request toolkit handlers", () => {
         host: "github.com",
         repository: "t3tools/t3code",
         number: 3,
-        url: "https://github.com/quantron/qcode/pull/3",
+        url: "https://github.com/t3tools/t3code/pull/3",
         source: "agent",
         watching: false,
         state: "open",
@@ -669,7 +669,7 @@ describe("source control tools", () => {
       projectId: PROJECT_ID,
       repository: "t3tools/t3code",
       number: 42,
-      url: "https://github.com/quantron/qcode/pull/42",
+      url: "https://github.com/t3tools/t3code/pull/42",
     },
   };
   const detail = {
@@ -1063,7 +1063,7 @@ describe("source control tools", () => {
             ).pipe(
               Effect.as({
                 status: "created" as const,
-                url: "https://github.com/quantron/qcode/pull/43",
+                url: "https://github.com/t3tools/t3code/pull/43",
                 number: 43,
                 baseBranch: "main",
                 headBranch: "tools",
@@ -1099,7 +1099,7 @@ describe("source control tools", () => {
             Effect.sync(() => opened.push(input.cwd)).pipe(
               Effect.as({
                 status: "created" as const,
-                url: "https://github.com/quantron/qcode/pull/43",
+                url: "https://github.com/t3tools/t3code/pull/43",
                 number: 43,
                 baseBranch: "main",
                 headBranch: "tools",
@@ -1130,7 +1130,7 @@ describe("source control tools", () => {
             Effect.sync(() => opened.push(input.cwd)).pipe(
               Effect.as({
                 status: "created" as const,
-                url: "https://github.com/quantron/qcode/pull/43",
+                url: "https://github.com/t3tools/t3code/pull/43",
                 number: 43,
                 baseBranch: "main",
                 headBranch: "tools",
@@ -1166,7 +1166,7 @@ describe("source control tools", () => {
   describe("pull_request_create and the repository's push hooks", () => {
     const opened = (title: string) => ({
       status: "created" as const,
-      url: "https://github.com/quantron/qcode/pull/43",
+      url: "https://github.com/t3tools/t3code/pull/43",
       number: 43,
       baseBranch: "main",
       headBranch: "tools",

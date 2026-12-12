@@ -964,7 +964,7 @@ const measurePullRequestUnrelatedRefreshRefetches = Effect.fn(
     repository: "t3tools/t3code",
     number,
     title: `PR #${number}`,
-    url: `https://github.com/quantron/qcode/pull/${number}`,
+    url: `https://github.com/t3tools/t3code/pull/${number}`,
     state: "open",
     headBranch: `feat/pr-${number}`,
     baseBranch: "main",

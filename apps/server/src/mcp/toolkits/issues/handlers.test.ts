@@ -61,7 +61,7 @@ const project: OrchestrationProjectShell = {
   defaultModelSelection: null,
   scripts: [],
   repositoryIdentity: {
-    canonicalKey: "github.com/quantron/qcode",
+    canonicalKey: "github.com/t3tools/t3code",
     locator: {
       source: "git-remote",
       remoteName: "origin",
