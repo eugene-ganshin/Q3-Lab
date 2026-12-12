@@ -14,7 +14,7 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
-const SCRATCH_ROOT = "/home/user/.t3/scratch";
+const SCRATCH_ROOT = "/home/user/.qcode/scratch";
 
 const state = vi.hoisted(() => ({
   workspaceRoot: "",
@@ -121,7 +121,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "t3_session",
+        sessionCookieName: "qcode_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -333,7 +333,7 @@ function Panel({
 }
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.t3/worktrees/prev";
+  const worktreePath = "/work/repo/.qcode/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",

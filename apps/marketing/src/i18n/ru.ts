@@ -2,14 +2,14 @@ import type { Messages } from "./en";
 
 export const ru: Messages = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code. Открытый пульт управления ИИ-агентами для программирования.",
+    defaultTitle: "Q Code",
+    defaultDescription: "Q Code. Открытый пульт управления ИИ-агентами для программирования.",
     socialImageAlt:
-      "T3 Code: открытый пульт управления ИИ-агентами для программирования. Claude Code, Codex, OpenCode, Grok Build, Muse Code и Antigravity.",
-    homeLabel: "Главная страница T3 Code",
+      "Q Code: открытый пульт управления ИИ-агентами для программирования. Claude Code, Codex, OpenCode, Grok Build, Muse Code и Antigravity.",
+    homeLabel: "Главная страница Q Code",
     docs: "Документация",
     download: "Скачать",
-    starsLabel: "Поставить звезду T3 Code на GitHub, звёзд: {stars}",
+    starsLabel: "Поставить звезду Q Code на GitHub, звёзд: {stars}",
     githubStars: "{stars} звёзд на GitHub",
     language: "Язык",
     mitLicensed: "Лицензия MIT",
@@ -20,8 +20,8 @@ export const ru: Messages = {
     security: "Безопасность",
   },
   home: {
-    title: "T3 Code | Открытый пульт управления ИИ-агентами для программирования",
-    description: "T3 Code. Открытый пульт управления ИИ-агентами для программирования.",
+    title: "Q Code | Открытый пульт управления ИИ-агентами для программирования",
+    description: "Q Code. Открытый пульт управления ИИ-агентами для программирования.",
     heroTitle: ["Открытый пульт", "управления", "ИИ-агентами для кода."],
     heroSub:
       "Управляйте Claude Code, Codex, Antigravity, OpenCode, Grok Build и Muse Code из одного окна. Пользуйтесь своей подпиской. Форкайте всё целиком.",
@@ -32,14 +32,14 @@ export const ru: Messages = {
     downloadForAndroid: "Скачать для Android",
     sourceLink: "Украдите наш код (легально)",
     alsoOnPhone: "Есть и для телефона:",
-    screenshotAlt: "T3 Code запускает субагентов Claude, Codex, Muse и Gemini в одном треде",
+    screenshotAlt: "Q Code запускает субагентов Claude, Codex, Muse и Gemini в одном треде",
     endorsementsTitle: "Более {users} разработчиков не против",
     endorsementsSub: "Некоторые даже написали об этом в X.",
     endorsementsLabel: "Отзывы разработчиков",
     readPost: "Читать пост {handle} в X",
     harnessTitle: "Со своей подпиской",
     harnessBody:
-      "T3 Code не перепродаёт токены. Подключайте Claude Code, Codex, Antigravity, OpenCode, Grok Build или Muse Code с учётными данными, которые у вас уже есть. Мы управляем агентами, тариф остаётся вашим.",
+      "Q Code не перепродаёт токены. Подключайте Claude Code, Codex, Antigravity, OpenCode, Grok Build или Muse Code с учётными данными, которые у вас уже есть. Мы управляем агентами, тариф остаётся вашим.",
     googleSignIn: "Вход через Google",
     harnessPoints: [
       "Никакой перепродажи ключей. Никаких лимитов.",
@@ -47,7 +47,7 @@ export const ru: Messages = {
       "Новые агенты каждую неделю.",
     ],
     gitVisualLabel:
-      "Схема работы с Git в T3 Code: просмотр диффа, коммит и пуш изменений, создание пул-реквеста.",
+      "Схема работы с Git в Q Code: просмотр диффа, коммит и пуш изменений, создание пул-реквеста.",
     prReady: "Готово",
     prCommits: "3 коммита",
     viewDiff: "Открыть дифф",
@@ -73,7 +73,7 @@ export const ru: Messages = {
     browseSource: "Исходный код",
     ctaTitle: "Ваши агенты заслуживают лучшего, чем терминал.",
     ctaSub:
-      "T3 Code бесплатный, открытый и быстрый. Установите его, подключите провайдера, которому уже платите, и агенты сразу возьмутся за дело.",
+      "Q Code бесплатный, открытый и быстрый. Установите его, подключите провайдера, которому уже платите, и агенты сразу возьмутся за дело.",
     otherPlatforms: "Другие платформы",
   },
   download: {

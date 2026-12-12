@@ -1304,7 +1304,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
 
         // The first try got as far as fetching its snapshot, then the app quit.
         const first = yield* handoff.pack({ cwd: laptop, handoffId: "retry", outDir });
-        const ref = "refs/t3code/handoff/retry/snapshot";
+        const ref = "refs/qcode/handoff/retry/snapshot";
         yield* sh(box, ["fetch", "--quiet", "--no-tags", first.bundlePath, `${ref}:${ref}`]);
         assert.equal(yield* sh(box, ["rev-parse", ref]), first.snapshot);
 

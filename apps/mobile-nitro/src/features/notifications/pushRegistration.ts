@@ -126,7 +126,7 @@ function isLiveActivitiesEnabled(): boolean {
 }
 
 function appUrlScheme(bundleId: string): string {
-  return bundleId.endsWith(".dev") ? "t3nitro-dev" : "t3nitro";
+  return bundleId.endsWith(".dev") ? "qcodenitro-dev" : "qcodenitro";
 }
 
 async function registerOnce(overrideLiveActivities?: boolean): Promise<void> {
@@ -384,7 +384,7 @@ export function armLiveActivityForLocalWork(input: {
       const nowIso = new Date().toISOString();
       const props = {
         text: agentActivityText(1, m),
-        title: "T3 Code",
+        title: "Q Code",
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
         updatedAt: nowIso,

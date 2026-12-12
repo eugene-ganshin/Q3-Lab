@@ -152,7 +152,7 @@ const withService = <A, E>(
       }),
       Layer.mock(CliTokenManager.CloudCliTokenManager)({}),
       Layer.mock(HttpServer.HttpServer)({
-        address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 3773),
+        address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 4773),
       }),
       Layer.mock(ServerConfig.ServerConfig)({} as ServerConfig.ServerConfig["Service"]),
       Layer.succeed(
@@ -292,7 +292,7 @@ it.effect("unlinks on startup and refuses to link when the policy turns Connect 
       Layer.mock(EnvironmentAuth.EnvironmentAuth)({}),
       Layer.mock(CliTokenManager.CloudCliTokenManager)({}),
       Layer.mock(HttpServer.HttpServer)({
-        address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 3773),
+        address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 4773),
       }),
       Layer.mock(ServerConfig.ServerConfig)({} as ServerConfig.ServerConfig["Service"]),
       Layer.succeed(
@@ -330,15 +330,15 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
       onHttpRequest: (url, stored) => {
         seenUrls.push(url);
         if (url.endsWith("/link")) {
-          // Simulate CLI `t3 connect unlink` removing the request while `/link` is in flight.
+          // Simulate CLI `qcode connect unlink` removing the request while `/link` is in flight.
           stored.delete(CLOUD_HOST_REQUEST_SECRET);
           return Response.json({
             ok: true,
             environmentId: "environment-1",
             cloudUserId: "cloud-user-2",
             endpoint: {
-              httpBaseUrl: "http://127.0.0.1:3773",
-              wsBaseUrl: "ws://127.0.0.1:3773",
+              httpBaseUrl: "http://127.0.0.1:4773",
+              wsBaseUrl: "ws://127.0.0.1:4773",
               providerKind: "manual",
             },
             endpointRuntime: null,
@@ -376,7 +376,7 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
 
         // An in-flight host enrollment step that lost the race to unlink must not contact the relay.
         assert.isFalse(
-          yield* linkFromHostRequest("http://127.0.0.1:3773", {
+          yield* linkFromHostRequest("http://127.0.0.1:4773", {
             relayUrl: "https://relay.test",
             requestId: "hr_pending_1",
             challenge: "stale-challenge",
@@ -387,7 +387,7 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
         // If unlink removes the request while `/link` is in flight, local credentials must not be installed.
         stored.set(CLOUD_HOST_REQUEST_SECRET, makeRecord("hr_pending_2"));
         assert.isFalse(
-          yield* linkFromHostRequest("http://127.0.0.1:3773", {
+          yield* linkFromHostRequest("http://127.0.0.1:4773", {
             relayUrl: "https://relay.test",
             requestId: "hr_pending_2",
             challenge: "in-flight-challenge",

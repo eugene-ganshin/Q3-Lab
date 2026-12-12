@@ -41,7 +41,7 @@ const config = RelayConfiguration.RelayConfiguration.of({
     teamId: "team-id",
     keyId: "key-id",
     privateKey: Redacted.make("private-key"),
-    bundleId: "com.t3tools.t3code.dev",
+    bundleId: "com.quantron.qcode.dev",
   },
   apnsDeliveryJobSigningSecret: Redacted.make("job-secret"),
   clerkSecretKey: Redacted.make("clerk-secret"),
@@ -98,11 +98,11 @@ const linkProof = (challenge: string, keys = hostKeys) =>
       capabilities: { repositoryIdentity: true },
     },
     endpoint: {
-      httpBaseUrl: "http://127.0.0.1:3773",
-      wsBaseUrl: "ws://127.0.0.1:3773",
+      httpBaseUrl: "http://127.0.0.1:4773",
+      wsBaseUrl: "ws://127.0.0.1:4773",
       providerKind: "cloudflare_tunnel",
     },
-    origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+    origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
     scopes: ["agent_activity_notifications", "managed_tunnels"],
   });
 

@@ -21,9 +21,9 @@ import * as ElectronDialog from "../electron/ElectronDialog.ts";
 import { m } from "../i18n/messages.ts";
 import { resolveSpellCheckerLanguages } from "../window/SpellCheckerLanguages.ts";
 
-const PREVIEW_PARTITION_PREFIX = "persist:t3code-preview-";
+const PREVIEW_PARTITION_PREFIX = "persist:qcode-preview-";
 /** Ephemeral partitions omit persist: but retain a product prefix so the webview gate recognizes them. */
-const PREVIEW_EPHEMERAL_PARTITION_PREFIX = "t3code-preview-ephemeral-";
+const PREVIEW_EPHEMERAL_PARTITION_PREFIX = "qcode-preview-ephemeral-";
 const PROFILE_PARTITION_MARKER = "profile-";
 
 export type BrowserSessionPartitionNamespace = "profile";
@@ -196,10 +196,10 @@ const mediaRequestMessage = (devices: ReadonlyArray<MediaDevice>, origin: string
 
 const mediaBlockedMessage = (devices: ReadonlyArray<MediaDevice>): string =>
   devices.length === 2
-    ? m(msg("macOS blocked T3 Code from using your camera and microphone"))
+    ? m(msg("macOS blocked Q Code from using your camera and microphone"))
     : devices[0] === "microphone"
-      ? m(msg("macOS blocked T3 Code from using your microphone"))
-      : m(msg("macOS blocked T3 Code from using your camera"));
+      ? m(msg("macOS blocked Q Code from using your microphone"))
+      : m(msg("macOS blocked Q Code from using your camera"));
 
 /**
  * macOS gates capture devices per app and lists an app under Privacy & Security
@@ -597,7 +597,7 @@ ${{ url: truncateForPrompt(url) }}`),
                           m(msg`Could not trust the certificate for ${{ host }}`),
                           m(
                             msg(
-                              "T3 Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
+                              "Q Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
                             ),
                           ),
                         ),
@@ -819,7 +819,7 @@ ${{ url: truncateForPrompt(url) }}`),
                             message: mediaBlockedMessage(blocked),
                             detail: m(
                               msg(
-                                "Allow T3 Code in System Settings › Privacy & Security, then restart T3 Code.",
+                                "Allow Q Code in System Settings › Privacy & Security, then restart Q Code.",
                               ),
                             ),
                           },

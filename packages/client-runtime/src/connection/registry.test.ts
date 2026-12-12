@@ -1211,7 +1211,7 @@ describe("EnvironmentRegistry", () => {
               version: 1,
               type: "snapshot",
               config: {
-                directEndpoints: [{ kind: "lan", httpBaseUrl: "http://192.168.1.10:3773/" }],
+                directEndpoints: [{ kind: "lan", httpBaseUrl: "http://192.168.1.10:4773/" }],
               } as unknown as ServerConfig,
             } satisfies ServerConfigStreamEvent),
           ),
@@ -1749,8 +1749,8 @@ describe("EnvironmentRegistry routes", () => {
     connectionId: LAN_TARGET.connectionId,
     environmentId: LAN_TARGET.environmentId,
     label: LAN_TARGET.label,
-    httpBaseUrl: "http://192.168.1.10:3773/",
-    wsBaseUrl: "ws://192.168.1.10:3773/",
+    httpBaseUrl: "http://192.168.1.10:4773/",
+    wsBaseUrl: "ws://192.168.1.10:4773/",
   });
   const lanRegistration = (target = LAN_TARGET, profile = LAN_PROFILE) =>
     new BearerConnectionRegistration({ target, profile, credential: BEARER_CREDENTIAL });
@@ -1947,15 +1947,15 @@ describe("EnvironmentRegistry routes", () => {
 
   it.effect("saves the Tailscale mark when the server reports a learned address as tailnet", () =>
     Effect.gen(function* () {
-      const httpBaseUrl = "http://100.101.102.103:3773/";
-      const learnedId = `learned:${LAN_TARGET.environmentId}:http://100.101.102.103:3773@${LAN_TARGET.connectionId}`;
+      const httpBaseUrl = "http://100.101.102.103:4773/";
+      const learnedId = `learned:${LAN_TARGET.environmentId}:http://100.101.102.103:4773@${LAN_TARGET.connectionId}`;
       const learned = new BearerConnectionTarget({ ...LAN_TARGET, connectionId: learnedId });
       const learnedProfile = new BearerConnectionProfile({
         connectionId: learnedId,
         environmentId: LAN_TARGET.environmentId,
         label: LAN_TARGET.label,
         httpBaseUrl,
-        wsBaseUrl: "ws://100.101.102.103:3773/",
+        wsBaseUrl: "ws://100.101.102.103:4773/",
         learned: true,
       });
       const harness = yield* makeHarness(

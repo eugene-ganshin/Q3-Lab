@@ -1796,7 +1796,7 @@ it.live.each([
             new WebSocket(
               `${origin}/ws?${ORCHESTRATION_PROTOCOL_QUERY_PARAM}=${ORCHESTRATION_PROTOCOL_VERSION}${framed ? `&${SOCKET_FRAME_PARTS_QUERY_PARAM}=1` : ""}`,
               {
-                origin: "t3code://app",
+                origin: "qcode://app",
               },
             ),
         ),
@@ -1847,10 +1847,10 @@ it.effect.each([
       const targets = [{ kind: "mdns" as const, host: "test.local" }];
       const omitKeybindings = discovery === "omit-keybindings";
       const direct = discovery.startsWith("direct-");
-      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:3773/" }];
+      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:4773/" }];
       const fresherBound = [
         ...bound,
-        { kind: "lan" as const, httpBaseUrl: "http://192.168.1.20:3773/" },
+        { kind: "lan" as const, httpBaseUrl: "http://192.168.1.20:4773/" },
       ];
       const tailnet = { kind: "tailnet" as const, httpBaseUrl: "https://test.ts.net/" };
       const endpoints = [...bound, tailnet];
@@ -2141,7 +2141,7 @@ it.effect(
       const finishRemote = yield* Deferred.make<void>();
       const finishDirect = yield* Deferred.make<void>();
       const targets = [{ kind: "mdns" as const, host: "test.local" }];
-      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:3773/" }];
+      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:4773/" }];
       const endpoints = [
         ...bound,
         { kind: "tailnet" as const, httpBaseUrl: "https://test.ts.net/" },
@@ -6251,7 +6251,7 @@ it.effect(
         parentCheckpointId: null,
         ordinalWithinScope: 1,
         appRunOrdinal: 1,
-        ref: CheckpointRef.make("refs/t3/1"),
+        ref: CheckpointRef.make("refs/qcode/1"),
         status: "ready",
         files: [{ path: "src/index.ts", kind: "modified", additions: 10, deletions: 2 }],
         capturedAt: now,

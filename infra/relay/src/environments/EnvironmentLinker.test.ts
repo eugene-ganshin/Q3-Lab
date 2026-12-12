@@ -39,7 +39,7 @@ const config = RelayConfiguration.RelayConfiguration.of({
     teamId: "team-id",
     keyId: "key-id",
     privateKey: Redacted.make("private-key"),
-    bundleId: "com.t3tools.t3code.dev",
+    bundleId: "com.quantron.qcode.dev",
   },
   apnsDeliveryJobSigningSecret: Redacted.make("job-secret"),
   clerkSecretKey: Redacted.make("clerk-secret"),
@@ -96,7 +96,7 @@ const makeRequest = Effect.gen(function* () {
       wsBaseUrl: "wss://env.example.test/",
       providerKind: "manual",
     },
-    origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+    origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
     scopes: ["agent_activity_notifications", "managed_tunnels"],
   } satisfies RelayEnvironmentLinkProofPayload;
   return {
@@ -223,11 +223,11 @@ describe("EnvironmentLinker", () => {
         },
         environmentPublicKey: environmentKeyPair.publicKey.trim(),
         endpoint: {
-          httpBaseUrl: "http://127.0.0.1:3773/",
-          wsBaseUrl: "ws://127.0.0.1:3773/",
+          httpBaseUrl: "http://127.0.0.1:4773/",
+          wsBaseUrl: "ws://127.0.0.1:4773/",
           providerKind: "manual",
         },
-        origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+        origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         scopes: ["agent_activity_notifications"],
       } satisfies RelayEnvironmentLinkProofPayload;
       const request = {
@@ -240,7 +240,7 @@ describe("EnvironmentLinker", () => {
       const result = yield* linker.link({ userId: "user_123", request });
       expect(result.environmentCredential).toBe("t3env_credential_secret");
       expect(result.endpointRuntime).toBeNull();
-      expect(persistedEndpoint).toBe("http://127.0.0.1:3773/");
+      expect(persistedEndpoint).toBe("http://127.0.0.1:4773/");
       expect(deprovisionedEnvironmentId).toBe("env-link-test");
     }).pipe(
       Effect.provide(

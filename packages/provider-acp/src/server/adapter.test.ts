@@ -6,7 +6,7 @@ import { acpMcpContext, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
 
 describe("acpMcpContext", () => {
   it("reaches gateway-routed servers over the stdio bridge when the agent takes no HTTP", () => {
-    const endpoint = "http://127.0.0.1:3773/mcp";
+    const endpoint = "http://127.0.0.1:4773/mcp";
     const context = acpMcpContext(
       {
         environmentId: EnvironmentId.make("environment"),

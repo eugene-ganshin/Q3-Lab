@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating Q Code threads",
+            completed: "Created Q Code threads",
+            failed: "Failed to create Q Code threads",
+            declined: "Declined to create Q Code threads",
+            stopped: "Stopped creating Q Code threads",
+            other: "Creating Q Code threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na Q Code thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a Q Code thread",
+            completed: "Started a Q Code thread",
+            failed: "Failed to start a Q Code thread",
+            declined: "Declined to start a Q Code thread",
+            stopped: "Stopped starting a Q Code thread",
+            other: "Starting a Q Code thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing Q Code threads",
+            completed: "Listed Q Code threads",
+            failed: "Failed to list Q Code threads",
+            declined: "Declined to list Q Code threads",
+            stopped: "Stopped listing Q Code threads",
+            other: "Listing Q Code threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na Q Code thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a Q Code thread",
+            completed: "Read a Q Code thread",
+            failed: "Failed to read a Q Code thread",
+            declined: "Declined to read a Q Code thread",
+            stopped: "Stopped reading a Q Code thread",
+            other: "Reading a Q Code thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a Q Code thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a Q Code thread",
+            completed: "Sent to a Q Code thread",
+            failed: "Failed to send to a Q Code thread",
+            declined: "Declined to send to a Q Code thread",
+            stopped: "Stopped sending to a Q Code thread",
+            other: "Sending to a Q Code thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a Q Code thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a Q Code thread",
+            completed: "Waited for a Q Code thread",
+            failed: "Failed to wait for a Q Code thread",
+            declined: "Declined to wait for a Q Code thread",
+            stopped: "Stopped waiting for a Q Code thread",
+            other: "Waiting for a Q Code thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na Q Code thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a Q Code thread",
+            completed: "Requested an interrupt of a Q Code thread",
+            failed: "Failed to interrupt a Q Code thread",
+            declined: "Declined to interrupt a Q Code thread",
+            stopped: "Stopped interrupting a Q Code thread",
+            other: "Interrupting a Q Code thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating Q Code thread metadata",
+            completed: "Updated Q Code thread metadata",
+            failed: "Failed to update Q Code thread metadata",
+            declined: "Declined to update Q Code thread metadata",
+            stopped: "Stopped updating Q Code thread metadata",
+            other: "Updating Q Code thread metadata",
           },
         )}`,
     },

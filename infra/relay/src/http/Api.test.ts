@@ -459,7 +459,7 @@ describe("relay managed tunnel recovery", () => {
           action: "recover",
           environmentId: "environment-1",
           cloudUserId: "user-1",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         },
       });
       const request = {
@@ -468,7 +468,7 @@ describe("relay managed tunnel recovery", () => {
         userId: "user-1",
         environmentId: "environment-1",
         environmentPublicKey: keyPair.publicKey,
-        origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+        origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
       };
 
       yield* verifyEnvironmentTunnelRecoveryProof(request);
@@ -494,7 +494,7 @@ describe("relay managed tunnel recovery", () => {
           environmentId: "environment-1",
           environmentPublicKey: keyPair.publicKey,
           tunnelId: "existing-tunnel",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       );
       expect(wrongAction).toMatchObject({ _tag: "Unauthorized" });
@@ -526,7 +526,7 @@ describe("relay managed tunnel recovery", () => {
           environmentId: "environment-1",
           cloudUserId: "user-1",
           tunnelId: "existing-tunnel",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         },
       });
 
@@ -565,7 +565,7 @@ describe("relay managed tunnel recovery", () => {
           environmentId: "environment-1",
           environmentPublicKey: "public-key",
           tunnelId: "existing-tunnel",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       ).toEqual({ status: "ready" });
       expect(recoveryEnabledFor).toEqual({
@@ -573,7 +573,7 @@ describe("relay managed tunnel recovery", () => {
         environmentId: "environment-1",
         tunnelId: "existing-tunnel",
         environmentPublicKey: "public-key",
-        origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+        origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
       });
     }).pipe(
       Effect.provide(
@@ -604,7 +604,7 @@ describe("relay managed tunnel recovery", () => {
           environmentId: "environment-1",
           environmentPublicKey: "public-key",
           tunnelId: "deleted-tunnel",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       ).toEqual({ status: "recovery_required" });
       expect(recoveryEnabled).toBe(false);
@@ -637,7 +637,7 @@ describe("relay managed tunnel recovery", () => {
           environmentId: "environment-1",
           environmentPublicKey: "different-public-key",
           tunnelId: "existing-tunnel",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       );
 
@@ -680,7 +680,7 @@ describe("relay managed tunnel recovery", () => {
           userId: "user-1",
           environmentId: "environment-1",
           environmentPublicKey: "public-key",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       ).toEqual({
         endpoint: linkedEnvironmentRecord.endpoint,
@@ -691,7 +691,7 @@ describe("relay managed tunnel recovery", () => {
         environmentId: "environment-1",
         tunnelId: "replacement-tunnel",
         environmentPublicKey: "public-key",
-        origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+        origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
       });
     }).pipe(
       Effect.provide(
@@ -725,7 +725,7 @@ describe("relay managed tunnel recovery", () => {
           userId: "user-1",
           environmentId: "environment-1",
           environmentPublicKey: "different-public-key",
-          origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+          origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
         }),
       );
       expect(error).toMatchObject({ _tag: "Unauthorized" });
@@ -830,7 +830,7 @@ describe("relay environment unlink", () => {
       tunnelName: "environment-1-tunnel",
       dnsRecordId: "dns-1",
       readyAt: "2026-07-28T00:00:00.000Z",
-      origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+      origin: { localHttpHost: "127.0.0.1", localHttpPort: 4773 },
       updatedAt: "generation-before-unlink",
       generation: 1,
       tunnelReleasedAt: null,

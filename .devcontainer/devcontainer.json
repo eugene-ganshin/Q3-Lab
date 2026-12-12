@@ -21,9 +21,9 @@
     "storage": "32gb"
   },
   "containerEnv": {
-    // Keep all runtime state inside the (gitignored) workspace .t3, matching
+    // Keep all runtime state inside the (gitignored) workspace .qcode, matching
     // the worktree default. An explicit --home-dir still wins.
-    "T3CODE_HOME": "${containerWorkspaceFolder}/.t3"
+    "QCODE_HOME": "${containerWorkspaceFolder}/.qcode"
   },
   "mounts": [
     // vp keeps the pnpm content-addressable store and metadata cache under
@@ -39,14 +39,14 @@
   ],
   "onCreateCommand": "bash .devcontainer/on-create.sh",
   "updateContentCommand": "bash .devcontainer/update-content.sh",
-  "forwardPorts": [5733, 13773],
+  "forwardPorts": [6733, 14773],
   "portsAttributes": {
-    "5733": {
+    "6733": {
       "label": "t3 web (open via the pairing URL, not the bare origin)",
       "onAutoForward": "notify"
     },
-    "13773": {
-      "label": "t3 server",
+    "14773": {
+      "label": "qcode server",
       "onAutoForward": "silent"
     }
   },
@@ -61,7 +61,7 @@
         // burns CPU and file handles.
         "files.watcherExclude": {
           "**/.repos/**": true,
-          "**/.t3/**": true
+          "**/.qcode/**": true
         },
         "search.exclude": {
           "**/.repos": true

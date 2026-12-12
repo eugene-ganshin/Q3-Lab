@@ -103,8 +103,8 @@ const LAN_ROUTE = {
       connectionId: LAN_TARGET.connectionId,
       environmentId: TARGET.environmentId,
       label: TARGET.label,
-      httpBaseUrl: "http://192.168.1.10:3773/",
-      wsBaseUrl: "ws://192.168.1.10:3773/",
+      httpBaseUrl: "http://192.168.1.10:4773/",
+      wsBaseUrl: "ws://192.168.1.10:4773/",
     }),
   ),
 } satisfies ConnectionRoute;
@@ -1055,8 +1055,8 @@ describe("EnvironmentSupervisor", () => {
               connectionId: tailnetTarget.connectionId,
               environmentId: TARGET.environmentId,
               label: TARGET.label,
-              httpBaseUrl: "http://100.100.1.2:3773/",
-              wsBaseUrl: "ws://100.100.1.2:3773/",
+              httpBaseUrl: "http://100.100.1.2:4773/",
+              wsBaseUrl: "ws://100.100.1.2:4773/",
               network: "tailscale",
             }),
           ),
@@ -1437,7 +1437,7 @@ describe("EnvironmentSupervisor", () => {
                   policy: "loopback-browser",
                   bootstrapMethods: ["one-time-token"],
                   sessionMethods: ["dpop-access-token"],
-                  sessionCookieName: "t3_session_test",
+                  sessionCookieName: "qcode_session_test",
                 },
                 scopes: AuthStandardClientScopes,
               }),
@@ -1659,8 +1659,8 @@ describe("EnvironmentSupervisor routes", () => {
                 connectionId: tailnetTarget.connectionId,
                 environmentId: TARGET.environmentId,
                 label: TARGET.label,
-                httpBaseUrl: "http://100.100.1.2:3773/",
-                wsBaseUrl: "ws://100.100.1.2:3773/",
+                httpBaseUrl: "http://100.100.1.2:4773/",
+                wsBaseUrl: "ws://100.100.1.2:4773/",
                 network: "tailscale",
               }),
             ),
@@ -2059,7 +2059,7 @@ describe("EnvironmentSupervisor routes", () => {
               directEndpoints:
                 discovery !== "initial"
                   ? []
-                  : [{ kind: "lan", httpBaseUrl: "http://192.168.1.10:3773/" }],
+                  : [{ kind: "lan", httpBaseUrl: "http://192.168.1.10:4773/" }],
             } as unknown as ServerConfig),
         });
         const current = yield* Ref.make(relayEntry);
@@ -2143,7 +2143,7 @@ describe("EnvironmentSupervisor routes", () => {
           "BearerConnectionTarget",
         );
         expect(yield* Ref.get(learned)).toEqual([
-          `learned:${TARGET.environmentId}:${discovery !== "initial" ? "https://fixture.tail1234.ts.net" : "http://192.168.1.10:3773"}`,
+          `learned:${TARGET.environmentId}:${discovery !== "initial" ? "https://fixture.tail1234.ts.net" : "http://192.168.1.10:4773"}`,
         ]);
       }),
   );
@@ -2178,8 +2178,8 @@ describe("EnvironmentSupervisor routes", () => {
             connectionId: "bearer:tailnet-ip",
             environmentId: TARGET.environmentId,
             label: TARGET.label,
-            httpBaseUrl: "http://100.100.1.2:3773/",
-            wsBaseUrl: "ws://100.100.1.2:3773/",
+            httpBaseUrl: "http://100.100.1.2:4773/",
+            wsBaseUrl: "ws://100.100.1.2:4773/",
             network: "tailscale",
           }),
         ),
@@ -2264,8 +2264,8 @@ describe("EnvironmentSupervisor routes", () => {
               connectionId: "bearer:backup",
               environmentId: TARGET.environmentId,
               label: TARGET.label,
-              httpBaseUrl: "http://100.100.1.2:3773/",
-              wsBaseUrl: "ws://100.100.1.2:3773/",
+              httpBaseUrl: "http://100.100.1.2:4773/",
+              wsBaseUrl: "ws://100.100.1.2:4773/",
               network: "tailscale",
             }),
           ),
