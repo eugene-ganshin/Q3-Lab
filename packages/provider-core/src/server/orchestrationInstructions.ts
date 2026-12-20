@@ -1,7 +1,7 @@
 import type { ProviderInteractionMode } from "@t3tools/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
-// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle Q Code, so
+// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle T3 Code, so
 // only Codex carries this line.
 const THEME_ROUTING = `- A user who asks by name to restyle Q Code itself means the app they run: \`t3_theme_read\`, then \`t3_theme_set\`. One who says they are working on Q Code's source, or on a project's own styles, wants a file edit.
 `;
