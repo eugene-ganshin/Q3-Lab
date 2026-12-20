@@ -119,6 +119,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
+                QCODE_HOME: " /home/alice/.qcode-desktop ",
               }),
             ),
           ),
@@ -127,6 +128,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.quantron.QCode.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.quantron.QCode/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "QCODE_HOME='/home/alice/.qcode-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Q Code (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/qcode;");
         assert.include(

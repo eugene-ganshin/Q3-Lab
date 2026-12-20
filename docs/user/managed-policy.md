@@ -16,7 +16,7 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
-  "supportUrl": "https://it.example.com/t3",
+  "supportUrl": "https://it.example.com/qcode",
   "settings": {
     "defaultRuntimeMode": { "value": "approval-required", "locked": false },
     "enableAgentBrowserAccess": { "value": false, "locked": true }
@@ -35,8 +35,8 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 Use **one** source per machine (having both a native policy and a policy file prevents Q Code from starting):
 
-| OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| OS          | Native policy                                                                     | Policy file (admin-writable only)                |
+| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
 | **macOS**   | Device configuration profile for `com.quantron.qcode`                             | `/Library/Application Support/QCode/policy.json` |
 | **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\Quantron\QCode` | `C:\Program Files\QCode\policy.json`             |
 | **Linux**   | —                                                                                 | `/etc/qcode/policy.json`                         |
@@ -58,14 +58,13 @@ Run `qcode policy settings` to list every manageable path from `settings.json` a
 - `"locked": false` sets a default (users can override).
 - `"locked": true` enforces the value across Settings and project overrides.
 
-Locking `linkedEnvironmentsEnabled` to `false` also disables existing links. Q Code stops reading, waiting on, or interrupting threads through those links and stops checking whether linked machines are reachable. You can still unlink and revoke access. Saved links work again after removing the policy and restarting Q Code if the links are still valid and linked environments are enabled.
-
 Key constraints:
 
 - Lock `worktreeCleanup` together with `storageCleanup` worktree rules.
 - `observability` (OTLP endpoints) cannot be managed by policy.
 - Manage `idleCompaction` (not legacy `compactIdleThreads`).
 - Lock `providerInstances.<id>` as a whole, or pin per-driver fields under [`limits.providers.instances`](#providers).
+- A locked object also locks the fields you leave out, at their defaults. This includes fields a later version adds.
 
 ## Limits
 
@@ -115,6 +114,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
 - `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
+- `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Q Code stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
 - `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.t3.codes` or mobile).
 
 ### Providers

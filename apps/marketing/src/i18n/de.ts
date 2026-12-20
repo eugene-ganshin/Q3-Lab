@@ -8,6 +8,7 @@ export const de: Messages = {
       "Q Code: die Open-Source-Steuerzentrale für Coding-Agenten, mit Claude Code, Codex, OpenCode, Grok Build, Muse Code und Antigravity.",
     homeLabel: "Startseite von Q Code",
     docs: "Doku",
+    webApp: "Web-App",
     download: "Download",
     starsLabel: "Q Code auf GitHub einen Stern geben, {stars} Sterne",
     githubStars: "{stars} GitHub-Sterne",
@@ -32,8 +33,7 @@ export const de: Messages = {
     downloadForAndroid: "Für Android herunterladen",
     sourceLink: "Klau unseren Code (legal)",
     alsoOnPhone: "Auch auf deinem Handy:",
-    screenshotAlt:
-      "Q Code führt Subagenten von Claude, Codex, Muse und Gemini in einem Thread aus",
+    screenshotAlt: "Q Code führt Subagenten von Claude, Codex, Muse und Gemini in einem Thread aus",
     endorsementsTitle: "Toleriert von über {users} Devs",
     endorsementsSub: "Ein paar haben sogar Nettes getwittert.",
     endorsementsLabel: "Stimmen von Entwicklern",
@@ -91,7 +91,8 @@ export const de: Messages = {
     nightly: "Nightly",
     intelNote: "Mac mit Intel-Chip? {link}.",
     intelLink: "Lade den x64-Build herunter",
-    armNote: "Auf ARM? Lade das {deb} oder {appimage} für arm64 herunter.",
+    linuxNote:
+      "Für Updates in der App installiere das .deb-Paket oder starte die AppImage-Datei direkt. Entpackte Kopien können sich nicht selbst aktualisieren.",
     mobile: "Mobil",
     iphoneIpad: "iPhone & iPad",
     terminal: "Terminal",

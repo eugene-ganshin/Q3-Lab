@@ -41,7 +41,7 @@ vp run dev
 
 ## OTLP configuration and kill switches
 
-- **Endpoints:** `QCODE_OTLP_{TRACES,METRICS,LOGS}_URL` outrank standard `OTEL_EXPORTER_OTLP_{TRACES,METRICS,LOGS}_ENDPOINT` and `OTEL_EXPORTER_OTLP_ENDPOINT`. `QCODE_OTLP_HEADERS` / `QCODE_OTLP_PROTOCOL` (`http/json` default) apply only to `QCODE_OTLP_*` endpoints; `OTEL_EXPORTER_OTLP_*` endpoints read `OTEL_EXPORTER_OTLP_*` headers/protocol (`http/protobuf` default). See [user telemetry](../user/telemetry.md#export-diagnostics-to-your-own-receiver) for Settings precedence.
+- **Endpoints:** `QCODE_OTLP_{TRACES,METRICS,LOGS}_URL` outrank standard `OTEL_EXPORTER_OTLP_{TRACES,METRICS,LOGS}_ENDPOINT` and `OTEL_EXPORTER_OTLP_ENDPOINT`. `QCODE_OTLP_HEADERS` / `QCODE_OTLP_PROTOCOL` (`http/json` default) apply only to `QCODE_OTLP_*` endpoints; `OTEL_EXPORTER_OTLP_*` endpoints read `OTEL_EXPORTER_OTLP_*` headers/protocol (`http/protobuf` default). See [user telemetry](../user/telemetry.md#export-diagnostics-to-your-own-opentelemetry-receiver) for Settings precedence.
 - **Service names are fixed:** `t3code-server` (backend), `t3code-desktop` (Electron main, traces/logs only), and `t3code-web` (UI). `OTEL_SERVICE_NAME` is ignored—distinguish installs with `OTEL_RESOURCE_ATTRIBUTES` (e.g. `deployment.environment.name=staging`).
 - **Kill switches:** `QCODE_OTEL_SDK_DISABLED` (outranks `OTEL_SDK_DISABLED`, accepts standard boolean spellings; `OTEL_SDK_DISABLED` only accepts `true`) disables all OTLP export in server and desktop while keeping local traces and stdout intact. `OTEL_{TRACES,METRICS,LOGS}_EXPORTER=none` disables a single signal unless overridden by `QCODE_OTLP_*_URL`.
 - **Trace tuning:** `QCODE_TRACE_FILE`, `QCODE_TRACE_MAX_BYTES`, `QCODE_TRACE_MAX_FILES`, `QCODE_TRACE_MIN_LEVEL`, `QCODE_TRACE_TIMING_ENABLED`.
@@ -53,7 +53,7 @@ On macOS and Linux (not Windows), send `SIGUSR2` to the server PID from `server-
 
 ```sh
 pid="$(jq .pid "${QCODE_HOME:-$HOME/.qcode}/userdata/server-runtime.json")"
-ps -p "$pid" -o command=   # verify it is the T3 server—never signal desktop or launcher
+ps -p "$pid" -o command=   # verify it is the Q Code server—never signal desktop or launcher
 kill -USR2 "$pid"
 ```
 

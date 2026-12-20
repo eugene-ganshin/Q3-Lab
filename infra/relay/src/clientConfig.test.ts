@@ -1,4 +1,4 @@
-// @effect-diagnostics anyUnknownInErrorContext:off - ScratchStack.deploy is typed with `any` in its error channel by Alchemy.
+// oxlint-disable effecttsgo/any-unknown-in-error-context -- ScratchStack.deploy is typed with `any` in its error channel by Alchemy.
 import { inMemoryState } from "alchemy/State";
 import * as Test from "@alchemy.run/test/Vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -6,11 +6,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
-import * as Redacted from "effect/Redacted";
 import { describe, expect, it } from "vite-plus/test";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 
-import { PublishClientConfig, reconcileEnvFile, tokenDigest } from "./clientConfig.ts";
+import { PublishClientConfig, reconcileEnvFile } from "./clientConfig.ts";
 
 describe("reconcileEnvFile", () => {
   it("replaces stale values and keeps unrelated lines", () => {
@@ -30,11 +29,10 @@ const clientConfig = (token: string) => ({
   url: "https://relay.example.com",
   mobileTracingUrl: "https://axiom.example.com/v1/traces",
   mobileTracingDataset: "relay-traces",
-  mobileTracingToken: Redacted.make(`mobile-${token}`),
+  mobileTracingToken: `mobile-${token}`,
   clientTracingUrl: "https://axiom.example.com/v1/traces",
   clientTracingDataset: "relay-traces",
-  clientTracingToken: Redacted.make(`client-${token}`),
-  tokenDigest: tokenDigest([Redacted.make(`mobile-${token}`), Redacted.make(`client-${token}`)]),
+  clientTracingToken: `client-${token}`,
 });
 
 describe("PublishClientConfig", () => {
@@ -46,9 +44,7 @@ describe("PublishClientConfig", () => {
       const target = path.join(dir, "client.env");
       yield* fs.writeFileString(target, "KEEP=yes\n");
       const configured = Effect.provide(
-        ConfigProvider.layer(
-          ConfigProvider.fromUnknown({ QCODE_RELAY_CLIENT_CONFIG_ENV: target }),
-        ),
+        ConfigProvider.layer(ConfigProvider.fromUnknown({ QCODE_RELAY_CLIENT_CONFIG_ENV: target })),
       );
 
       yield* stack.deploy(PublishClientConfig(clientConfig("v1"))).pipe(configured);

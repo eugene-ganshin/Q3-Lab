@@ -567,7 +567,7 @@ export const findFirstAvailableOffset = Effect.fn("dev-runner.findFirstAvailable
 interface ResolveModePortOffsetsInput<R = NetService.NetService> {
   readonly mode: DevMode;
   readonly startOffset: number;
-  readonly hasExplicitServerPort: boolean;
+  readonly explicitServerPort: number | undefined;
   readonly hasExplicitDevUrl: boolean;
   readonly checkPortAvailability?: PortAvailabilityCheck<R>;
 }
@@ -577,7 +577,7 @@ export const resolveModePortOffsets = Effect.fn("dev-runner.resolveModePortOffse
 >({
   mode,
   startOffset,
-  hasExplicitServerPort,
+  explicitServerPort,
   hasExplicitDevUrl,
   checkPortAvailability,
 }: ResolveModePortOffsetsInput<R>): Effect.fn.Return<
@@ -603,7 +603,7 @@ export const resolveModePortOffsets = Effect.fn("dev-runner.resolveModePortOffse
   }
 
   if (mode === "dev:server") {
-    if (hasExplicitServerPort) {
+    if (explicitServerPort !== undefined) {
       return { serverOffset: startOffset, webOffset: startOffset };
     }
 
@@ -618,9 +618,11 @@ export const resolveModePortOffsets = Effect.fn("dev-runner.resolveModePortOffse
 
   const sharedOffset = yield* findFirstAvailableOffset({
     startOffset,
-    requireServerPort: !hasExplicitServerPort,
+    requireServerPort: explicitServerPort === undefined,
     requireWebPort: !hasExplicitDevUrl,
-    checkPortAvailability: checkPort,
+    // Both ports can still be free while probing, before the backend binds.
+    checkPortAvailability: (port, role) =>
+      role === "web" && port === explicitServerPort ? Effect.succeed(false) : checkPort(port, role),
   });
 
   return { serverOffset: sharedOffset, webOffset: sharedOffset };
@@ -674,7 +676,12 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
         );
       }
     }
-    const source = path.join(yield* HostProcess.HomeDirectory, ".qcode", "userdata", "statev2.sqlite");
+    const source = path.join(
+      yield* HostProcess.HomeDirectory,
+      ".qcode",
+      "userdata",
+      "statev2.sqlite",
+    );
     // A V1 state.sqlite counts as data too: the server imports it only while
     // statev2.sqlite is missing, so seeding would hide it.
     if (
@@ -799,7 +806,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
   const { serverOffset, webOffset } = yield* resolveModePortOffsets({
     mode: input.mode,
     startOffset: offset,
-    hasExplicitServerPort: input.port !== undefined,
+    explicitServerPort: input.port,
     hasExplicitDevUrl: input.devUrl !== undefined,
     checkPortAvailability: makeDefaultCheckPortAvailability(input.host),
   });
@@ -912,10 +919,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
         // The app is reached from the tailnet origin. Vite already allows
         // *.ts.net hosts; the backend needs the origin for credentialed
         // requests that bypass the proxy (desktop renderer, direct calls).
-        env.QCODE_DEV_ALLOWED_ORIGINS = [
-          env.QCODE_DEV_ALLOWED_ORIGINS,
-          new URL(shared.url).origin,
-        ]
+        env.QCODE_DEV_ALLOWED_ORIGINS = [env.QCODE_DEV_ALLOWED_ORIGINS, new URL(shared.url).origin]
           .filter((entry) => entry && entry.length > 0)
           .join(",");
         if (input.devUrl === undefined) {

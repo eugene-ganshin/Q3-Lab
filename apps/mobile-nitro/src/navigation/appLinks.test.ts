@@ -63,6 +63,14 @@ describe("parseAppLink", () => {
       kind: "settings",
       screen: { name: "NavigationTabs" },
     });
+    expect(parseAppLink("qcode://settings/navigation-tabs")).toEqual({
+      kind: "settings",
+      screen: { name: "NavigationTabs" },
+    });
+    expect(parseAppLink("qcode://settings/organization")).toEqual({
+      kind: "settings",
+      screen: { name: "General" },
+    });
     expect(parseAppLink("qcodenitro://settings/diagnostics")).toEqual({
       kind: "settings",
       screen: { name: "Diagnostics" },
@@ -174,12 +182,32 @@ describe("parseAppLink", () => {
     ).toEqual({ kind: "settings", screen: { name: "AddEnvironment", pairingUrl } });
   });
 
+  it("ignores parameters in a URL fragment", () => {
+    expect(parseAppLink("https://app.t3.codes/new#prompt=foo")).toEqual({ kind: "new-chat" });
+    expect(
+      parseAppLink("qcodenitro://connections/new#pairingUrl=https://evil.example/pair"),
+    ).toEqual({
+      kind: "settings",
+      screen: { name: "AddEnvironment" },
+    });
+    expect(parseAppLink("qcodenitro://pull-requests/env/proj/acme%2Fapp/42#host=evil.com")).toEqual(
+      {
+        kind: "pull-request",
+        environmentId: "env",
+        projectId: "proj",
+        repository: "acme/app",
+        number: 42,
+      },
+    );
+  });
+
   it("ignores unknown hosts, launcher URLs, and invalid paths", () => {
     expect(parseAppLink("https://example.com/threads/env/thread")).toBeNull();
     expect(parseAppLink("qcode://expo-development-client/?url=http://localhost:8081")).toBeNull();
     expect(parseAppLink("qcodenitro://unknown/env/run")).toBeNull();
     expect(parseAppLink("qcodenitro://workflows/env")).toBeNull();
     expect(parseAppLink("qcodenitro://pull-requests/env/proj/repo/abc")).toBeNull();
+    expect(parseAppLink("qcode://settings/constructor")).toBeNull();
   });
 });
 

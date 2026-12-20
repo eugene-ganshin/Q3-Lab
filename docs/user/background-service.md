@@ -6,15 +6,15 @@ Run Q Code as a background user service on Linux, macOS, or Windows so your host
 
 Install the `qcode` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
-| Set up access from other devices        | `qcode up`                                                   |
-| Check how other devices reach it        | `t3 status`                                               |
-| Install and start (or repair)           | `qcode service install`                                      |
-| Check status and log path               | `qcode service status`                                       |
-| Update to a newer release               | `qcode update`                                               |
-| Restart                                 | `qcode service restart`                                      |
-| Stop and remove from startup            | `qcode service uninstall`                                    |
+| Task                                    | Command                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| Set up access from other devices        | `qcode up`                                                      |
+| Check how other devices reach it        | `t3 status`                                                     |
+| Install and start (or repair)           | `qcode service install`                                         |
+| Check status and log path               | `qcode service status`                                          |
+| Update to a newer release               | `qcode update`                                                  |
+| Restart                                 | `qcode service restart`                                         |
+| Stop and remove from startup            | `qcode service uninstall`                                       |
 | Remove service, launcher, and downloads | `qcode uninstall` (keeps `~/.qcode/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `qcode pair` or `qcode up` on the host to connect a device.
@@ -39,7 +39,7 @@ QCODE_HOST=127.0.0.1
 ## Platform support
 
 - **Linux**: Requires systemd user services with lingering enabled so Q Code starts at boot and survives logout.
-- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `qcode` path in `~/Library/LaunchAgents/com.quantron.qcode.service.plist`.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `qcode` path in `~/Library/LaunchAgents/com.quantron.qcode.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
 - **Windows**: Runs windowless via Task Scheduler (`t3code-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
 > Note: Signing out of T3 Connect does not stop or uninstall the background service.
@@ -57,7 +57,8 @@ It previews system changes, asks for confirmation and `sudo`, and optionally pro
 When the host is in trouble, the sidebar (or a pill at the bottom of the thread
 list on mobile) says so: **Low on memory** (this can happen before
 memory runs out), **Almost out of disk space** (where Q Code keeps its data and
-worktrees), or **Machine overloaded** (work waiting for a CPU or for the disk).
+worktrees), **Machine overloaded** (work waiting for a CPU), or **Disk I/O waits**
+(some tasks are waiting for disk reads or writes).
 A machine that is merely busy shows nothing. With several machines in trouble,
 one notice covers them all. On Linux the warning names the agents using the most
 memory or CPU, and you can force stop one there to free the machine for the
@@ -76,13 +77,13 @@ offered and a swipe hides the pill for an hour.
 
 Run `qcode service status` on the host to see the log path and health checks:
 
-| Status                                 | Fix                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                                 | Fix                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run Q Code as root. |
-| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
-| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status qcode.service`, then run `qcode service install`.                                                      |
-| `restart-pending`                      | Run `qcode service restart` to switch to the newly installed version.                                                                              |
+| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                          |
+| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                               |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status qcode.service`, then run `qcode service install`.                                                   |
+| `restart-pending`                      | Run `qcode service restart` to switch to the newly installed version.                                                                          |
 
 For T3 Connect issues, see [T3 Connect troubleshooting](./t3-connect-troubleshooting.md).
 

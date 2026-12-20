@@ -26,13 +26,13 @@ Set `QCODE_CHANNEL=nightly` for nightly builds or `QCODE_VERSION=<ver>` to pin a
 
 | Task                          | Command                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `qcode` (or `t3 ./my-project`)                                             |
-| Start server without browser  | `qcode serve`                                                              |
-| Set up remote access          | `qcode up` ([Remote access](./remote-access.md))                           |
-| Run in the background         | `qcode service install` ([Background service](./background-service.md))    |
-| Update                        | `qcode update`                                                             |
+| Start server and open web app | `qcode` (or `t3 ./my-project`)                                          |
+| Start server without browser  | `qcode serve`                                                           |
+| Set up remote access          | `qcode up` ([Remote access](./remote-access.md))                        |
+| Run in the background         | `qcode service install` ([Background service](./background-service.md)) |
+| Update                        | `qcode update`                                                          |
 | Reclaim database space        | `t3 doctor` ([Details](./background-service.md#reclaim-database-space)) |
-| Uninstall                     | `qcode uninstall`                                                          |
+| Uninstall                     | `qcode uninstall`                                                       |
 
 If `qcode` reports a server is already running, connect with `qcode pair` or pass a separate `--base-dir`. Run `t3 --help` for all commands.
 
@@ -48,17 +48,21 @@ node apps/server/dist/bin.mjs
 
 ## Desktop app
 
-Download from [GitHub Releases](https://github.com/pingdotgg/t3code/releases) or install via a package manager:
+Choose your installer on the [download page](https://t3.codes/download) or install via a package manager:
 
 | Platform                | Command                                                          |
 | ----------------------- | ---------------------------------------------------------------- |
 | macOS                   | `brew install --cask t3-code`                                    |
 | Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
 | Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
-| Arch Linux              | `yay -S t3code-bin` (or `yay -S qcode-nightly-bin`)             |
+| Arch Linux              | `yay -S t3code-bin` (or `yay -S qcode-nightly-bin`)              |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
 
-- **Linux AppImage**: `chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
+- **Ubuntu and Debian**: Install the `.deb` package. Q Code asks for your password when it installs an update.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
+- **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `qcode` is included). Update via Nix rather than the in-app updater.
 
 ### The `qcode` command
@@ -69,7 +73,7 @@ The desktop app bundles `qcode` and sets it up on first launch (manage anytime u
 
 ### Windows Subsystem for Linux
 
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Q Code manages its own server runtime inside WSL automatically.
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Q Code manages its own server runtime inside WSL automatically. With **WSL only** on, the `qcode` command installs inside that distro, where it uses the same server and data as the app.
 
 ## Mobile app
 
@@ -107,8 +111,8 @@ If a working CLI times out during Q Code's readiness check, increase its probe d
 QCODE_CODEX_PROBE_TIMEOUT_MS=60000 QCODE_CLAUDE_PROBE_TIMEOUT_MS=60000 qcode serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
+| Provider     | Environment variable                  |
+| ------------ | ------------------------------------- |
 | Codex        | `QCODE_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `QCODE_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Grok Build   | `QCODE_CURSOR_PROBE_TIMEOUT_MS`       |

@@ -48,10 +48,16 @@ export const FeedbackReport = Schema.Struct({
   trace: Schema.NullOr(FeedbackTrace),
 });
 
-/** What `t3_feedback` answers: the report, with only the size of what its trace attached. */
+export const automaticFeedbackNote = (sent: boolean) =>
+  sent
+    ? "Queued metadata for delivery, including kind and subject. The report text (expected, actual, workaround), threadId, id and createdAt stayed local. No conversation was sent."
+    : "Saved locally. Nothing was sent.";
+
+/** The local report and delivery status for automatic feedback. */
 export const FeedbackSubmitResult = Schema.Struct({
   ...reportFields,
   ...storedFields,
+  note: Schema.optionalKey(Schema.String),
   trace: Schema.NullOr(FeedbackTrace.mapFields(Struct.omit(["entries"]))),
 });
 
@@ -129,8 +135,8 @@ export const FEEDBACK_CLI_CLIENT_LABEL = "qcode feedback cli";
 
 /** Listed `qcode` command paths a report may name. */
 const T3_CLI_COMMANDS: ReadonlyArray<string> = [
-  "t3",
-  "t3 help",
+  "qcode",
+  "qcode help",
   "qcode serve",
   "qcode app",
   "qcode pair",
@@ -152,7 +158,10 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "qcode environment link",
   "qcode environment list",
   "qcode environment unlink",
+  "qcode mcp",
+  "qcode mcp url",
   "qcode browser",
+  "qcode browser open",
   "qcode browser setup",
   "qcode project",
   "qcode project add",
@@ -163,6 +172,7 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "qcode thread start",
   "qcode thread send",
   "qcode thread show",
+  "qcode thread configure",
   "qcode feedback",
   "qcode feedback list",
   "qcode workflow",
@@ -180,7 +190,7 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "qcode workflow store set",
   "qcode workflow store delete",
   "qcode up",
-  "t3 status",
+  "qcode status",
   "qcode service",
   "qcode service install",
   "qcode service restart",
@@ -194,9 +204,9 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "qcode theme set",
   "qcode theme clear",
   "qcode theme show",
-  "t3 trace",
-  "t3 trace summary",
-  "t3 doctor",
+  "qcode trace",
+  "qcode trace summary",
+  "qcode doctor",
   "qcode policy",
   "qcode policy show",
   "qcode policy check",
@@ -220,7 +230,7 @@ export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `t3-code-direct` for T3 tools it keeps out of Code Mode.
-const T3_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|t3[-_]?code(?:[-_]direct)?[.:/])/iu;
+const T3_PREFIX = /^(?:mcp[-_]{1,2})?t3[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
 /** The bare name of a registered T3 tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

@@ -18,7 +18,7 @@ const APP_BUNDLE_ID = isDevelopment
   ? `com.quantron.qcode.dev.${devBundleIdSuffix || "local"}`
   : "com.quantron.qcode";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["qcode-dev"] : ["qcode"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",
