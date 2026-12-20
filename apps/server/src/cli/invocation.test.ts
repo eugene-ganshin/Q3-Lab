@@ -101,7 +101,10 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
       // A global npm launcher runs the downloaded executable; PATH's `qcode` is that launcher.
       const prefix = path.join(home, "npm");
-      const npmLauncher = path.join(prefix, "lib/node_modules/@eugene-ganshin/q-code/bin/qcode.mjs");
+      const npmLauncher = path.join(
+        prefix,
+        "lib/node_modules/@eugene-ganshin/q-code/bin/qcode.mjs",
+      );
       yield* fs.makeDirectory(path.dirname(npmLauncher), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
