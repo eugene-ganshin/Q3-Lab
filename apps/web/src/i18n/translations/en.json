@@ -22812,7 +22812,7 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "aa29da18109b8469": [
+  "2d60213013561b4f": [
     "Reported: ",
     {
       "i": 1,
@@ -22823,8 +22823,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Q Code",
-    " ",
+    ", Q Code ",
     {
       "i": 3,
       "v": "v"
