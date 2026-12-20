@@ -1,3 +1,4 @@
+import { HOME_DIRECTORY } from "@t3tools/shared/product";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
@@ -332,7 +333,7 @@ export const expandHomePath = Effect.fn(function* (input: string) {
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
   const { join, resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".qcode");
+    return join(yield* HostProcess.HomeDirectory, HOME_DIRECTORY);
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

@@ -7,6 +7,7 @@ import type {
   DesktopSshEnvironmentEnsureOptions,
   DesktopSshEnvironmentTarget,
 } from "@t3tools/contracts";
+import { SERVER_PORT as DEFAULT_REMOTE_PORT } from "@t3tools/shared/product";
 import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
 import { cliReleaseDownloadBaseUrl } from "@t3tools/shared/cliRelease";
 import {
@@ -61,7 +62,6 @@ import {
   SshReadinessError,
 } from "./errors.ts";
 
-const DEFAULT_REMOTE_PORT = 4773;
 const REMOTE_PORT_SCAN_WINDOW = 200;
 const SSH_READY_TIMEOUT_MS = 20_000;
 const SSH_READY_PROBE_TIMEOUT_MS = 1_000;

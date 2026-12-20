@@ -15,6 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
+import { APP_ID } from "./product.ts";
 import * as HostProcess from "./HostProcess.ts";
 
 export class ManagedPolicyFileError extends Schema.TaggedError<ManagedPolicyFileError>()(
@@ -95,8 +96,7 @@ export const readManagedPolicyFile = Effect.fn("readManagedPolicyFile")(function
 });
 
 /** Where a configuration profile's managed preferences land on macOS. */
-export const MACOS_MANAGED_PREFERENCES_PATH =
-  "/Library/Managed Preferences/com.quantron.qcode.plist";
+export const MACOS_MANAGED_PREFERENCES_PATH = `/Library/Managed Preferences/${APP_ID}.plist`;
 const WINDOWS_POLICY_SUBKEY = "SOFTWARE\\Policies\\Quantron\\QCode";
 /**
  * The registry key Group Policy and Intune write to on Windows. It holds either the Group Policy

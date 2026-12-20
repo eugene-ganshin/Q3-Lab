@@ -5,6 +5,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import type { ServerInstallation } from "@t3tools/contracts";
+import { CLI_NAME, NPM_LAUNCHER_ENTRY, NPM_PACKAGE } from "@t3tools/shared/product";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 
@@ -15,7 +16,10 @@ import {
   resolveLauncherPath,
 } from "../cloud/pinnedRuntime.ts";
 
-const PINNED_RUNTIME_ENTRY = /^(.*)\/runtime\/versions\/[^/]+\/qcode$/;
+const PINNED_RUNTIME_ENTRY = new RegExp(`^(.*)/runtime/versions/[^/]+/${RegExp.escape(CLI_NAME)}$`);
+const GLOBAL_RUNTIME_ENTRY = new RegExp(
+  `^(.*)/lib/node_modules/${RegExp.escape(NPM_PACKAGE)}/(?:dist/bin\\.mjs|${RegExp.escape(NPM_LAUNCHER_ENTRY)})$`,
+);
 
 export type CliRunner = "npx" | "pnpm dlx" | "bunx";
 
@@ -41,7 +45,7 @@ export function detectCliRunner(entryPath: string): CliRunner | null {
 const InstallManifest = Schema.Struct({
   name: Schema.String,
   version: Schema.String,
-  bin: Schema.optionalKey(Schema.Struct({ qcode: Schema.String })),
+  bin: Schema.optionalKey(Schema.Struct({ [CLI_NAME]: Schema.String })),
 });
 const decodeInstallManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(InstallManifest));
 
@@ -59,7 +63,7 @@ export const resolveEntryPath = Effect.gen(function* () {
       .pipe(Effect.flatMap(decodeInstallManifest), Effect.option);
     if (
       Option.isSome(manifest) &&
-      manifest.value.name === "@eugene-ganshin/q-code" &&
+      manifest.value.name === NPM_PACKAGE &&
       manifest.value.version === packageJson.version
     ) {
       return npmLauncher;
@@ -100,7 +104,7 @@ export const resolveServerInstallation = Effect.gen(function* () {
       baseDir: linked[1] || "/",
     } satisfies ServerInstallation;
   }
-  const match = /^(.*)\/lib\/node_modules\/@eugene-ganshin\/q-code\/(?:dist\/bin\.mjs|bin\/qcode\.mjs)$/.exec(entry);
+  const match = GLOBAL_RUNTIME_ENTRY.exec(entry);
   if (!match) {
     const runner = detectCliRunner(entry);
     return runner === null
@@ -116,13 +120,13 @@ export const resolveServerInstallation = Effect.gen(function* () {
   )
     return null;
 
-  const packageRoot = path.join(prefix, "lib/node_modules/@eugene-ganshin/q-code");
+  const packageRoot = path.join(prefix, "lib/node_modules", NPM_PACKAGE);
   const manifest = yield* fs
     .readFileString(path.join(packageRoot, "package.json"))
     .pipe(Effect.flatMap(decodeInstallManifest));
-  if (manifest.name !== "@eugene-ganshin/q-code" || !manifest.bin) return null;
-  const bin = yield* fs.realPath(path.join(packageRoot, manifest.bin.qcode));
-  const globalBin = yield* fs.realPath(path.join(prefix, "bin/qcode"));
+  if (manifest.name !== NPM_PACKAGE || !manifest.bin) return null;
+  const bin = yield* fs.realPath(path.join(packageRoot, manifest.bin[CLI_NAME]));
+  const globalBin = yield* fs.realPath(path.join(prefix, "bin", CLI_NAME));
   if (globalBin !== bin || bin !== entry) return null;
   return { kind: "npm-global", prefix } satisfies ServerInstallation;
 }).pipe(Effect.orElseSucceed(() => null));
@@ -130,7 +134,7 @@ export const resolveServerInstallation = Effect.gen(function* () {
 /** The original package spec is unavailable at startup; infer its channel from the version. */
 function suggestedPackageSpec(version: string): string {
   const channel = /^[^-+]+-(nightly|preview)\./.exec(version)?.[1];
-  return channel === undefined ? "@eugene-ganshin/q-code" : `@eugene-ganshin/q-code@${channel}`;
+  return channel === undefined ? NPM_PACKAGE : `${NPM_PACKAGE}@${channel}`;
 }
 
 function formatCliCommand(input: {
@@ -140,7 +144,7 @@ function formatCliCommand(input: {
 }): string {
   const runner = detectCliRunner(input.entryPath);
   if (runner === null) {
-    return `qcode ${input.subcommand}`;
+    return `${CLI_NAME} ${input.subcommand}`;
   }
   return `${runner} ${suggestedPackageSpec(input.version)} ${input.subcommand}`;
 }
@@ -189,8 +193,9 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
     // An empty subcommand names the root `qcode` command.
     [prefix.trimEnd(), ...args.map((arg) => hostShellWord(platform, arg))].join(" ");
   const command = yield* resolveCliCommand(subcommand);
-  if (command !== `qcode ${subcommand}`) return { command: withArgs(command), launcher: false };
-  const onPath = yield* resolveCommandPath("qcode");
+  if (command !== `${CLI_NAME} ${subcommand}`)
+    return { command: withArgs(command), launcher: false };
+  const onPath = yield* resolveCommandPath(CLI_NAME);
   if (onPath !== null) {
     const shim = (yield* HostProcess.Environment).QCODE_CLI_PATH?.trim();
     const fs = yield* FileSystem.FileSystem;

@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { CLI_NAME } from "@t3tools/shared/product";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NetService from "@t3tools/shared/Net";
 import * as Cause from "effect/Cause";
@@ -67,7 +68,7 @@ const connectUnavailableCommand = Command.make("connect", {
   Command.withHandler(() =>
     Effect.fail(
       new CliError.ShowHelp({
-        commandPath: ["qcode", "connect"],
+        commandPath: [CLI_NAME, "connect"],
         errors: [new ConnectPublicConfigMissingError({ cause: connectPublicConfigMissingMessage })],
       }),
     ),
@@ -77,7 +78,7 @@ const connectUnavailableCommand = Command.make("connect", {
 const helpCommand = Command.make("help").pipe(
   Command.withDescription("Show command help."),
   Command.withHandler(() =>
-    Effect.fail(new CliError.ShowHelp({ commandPath: ["qcode"], errors: [] })),
+    Effect.fail(new CliError.ShowHelp({ commandPath: [CLI_NAME], errors: [] })),
   ),
 );
 
@@ -369,7 +370,7 @@ async function buildCli({
     }),
   );
 
-  return Command.make("qcode", { ...sharedServerCommandFlags }).pipe(
+  return Command.make(CLI_NAME, { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
       "Run Q Code in this terminal and open it in your browser. To use it from your other devices, run `qcode up`.",
     ),

@@ -1,3 +1,10 @@
+import {
+  APP_ID,
+  APP_SCHEME,
+  DEV_APP_ID,
+  DEV_APP_SCHEME,
+  PRODUCT_NAME,
+} from "@t3tools/shared/product";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
@@ -13,11 +20,9 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Q Code (Dev)" : "Q Code (Beta)";
-const APP_BUNDLE_ID = isDevelopment
-  ? `com.quantron.qcode.dev.${devBundleIdSuffix || "local"}`
-  : "com.quantron.qcode";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["qcode-dev"] : ["qcode"];
+const APP_DISPLAY_NAME = isDevelopment ? `${PRODUCT_NAME} (Dev)` : `${PRODUCT_NAME} (Beta)`;
+const APP_BUNDLE_ID = isDevelopment ? `${DEV_APP_ID}.${devBundleIdSuffix || "local"}` : APP_ID;
+const APP_PROTOCOL_SCHEMES = isDevelopment ? [DEV_APP_SCHEME] : [APP_SCHEME];
 const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,

@@ -26,20 +26,29 @@ it.each(["prod"])("rejects APP_VARIANT=%j before selecting production IDs", asyn
 });
 
 it.each([
-  [undefined, "com.quantron.qcode"],
-  ["production", "com.quantron.qcode"],
-])("keeps the iOS and Android identifiers for APP_VARIANT=%j", async (value, identifier) => {
-  const config = await loadConfig(value);
-  expect(config.ios?.bundleIdentifier).toBe(identifier);
-  expect(config.android?.package).toBe(identifier);
-  // Copied thread links open this app only while app.t3.codes lists it.
-  const host = new URL(DEFAULT_HOSTED_APP_URL).host;
-  expect(config.ios?.associatedDomains).toContain(`applinks:${host}`);
-  expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(
-    `${config.ios?.appleTeamId}.${identifier}`,
-  );
-  expect(config.android?.intentFilters?.[0]?.data).toEqual([
-    { scheme: "https", host, pathPrefix: "/threads/" },
-  ]);
-  expect(assetLinks.map((link) => link.target.package_name)).toContain(identifier);
-});
+  [undefined, "com.quantron.qcode", "qcode"],
+  ["production", "com.quantron.qcode", "qcode"],
+  ["development", "com.quantron.qcode.dev", "qcode-dev"],
+  ["preview", "com.quantron.qcode.preview", "qcode-preview"],
+])(
+  "keeps the iOS and Android identifiers for APP_VARIANT=%j",
+  async (value, identifier, scheme) => {
+    const config = await loadConfig(value);
+    expect(config.ios?.bundleIdentifier).toBe(identifier);
+    expect(config.android?.package).toBe(identifier);
+    expect(config.scheme).toBe(scheme);
+    expect(config.updates?.enabled).toBe(false);
+    // Q Code has its own deep links. The upstream hosted client belongs to T3 Code.
+    const host = new URL(DEFAULT_HOSTED_APP_URL).host;
+    expect(config.ios?.associatedDomains).not.toContain(`applinks:${host}`);
+    expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(
+      `${config.ios?.appleTeamId}.${identifier}`,
+    );
+    expect(config.android?.intentFilters ?? []).not.toContainEqual(
+      expect.objectContaining({
+        data: expect.arrayContaining([expect.objectContaining({ host })]),
+      }),
+    );
+    expect(assetLinks.map((link) => link.target.package_name)).toContain(identifier);
+  },
+);

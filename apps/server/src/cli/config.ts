@@ -1,3 +1,4 @@
+import { HOME_ENV, PORT_ENV } from "@t3tools/shared/product";
 import * as NetService from "@t3tools/shared/Net";
 import { isWildcardHost, normalizeHostname } from "@t3tools/shared/hostClassification";
 import {
@@ -72,9 +73,9 @@ const EnvServerConfig = Config.all({
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  port: Config.Port("QCODE_PORT").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  port: Config.Port(PORT_ENV).pipe(Config.option, Config.map(Option.getOrUndefined)),
   host: Config.String("QCODE_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  t3Home: Config.String("QCODE_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  t3Home: Config.String(HOME_ENV).pipe(Config.option, Config.map(Option.getOrUndefined)),
   devUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option, Config.map(Option.getOrUndefined)),
   devAllowedOrigins: Config.String("QCODE_DEV_ALLOWED_ORIGINS").pipe(
     Config.withDefault(""),

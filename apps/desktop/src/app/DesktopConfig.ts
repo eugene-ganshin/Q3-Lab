@@ -1,3 +1,4 @@
+import { HOME_ENV, PORT_ENV } from "@t3tools/shared/product";
 import { OtlpHeadersFromString, OtlpProtocol } from "@t3tools/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -37,13 +38,13 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: trimmedString("XDG_CONFIG_HOME"),
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  t3Home: trimmedString("QCODE_HOME"),
+  t3Home: trimmedString(HOME_ENV),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
   /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
   userDataDirectoryOverride: trimmedString("QCODE_DESKTOP_USER_DATA_DIR"),
   appUserModelIdOverride: trimmedString("QCODE_DESKTOP_APP_USER_MODEL_ID"),
   devRemoteT3ServerEntryPath: trimmedString("QCODE_DEV_REMOTE_T3_SERVER_ENTRY_PATH"),
-  configuredBackendPort: Config.Port("QCODE_PORT").pipe(Config.option),
+  configuredBackendPort: Config.Port(PORT_ENV).pipe(Config.option),
   commitHashOverride: trimmedString("QCODE_COMMIT_HASH"),
   desktopLanHostOverride: trimmedString("QCODE_DESKTOP_LAN_HOST"),
   desktopHttpsEndpointUrls: commaSeparatedStrings("QCODE_DESKTOP_HTTPS_ENDPOINTS"),

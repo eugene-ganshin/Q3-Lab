@@ -17,6 +17,7 @@ import {
   processServiceInstanceId,
   type SignalExport,
 } from "@t3tools/shared/observability";
+import { SERVER_PORT } from "@t3tools/shared/product";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
 import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/releaseResource";
 import packageJson from "../package.json" with { type: "json" };
@@ -27,7 +28,7 @@ declare const __QCODE_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
 export const telemetryChannel: ReleaseChannel =
   typeof __QCODE_TELEMETRY_CHANNEL__ === "undefined" ? "dev" : __QCODE_TELEMETRY_CHANNEL__;
 
-export const DEFAULT_PORT = 4773;
+export const DEFAULT_PORT = SERVER_PORT;
 
 export const RuntimeMode = Schema.Literals(["web", "desktop"]);
 export type RuntimeMode = typeof RuntimeMode.Type;

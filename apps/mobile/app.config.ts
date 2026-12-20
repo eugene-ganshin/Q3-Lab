@@ -1,3 +1,10 @@
+import {
+  APP_ID,
+  APP_SCHEME,
+  DEV_APP_ID,
+  DEV_APP_SCHEME,
+  PRODUCT_NAME,
+} from "@t3tools/shared/product";
 import type { ExpoConfig } from "expo/config";
 
 import { BRAND_ASSET_PATHS } from "../../scripts/lib/brand-assets.ts";
@@ -73,26 +80,26 @@ const RELEASE_ASSETS = {
 
 const VARIANT_CONFIG = {
   development: {
-    appName: "Q Code Dev",
-    scheme: "qcode-dev",
-    iosBundleIdentifier: "com.quantron.qcode.dev",
-    androidPackage: "com.quantron.qcode.dev",
+    appName: `${PRODUCT_NAME} Dev`,
+    scheme: DEV_APP_SCHEME,
+    iosBundleIdentifier: DEV_APP_ID,
+    androidPackage: DEV_APP_ID,
     relyingParty: "clerk.t3.codes",
     assets: DEVELOPMENT_ASSETS,
   },
   preview: {
-    appName: "Q Code Preview",
-    scheme: "qcode-preview",
-    iosBundleIdentifier: "com.quantron.qcode.preview",
-    androidPackage: "com.quantron.qcode.preview",
+    appName: `${PRODUCT_NAME} Preview`,
+    scheme: `${APP_SCHEME}-preview`,
+    iosBundleIdentifier: `${APP_ID}.preview`,
+    androidPackage: `${APP_ID}.preview`,
     relyingParty: "clerk.t3.codes",
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "Q Code",
-    scheme: "qcode",
-    iosBundleIdentifier: "com.quantron.qcode",
-    androidPackage: "com.quantron.qcode",
+    appName: PRODUCT_NAME,
+    scheme: APP_SCHEME,
+    iosBundleIdentifier: APP_ID,
+    androidPackage: APP_ID,
     relyingParty: "clerk.t3.codes",
     assets: RELEASE_ASSETS,
   },

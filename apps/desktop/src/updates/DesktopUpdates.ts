@@ -9,6 +9,7 @@ import {
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
 } from "@t3tools/contracts";
+import { REPOSITORY_NAME, REPOSITORY_OWNER } from "@t3tools/shared/product";
 import { errorTag } from "@t3tools/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -503,7 +504,9 @@ export const make = Effect.gen(function* () {
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
     (feed) =>
-      feed.provider === "github" && feed.owner === "eugene-ganshin" && feed.repo === "q-code",
+      feed.provider === "github" &&
+      feed.owner === REPOSITORY_OWNER &&
+      feed.repo === REPOSITORY_NAME,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;
