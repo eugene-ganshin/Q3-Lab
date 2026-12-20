@@ -39,5 +39,13 @@ The helper writes a source file only when known branding substitutions explain e
 - Run `node scripts/q-code/merge.ts --check` before committing. It reports added source lines with known upstream names, including clean merges, and exits 1 on matches. Review each hit. After a merge commit use `--check HEAD^1`.
 - Use [shared product defaults](../../packages/shared/src/product.ts) for app identity, CLI releases and ports. Keep static translation keys, native manifests and standalone installers in sync. Check the home directory, update feeds, app links and service ownership. Q Code and T3 Code may run side by side.
 - Preserve upstream protocol values, package imports, MCP tool names, hosted domains, attribution, and arbitrary test data. Avoid global replacements of `t3` or `t3code`.
-- Run `vp i --frozen-lockfile` when dependencies change. Format the changed source first because JSX whitespace can change message IDs. Then run `vp run i18n:check`. If keys changed, [regenerate the affected catalogs](../internals/14_i18n.md#regenerating-catalogs) and carry translations over to new IDs. Run focused tests for the changed surfaces.
+- Run `vp i --frozen-lockfile` when dependencies change. After staging branding edits, run `vp staged` to format and lint them before checking translations. This is the same command the pre-commit hook runs. If wrapping moves a string away from its `oxlint-disable-next-line` comment, move the comment directly above the string and stage the fix.
+- Check all files that differ from the release, including fork changes carried over from earlier merges. Run this with no unstaged changes so the formatter reads what you intend to commit.
+
+  ```sh
+  git diff --name-only -z --diff-filter=ACMR "$tag" -- |
+    xargs -0 -r vp fmt --check --no-error-on-unmatched-pattern
+  ```
+
+- Run `vp run i18n:check` after formatting because JSX whitespace can change message IDs. If keys changed, [regenerate the affected catalogs](../internals/14_i18n.md#regenerating-catalogs) and carry translations over to new IDs. Run focused tests for the changed surfaces.
 - Review `git diff --cached "$tag"` to see the fork's remaining changes. Verify `git ls-files -u` is empty, update the README's upstream base and commit with `git commit`. To abandon an unfinished merge use `git merge --abort` after saving any edits you want to keep.
