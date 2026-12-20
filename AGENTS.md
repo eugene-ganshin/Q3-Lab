@@ -2,6 +2,8 @@
 
 Q Code is an independently maintained, rebranded fork of [T3 Code](https://github.com/pingdotgg/t3code). The guidance below comes from upstream. Preserve Q Code’s branding and runtime isolation when making changes.
 
+For upstream updates follow [the stable merge workflow](docs/operations/merge-upstream.md). Use [shared product defaults](packages/shared/src/product.ts) and preserve upstream protocol identifiers and unrelated test fixtures.
+
 T3 Code is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web, desktop, and mobile clients.
 
 You can think of T3 Code as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.

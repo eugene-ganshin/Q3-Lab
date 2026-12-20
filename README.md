@@ -12,7 +12,7 @@ Run agents with your existing provider accounts, work in separate Git worktrees,
 
 ## Project status
 
-Q Code is available as source. Upstream changes are integrated manually. The current upstream base is [v0.1.17](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17). The existing T3 Connect integration remains in place. The hosted web client and app stores belong to T3 Code. Q Code has no published installer or npm package yet.
+Q Code is available as source. See [how to merge an upstream release](./docs/operations/merge-upstream.md). The current upstream base is [v0.1.17](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17). The existing T3 Connect integration remains in place. The hosted web client and app stores belong to T3 Code. Q Code has no published installer or npm package yet.
 
 ## Running alongside T3 Code
 
