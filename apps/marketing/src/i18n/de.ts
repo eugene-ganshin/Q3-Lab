@@ -2,15 +2,15 @@ import type { Messages } from "./en";
 
 export const de: Messages = {
   layout: {
-    defaultTitle: "Q Code",
-    defaultDescription: "Q Code. Die Open-Source-Steuerzentrale für Coding-Agenten.",
+    defaultTitle: "Q3-lab",
+    defaultDescription: "Q3-lab. Die Open-Source-Steuerzentrale für Coding-Agenten.",
     socialImageAlt:
-      "Q Code: die Open-Source-Steuerzentrale für Coding-Agenten, mit Claude Code, Codex, OpenCode, Grok Build, Muse Code und Antigravity.",
-    homeLabel: "Startseite von Q Code",
+      "Q3-lab: die Open-Source-Steuerzentrale für Coding-Agenten, mit Claude Code, Codex, OpenCode, Grok Build, Muse Code und Antigravity.",
+    homeLabel: "Startseite von Q3-lab",
     docs: "Doku",
     webApp: "Web-App",
     download: "Download",
-    starsLabel: "Q Code auf GitHub einen Stern geben, {stars} Sterne",
+    starsLabel: "Q3-lab auf GitHub einen Stern geben, {stars} Sterne",
     githubStars: "{stars} GitHub-Sterne",
     language: "Sprache",
     mitLicensed: "MIT-lizenziert",
@@ -21,8 +21,8 @@ export const de: Messages = {
     security: "Sicherheit",
   },
   home: {
-    title: "Q Code | Die Open-Source-Steuerzentrale für Coding-Agenten",
-    description: "Q Code. Die Open-Source-Steuerzentrale für Coding-Agenten.",
+    title: "Q3-lab | Die Open-Source-Steuerzentrale für Coding-Agenten",
+    description: "Q3-lab. Die Open-Source-Steuerzentrale für Coding-Agenten.",
     heroTitle: ["Die Open-Source-", "Steuerzentrale", "für Coding-Agenten."],
     heroSub:
       "Steuere Claude Code, Codex, Antigravity, OpenCode, Grok Build und Muse Code von einer Oberfläche aus. Nutze dein eigenes Abo. Forke das ganze Ding.",
@@ -33,14 +33,14 @@ export const de: Messages = {
     downloadForAndroid: "Für Android herunterladen",
     sourceLink: "Klau unseren Code (legal)",
     alsoOnPhone: "Auch auf deinem Handy:",
-    screenshotAlt: "Q Code führt Subagenten von Claude, Codex, Muse und Gemini in einem Thread aus",
+    screenshotAlt: "Q3-lab führt Subagenten von Claude, Codex, Muse und Gemini in einem Thread aus",
     endorsementsTitle: "Toleriert von über {users} Devs",
     endorsementsSub: "Ein paar haben sogar Nettes getwittert.",
     endorsementsLabel: "Stimmen von Entwicklern",
     readPost: "Beitrag von {handle} auf X lesen",
     harnessTitle: "Bring dein eigenes Abo mit",
     harnessBody:
-      "Q Code verkauft keine Tokens weiter. Verbinde Claude Code, Codex, Antigravity, OpenCode, Grok Build oder Muse Code mit den Zugangsdaten, die du schon hast. Wir orchestrieren sie, du behältst dein Abo.",
+      "Q3-lab verkauft keine Tokens weiter. Verbinde Claude Code, Codex, Antigravity, OpenCode, Grok Build oder Muse Code mit den Zugangsdaten, die du schon hast. Wir orchestrieren sie, du behältst dein Abo.",
     googleSignIn: "Google-Anmeldung",
     harnessPoints: [
       "Keine weiterverkauften Keys. Keine Kontingentgrenzen.",
@@ -48,7 +48,7 @@ export const de: Messages = {
       "Jede Woche neue Agenten.",
     ],
     gitVisualLabel:
-      "Illustration des Git-Workflows in Q Code: Diff prüfen, Änderungen committen und pushen, Pull Request öffnen.",
+      "Illustration des Git-Workflows in Q3-lab: Diff prüfen, Änderungen committen und pushen, Pull Request öffnen.",
     prReady: "Bereit",
     prCommits: "3 Commits",
     viewDiff: "Diff ansehen",
@@ -77,7 +77,7 @@ export const de: Messages = {
     browseSource: "Quellcode ansehen",
     ctaTitle: "Deine Agenten verdienen Besseres als ein Terminal.",
     ctaSub:
-      "Q Code ist kostenlos, Open Source und schnell. Installier es, verbinde die Agenten, für die du schon zahlst, und lass sie direkt loslegen.",
+      "Q3-lab ist kostenlos, Open Source und schnell. Installier es, verbinde die Agenten, für die du schon zahlst, und lass sie direkt loslegen.",
     otherPlatforms: "Andere Plattformen",
   },
   download: {

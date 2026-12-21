@@ -1343,7 +1343,7 @@ const program = Effect.gen(function* () {
             kind: "search",
             status: "completed",
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "qcode",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "q3lab",\n3:  "version": "0.0.0",\n',
           },
           {
             sessionUpdate: "tool_call_update",
@@ -1404,9 +1404,9 @@ const program = Effect.gen(function* () {
             rawInput: { variant: "WebFetch", url: "https://t3.codes" },
             rawOutput: {
               type: "WebFetch",
-              Content: { url: "https://t3.codes", content: "Q Code page" },
+              Content: { url: "https://t3.codes", content: "Q3-lab page" },
             },
-            content: [{ type: "content", content: { type: "text", text: "Q Code page" } }],
+            content: [{ type: "content", content: { type: "text", text: "Q3-lab page" } }],
           },
           {
             sessionUpdate: "tool_call_update",

@@ -30,16 +30,16 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "Q Code Docs",
+  title: "Q3-lab Docs",
   description:
-    "How to install, use, and run Q Code, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Code", href: "https://github.com/eugene-ganshin/q-code" },
-  github: { owner: "eugene-ganshin", repo: "q-code", dir: "apps/docs" },
+    "How to install, use, and run Q3-lab, the open-source control plane for coding agents.",
+  logo: { image: "/logo.svg", text: "Q3-lab", href: "https://github.com/eugene-ganshin/q3-lab" },
+  github: { owner: "eugene-ganshin", repo: "q3-lab", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://github.com/eugene-ganshin/q-code", label: "Source" }],
+    actions: [{ href: "https://github.com/eugene-ganshin/q3-lab", label: "Source" }],
     // The footer lists GitHub as a text link, like t3.codes.
     repo: false,
   },
@@ -47,7 +47,7 @@ export default defineConfig({
   footer: {
     copyright: `© ${new Date().getFullYear()} T3 Tools Inc · MIT licensed`,
     links: [
-      { label: "GitHub", href: "https://github.com/eugene-ganshin/q-code" },
+      { label: "GitHub", href: "https://github.com/eugene-ganshin/q3-lab" },
       { label: "Discord", href: "https://discord.gg/jn4EGJjrvv" },
       { label: "Download", href: "https://t3.codes/download" },
       {
@@ -56,7 +56,7 @@ export default defineConfig({
       },
       {
         label: "Android app",
-        href: "https://play.google.com/store/apps/details?id=com.quantron.qcode",
+        href: "https://play.google.com/store/apps/details?id=com.quantron.q3lab",
       },
       { label: "Terms", href: "https://t3.codes/terms-of-service" },
       { label: "Privacy", href: "https://t3.codes/privacy-policy" },

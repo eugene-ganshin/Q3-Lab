@@ -679,7 +679,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
 
   it.effect("spares LaunchServices .app bundles but still stops other marked macOS jobs", () =>
     Effect.gen(function* () {
-      const marker = "QCODE_CLAUDE_CLI=cli-test-id";
+      const marker = "Q3LAB_CLAUDE_CLI=cli-test-id";
       const rows = [
         processRow(4728, 1, 10),
         processRow(4729, 4728, 11),

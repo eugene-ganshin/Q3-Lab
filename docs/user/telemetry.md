@@ -1,6 +1,6 @@
 # Product usage data and diagnostics
 
-Q Code sends lightweight product usage events and relay connection traces to keep the app reliable and fast. Prompts, responses, file contents, and credentials are never included (unless you explicitly approve an [agent feedback](#agent-feedback) card with conversation text attached).
+Q3-lab sends lightweight product usage events and relay connection traces to keep the app reliable and fast. Prompts, responses, file contents, and credentials are never included (unless you explicitly approve an [agent feedback](#agent-feedback) card with conversation text attached).
 
 ## Product usage events
 
@@ -8,24 +8,24 @@ The server sends usage events to `ingest.t3.codes` under a hashed random install
 
 ## Disable telemetry
 
-- **Server / CLI**: Set `QCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` before starting (`DO_NOT_TRACK=1` takes precedence). CI environments (`CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `JENKINS_URL`) disable telemetry by default unless `QCODE_TELEMETRY_ENABLED=true`.
-- **Desktop app**: Export `QCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` in your shell profile (macOS/Linux) or user environment variables (Windows) and restart.
+- **Server / CLI**: Set `Q3LAB_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` before starting (`DO_NOT_TRACK=1` takes precedence). CI environments (`CI`, `GITHUB_ACTIONS`, `GITLAB_CI`, `JENKINS_URL`) disable telemetry by default unless `Q3LAB_TELEMETRY_ENABLED=true`.
+- **Desktop app**: Export `Q3LAB_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` in your shell profile (macOS/Linux) or user environment variables (Windows) and restart.
 - **Managed policy**: Administrators can set `"telemetry": false` in [managed policy](./managed-policy.md#other-capabilities) for servers and desktop apps.
-- **Mobile app**: Toggle **Send crash reports** and **Send connection traces** separately in **Settings → About Q Code → Diagnostics**.
+- **Mobile app**: Toggle **Send crash reports** and **Send connection traces** separately in **Settings → About Q3-lab → Diagnostics**.
 
 ## Relay connection diagnostics
 
-T3 Connect sends connection timings, request paths, environment/thread IDs, and error types (no addresses, logs, or stack frames) to Axiom. Disabled by the server telemetry opt-outs above or by `QCODE_OTEL_SDK_DISABLED` / `OTEL_SDK_DISABLED`.
+T3 Connect sends connection timings, request paths, environment/thread IDs, and error types (no addresses, logs, or stack frames) to Axiom. Disabled by the server telemetry opt-outs above or by `Q3LAB_OTEL_SDK_DISABLED` / `OTEL_SDK_DISABLED`.
 
 ## Agent feedback
 
-Optional tool for agents to report Q Code bugs or missing capabilities. Configure in **Settings → Labs → Agent feedback**:
+Optional tool for agents to report Q3-lab bugs or missing capabilities. Configure in **Settings → Labs → Agent feedback**:
 
-- **Off** (default): Feedback tools and `qcode feedback` are disabled.
+- **Off** (default): Feedback tools and `q3lab feedback` are disabled.
 - **When I ask**: Agents submit a report only when you ask, shown as an interactive approval card before anything leaves your machine.
-- **Automatic** also lets agents report Q Code problems on their own. These reports can include the problem kind, tool or command name, error code, provider, and model. They exclude report and conversation text. This mode enables `qcode feedback` CLI reporting (up to 10 reports per hour).
+- **Automatic** also lets agents report Q3-lab problems on their own. These reports can include the problem kind, tool or command name, error code, provider, and model. They exclude report and conversation text. This mode enables `q3lab feedback` CLI reporting (up to 10 reports per hour).
 
-Approval cards show exact payloads (expected/actual/workaround, turn outline with no text, and optional **Include the conversation** up to 16 KB). File paths, usernames, hostnames, git remotes, and secret-like strings are scrubbed before saving, and reports use one-off random IDs. Inspect local reports with `qcode feedback list [--json]`.
+Approval cards show exact payloads (expected/actual/workaround, turn outline with no text, and optional **Include the conversation** up to 16 KB). File paths, usernames, hostnames, git remotes, and secret-like strings are scrubbed before saving, and reports use one-off random IDs. Inspect local reports with `q3lab feedback list [--json]`.
 
 ## Agent activity for mobile notifications
 
@@ -35,4 +35,4 @@ Approval cards show exact payloads (expected/actual/workaround, turn outline wit
 
 Open **Settings → Maintenance → Diagnostics** (per environment) and enter OTLP HTTP endpoints (e.g. `http://localhost:4318/v1/traces`), save, and restart the server. Use **Test** to verify connectivity.
 
-`QCODE_OTLP_*_URL` and standard `OTEL_EXPORTER_OTLP_*` env vars override saved settings (use `QCODE_OTLP_HEADERS` / `QCODE_OTLP_PROTOCOL=http/protobuf` or the standard `OTEL_EXPORTER_OTLP_*` equivalents for auth and protobuf). Saved endpoints are sent without headers (neither `QCODE_OTLP_HEADERS` nor `OTEL_EXPORTER_OTLP_*HEADERS`). For a collector that needs auth headers, set its endpoint with `QCODE_OTLP_*_URL` plus `QCODE_OTLP_HEADERS`, or with `OTEL_EXPORTER_OTLP_ENDPOINT` / `OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` plus the matching `OTEL_EXPORTER_OTLP_[<SIGNAL>_]HEADERS`.
+`Q3LAB_OTLP_*_URL` and standard `OTEL_EXPORTER_OTLP_*` env vars override saved settings (use `Q3LAB_OTLP_HEADERS` / `Q3LAB_OTLP_PROTOCOL=http/protobuf` or the standard `OTEL_EXPORTER_OTLP_*` equivalents for auth and protobuf). Saved endpoints are sent without headers (neither `Q3LAB_OTLP_HEADERS` nor `OTEL_EXPORTER_OTLP_*HEADERS`). For a collector that needs auth headers, set its endpoint with `Q3LAB_OTLP_*_URL` plus `Q3LAB_OTLP_HEADERS`, or with `OTEL_EXPORTER_OTLP_ENDPOINT` / `OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` plus the matching `OTEL_EXPORTER_OTLP_[<SIGNAL>_]HEADERS`.

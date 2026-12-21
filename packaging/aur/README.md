@@ -1,7 +1,7 @@
 # AUR packaging
 
 This directory maintains the [`t3code-bin`](https://aur.archlinux.org/packages/t3code-bin) and
-[`qcode-nightly-bin`](https://aur.archlinux.org/packages/qcode-nightly-bin) packages. Both
+[`q3lab-nightly-bin`](https://aur.archlinux.org/packages/q3lab-nightly-bin) packages. Both
 repackage the official x86_64 and ARM64 AppImages from GitHub Releases.
 
 ## Publishing

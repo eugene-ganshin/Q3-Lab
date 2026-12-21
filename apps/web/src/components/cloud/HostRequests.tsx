@@ -25,7 +25,7 @@ import { ClerkUserProfileRow } from "../clerk/ClerkUserProfilePage";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 
-/** Machines asking to join this account through `qcode connect --for`. Hidden when there are none. */
+/** Machines asking to join this account through `q3lab connect --for`. Hidden when there are none. */
 export function T3ConnectHostRequests() {
   const gt = useGT();
   const m = useMessages();
@@ -80,7 +80,7 @@ export function T3ConnectHostRequests() {
                   <h4 className="truncate text-sm font-medium text-foreground">{hostName}</h4>
                   <p className="mt-1">
                     <T>
-                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Q Code <Var>{version}</Var>
+                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Q3-lab <Var>{version}</Var>
                     </T>
                   </p>
                   {observed ? (

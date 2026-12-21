@@ -12,6 +12,6 @@ export function printCliVersion(): void {
       process.stdout.isTTY === true);
   const { version } = packageJson;
   process.stdout.write(
-    color ? `\x1b[1mqcode\x1b[0m \x1b[2mv\x1b[0m\x1b[1m${version}\x1b[0m\n` : `qcode v${version}\n`,
+    color ? `\x1b[1mq3lab\x1b[0m \x1b[2mv\x1b[0m\x1b[1m${version}\x1b[0m\n` : `q3lab v${version}\n`,
   );
 }

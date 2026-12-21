@@ -1326,10 +1326,10 @@ describe("ChatMarkdown copy", () => {
     {
       label: "a non-drive backslash in a theme image",
       theme: "dark",
-      markdown: String.raw`See <picture><source media="(prefers-color-scheme: dark)" srcset="dir\.qcode\shot.png"><img src="fallback.png" alt="Shot"></picture> now.`,
-      copy: String.raw`![Shot](dir\\.qcode\\shot.png)`,
+      markdown: String.raw`See <picture><source media="(prefers-color-scheme: dark)" srcset="dir\.q3lab\shot.png"><img src="fallback.png" alt="Shot"></picture> now.`,
+      copy: String.raw`![Shot](dir\\.q3lab\\shot.png)`,
       pastedCopy: "![Shot](dir%5C.t3%5Cshot.png)",
-      target: String.raw`/tmp/project/dir\.qcode\shot.png`,
+      target: String.raw`/tmp/project/dir\.q3lab\shot.png`,
     },
   ];
 

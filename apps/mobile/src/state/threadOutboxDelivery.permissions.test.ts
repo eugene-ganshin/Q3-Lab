@@ -308,7 +308,7 @@ describe("queued PR checkout", () => {
     });
   const preparedCheckout = {
     branch: "pr-123",
-    worktreePath: "/repo/.qcode/worktrees/pr-123",
+    worktreePath: "/repo/.q3lab/worktrees/pr-123",
     isOnPullRequestHead: true,
   };
 

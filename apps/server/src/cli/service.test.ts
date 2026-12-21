@@ -19,8 +19,8 @@ const status = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/qcode.service",
-  logPath: "/home/me/.qcode/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/q3lab.service",
+  logPath: "/home/me/.q3lab/userdata/logs/boot-service.log",
 } as const;
 
 const newerServiceStatus = { ...status, current: false, installedVersion: "999.0.0" };
@@ -43,8 +43,8 @@ function makeTestService(
       Effect.sync(() => {
         installOptions.push(options);
         return {
-          program: ["/test/t3/runtime/versions/1.0.0/qcode", "__service-launcher"],
-          baseDir: "/test/qcode",
+          program: ["/test/t3/runtime/versions/1.0.0/q3lab", "__service-launcher"],
+          baseDir: "/test/q3lab",
           unitPath: serviceStatus.unitPath,
           logPath: serviceStatus.logPath,
         };
@@ -76,8 +76,8 @@ it.layer(layerTest)("service commands", (it) => {
       {
         command,
         label: "another home's service",
-        status: { ...newerServiceStatus, otherBaseDir: "/srv/qcode" },
-        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/qcode" },
+        status: { ...newerServiceStatus, otherBaseDir: "/srv/q3lab" },
+        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/q3lab" },
       },
     ]),
   )(
@@ -105,14 +105,14 @@ it.layer(layerTest)("service commands", (it) => {
   );
 
   it.effect.each([
-    { label: "a new service", installed: false, env: "", expected: "QCODE_LAN=false\n" },
-    // Services installed before QCODE_LAN existed keep listening on the local network.
+    { label: "a new service", installed: false, env: "", expected: "Q3LAB_LAN=false\n" },
+    // Services installed before Q3LAB_LAN existed keep listening on the local network.
     { label: "an older service", installed: true, env: "", expected: "" },
     {
       label: "a set host",
       installed: false,
-      env: "QCODE_HOST=::\n",
-      expected: "QCODE_HOST=::\n",
+      env: "Q3LAB_HOST=::\n",
+      expected: "Q3LAB_HOST=::\n",
     },
   ])("install keeps $label off the local network only when it is new", (input) =>
     Effect.gen(function* () {
@@ -158,8 +158,8 @@ it.layer(layerTest)("service commands", (it) => {
       const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-cli-test-" });
       const { service, uninstalls } = makeTestService({
         ...status,
-        installedBaseDir: input.otherHome ? "/home/me/.qcode" : baseDir,
-        ...(input.otherHome ? { otherBaseDir: "/home/me/.qcode" } : {}),
+        installedBaseDir: input.otherHome ? "/home/me/.q3lab" : baseDir,
+        ...(input.otherHome ? { otherBaseDir: "/home/me/.q3lab" } : {}),
       });
       const bootService = input.unreadable
         ? {
@@ -185,7 +185,7 @@ it.layer(layerTest)("service commands", (it) => {
         ),
       );
       expect(uninstalls).toEqual(input.removed);
-      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.qcode'" : "Removed");
+      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.q3lab'" : "Removed");
     }),
   );
 });

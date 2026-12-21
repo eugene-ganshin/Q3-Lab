@@ -114,14 +114,14 @@ function shellSingleQuote(value) {
 function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["QCODE_PORT", environment.QCODE_PORT],
-    ["QCODE_HOME", environment.QCODE_HOME],
-    ["QCODE_COMMIT_HASH", environment.QCODE_COMMIT_HASH],
-    ["QCODE_OTLP_TRACES_URL", environment.QCODE_OTLP_TRACES_URL],
-    ["QCODE_OTLP_EXPORT_INTERVAL_MS", environment.QCODE_OTLP_EXPORT_INTERVAL_MS],
-    ["QCODE_OTLP_HEADERS", environment.QCODE_OTLP_HEADERS],
-    ["QCODE_OTLP_PROTOCOL", environment.QCODE_OTLP_PROTOCOL],
-    ["QCODE_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
+    ["Q3LAB_PORT", environment.Q3LAB_PORT],
+    ["Q3LAB_HOME", environment.Q3LAB_HOME],
+    ["Q3LAB_COMMIT_HASH", environment.Q3LAB_COMMIT_HASH],
+    ["Q3LAB_OTLP_TRACES_URL", environment.Q3LAB_OTLP_TRACES_URL],
+    ["Q3LAB_OTLP_EXPORT_INTERVAL_MS", environment.Q3LAB_OTLP_EXPORT_INTERVAL_MS],
+    ["Q3LAB_OTLP_HEADERS", environment.Q3LAB_OTLP_HEADERS],
+    ["Q3LAB_OTLP_PROTOCOL", environment.Q3LAB_OTLP_PROTOCOL],
+    ["Q3LAB_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
   return [
     ...envEntries.map(
@@ -141,7 +141,7 @@ function makeDevelopmentLauncherScript({
   return [
     "#!/bin/sh",
     `if [ -f ${shellSingleQuote(environmentFilePath)} ]; then . ${shellSingleQuote(environmentFilePath)}; fi`,
-    `exec ${shellSingleQuote(electronBinaryPath)} --qcode-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
+    `exec ${shellSingleQuote(electronBinaryPath)} --q3lab-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
     "",
   ].join("\n");
 }
@@ -273,8 +273,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "Q Code captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "Q Code reads project files you open in the desktop app.",
+      "Q3-lab captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "Q3-lab reads project files you open in the desktop app.",
   };
 }
 

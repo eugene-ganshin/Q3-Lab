@@ -394,9 +394,9 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "Q Code server is ready.",
+          "Q3-lab server is ready.",
           "Connection string: http://127.0.0.1:4773",
-          "Run `qcode pair` on this machine to connect a device.",
+          "Run `q3lab pair` on this machine to connect a device.",
           "",
         ].join("\n"),
       );
@@ -406,10 +406,10 @@ describe("headlessServeOutput", () => {
     ),
   );
 
-  it.effect("names the service's Q Code home in the pair command when it is not the default", () =>
+  it.effect("names the service's Q3-lab home in the pair command when it is not the default", () =>
     Effect.gen(function* () {
       const { text } = yield* output(true, { baseDir: "/srv/t3 home" });
-      expect(text).toContain("Run `qcode pair --base-dir '/srv/t3 home'` on this machine");
+      expect(text).toContain("Run `q3lab pair --base-dir '/srv/t3 home'` on this machine");
     }).pipe(Effect.provideService(HostProcess.HomeDirectory, "/home/tester")),
   );
 });

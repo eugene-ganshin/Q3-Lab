@@ -1847,7 +1847,7 @@ function ScheduledTaskEditorForm({
     if (schedule.type === "once" && !offersOnce) {
       reportFailure(
         gt`Once is not available here`,
-        gt`This environment runs an older Q Code. Update it to schedule a one-time task, or pick another schedule.`,
+        gt`This environment runs an older Q3-lab. Update it to schedule a one-time task, or pick another schedule.`,
       );
       return;
     }

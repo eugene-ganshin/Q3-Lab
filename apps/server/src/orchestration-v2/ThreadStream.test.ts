@@ -349,7 +349,7 @@ describe("compact bounded snapshots", () => {
           parentCheckpointId: null,
           ordinalWithinScope: 1,
           appRunOrdinal: 1,
-          ref: CheckpointRef.make("refs/qcode/checkpoints/stream"),
+          ref: CheckpointRef.make("refs/q3lab/checkpoints/stream"),
           status: "ready",
           files: checkpointFiles,
           capturedAt: NOW,

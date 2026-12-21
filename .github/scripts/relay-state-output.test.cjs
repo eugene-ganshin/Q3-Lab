@@ -57,9 +57,9 @@ for (const prefix of [
     assert.equal(result.stdout, "::add-mask::fixture-token\n");
     assert.equal(
       result.envFile,
-      "QCODE_RELAY_CLIENT_OTLP_TRACES_URL=https://example.invalid/traces\n" +
-        "QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET=fixture-dataset\n" +
-        "QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=fixture-token\n",
+      "Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL=https://example.invalid/traces\n" +
+        "Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET=fixture-dataset\n" +
+        "Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN=fixture-token\n",
     );
   });
 }

@@ -163,37 +163,37 @@ function makeSubcommandEntries(
     helpCommand,
     {
       name: "acp-mcp-bridge",
-      description: "Bridge Q Code's MCP endpoint to stdio for ACP agents.",
+      description: "Bridge Q3-lab's MCP endpoint to stdio for ACP agents.",
       unlisted: true,
       load: () => import("./cli/acpMcpBridge.ts").then((m) => m.acpMcpBridgeCommand),
     },
     {
       name: "acp-mcp-call",
-      description: "Call one Q Code MCP tool from an ACP agent terminal.",
+      description: "Call one Q3-lab MCP tool from an ACP agent terminal.",
       unlisted: true,
       load: () => import("./cli/acpMcpBridge.ts").then((m) => m.acpMcpCallCommand),
     },
     {
       name: "start",
-      description: "Same as `qcode`.",
+      description: "Same as `q3lab`.",
       unlisted: true,
       load: () => import("./cli/serverCommand.ts").then((m) => m.startCommand),
     },
     {
       name: "serve",
-      shortDescription: "Run Q Code in this terminal, with no browser.",
+      shortDescription: "Run Q3-lab in this terminal, with no browser.",
       description:
-        "Run Q Code in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `qcode pair`. To set up access from your other devices, run `qcode up`.",
+        "Run Q3-lab in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `q3lab pair`. To set up access from your other devices, run `q3lab up`.",
       load: () => import("./cli/serverCommand.ts").then((m) => m.serveCommand),
     },
     {
       name: "app",
-      description: "Open a project in the running Q Code desktop app.",
+      description: "Open a project in the running Q3-lab desktop app.",
       load: () => import("./cli/app.ts").then((m) => m.appCommand),
     },
     {
       name: "pair",
-      description: "Mint a pairing token for a running Q Code server and print it as a QR code.",
+      description: "Mint a pairing token for a running Q3-lab server and print it as a QR code.",
       load: () => import("./cli/pair.ts").then((m) => m.pairCommand),
     },
     {
@@ -204,7 +204,7 @@ function makeSubcommandEntries(
     {
       name: "environment",
       description:
-        "Name this environment, or link other Q Code environments so agents here can work there.",
+        "Name this environment, or link other Q3-lab environments so agents here can work there.",
       load: () => import("./cli/environment.ts").then((m) => m.environmentCommand),
     },
     {
@@ -230,7 +230,7 @@ function makeSubcommandEntries(
     {
       name: "feedback",
       description:
-        "Send feedback about Q Code to the T3 team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.",
+        "Send feedback about Q3-lab to the T3 team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.",
       load: () => import("./cli/feedback.ts").then((m) => m.feedbackCommand),
     },
     {
@@ -240,9 +240,9 @@ function makeSubcommandEntries(
     },
     {
       name: "up",
-      shortDescription: "Set up remote access and the Q Code background service.",
+      shortDescription: "Set up remote access and the Q3-lab background service.",
       description:
-        "Set up remote access and the Q Code background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
+        "Set up remote access and the Q3-lab background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
       load: () => import("./cli/up.ts").then((m) => m.upCommand),
     },
     {
@@ -252,24 +252,24 @@ function makeSubcommandEntries(
     },
     {
       name: "service",
-      description: "Manage the Q Code background service.",
+      description: "Manage the Q3-lab background service.",
       load: () => import("./cli/service.ts").then((m) => m.serviceCommand),
     },
     {
       name: "update",
       description:
-        "Download a newer qcode and switch this machine to it, including the background service when one is installed.",
+        "Download a newer q3lab and switch this machine to it, including the background service when one is installed.",
       load: () => import("./cli/update.ts").then((m) => m.updateCommand),
     },
     {
       name: "install",
-      description: "Install this version as the `qcode` command.",
+      description: "Install this version as the `q3lab` command.",
       load: () => import("./cli/install.ts").then((m) => m.installCommand),
     },
     {
       name: "uninstall",
       description:
-        "Remove qcode from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
+        "Remove q3lab from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
       load: () => import("./cli/uninstall.ts").then((m) => m.uninstallCommand),
     },
     serviceLauncherCommand,
@@ -306,7 +306,7 @@ function makeSubcommandEntries(
     {
       name: "doctor",
       description:
-        "Inspect this Q Code data directory and repair it. Pauses and restarts the background service as needed.",
+        "Inspect this Q3-lab data directory and repair it. Pauses and restarts the background service as needed.",
       load: () => import("./cli/doctor.ts").then((m) => m.doctorCommand),
     },
     {
@@ -317,14 +317,14 @@ function makeSubcommandEntries(
     {
       name: "triage",
       description:
-        "Investigate a Q Code problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
+        "Investigate a Q3-lab problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
       load: () => import("./cli/triage.ts").then((m) => m.triageCommand),
     },
     cloudEnabled
       ? {
           name: "connect",
           description:
-            "Set up T3 Connect for this machine. Same as `qcode up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
+            "Set up T3 Connect for this machine. Same as `q3lab up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
           load: () => import("./cli/up.ts").then((m) => m.connectCommand),
         }
       : connectUnavailableCommand,
@@ -372,7 +372,7 @@ async function buildCli({
 
   return Command.make(CLI_NAME, { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
-      "Run Q Code in this terminal and open it in your browser. To use it from your other devices, run `qcode up`.",
+      "Run Q3-lab in this terminal and open it in your browser. To use it from your other devices, run `q3lab up`.",
     ),
     Command.withHandler((flags) =>
       Effect.promise(() => import("./cli/serverCommand.ts")).pipe(

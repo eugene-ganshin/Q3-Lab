@@ -18,10 +18,10 @@ const listedPaths = (command: Command.Command.Any, prefix: string): ReadonlyArra
 };
 
 describe("resolveFeedbackSubject", () => {
-  it.effect("keeps every listed qcode command as the subject", () =>
+  it.effect("keeps every listed q3lab command as the subject", () =>
     Effect.gen(function* () {
       const paths = listedPaths(yield* makeCli({ cloudEnabled: true }), "");
-      expect(paths).toContain("qcode thread send");
+      expect(paths).toContain("q3lab thread send");
       expect(paths.filter((path) => resolveFeedbackSubject(path, []) !== path)).toEqual([]);
     }),
   );

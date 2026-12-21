@@ -18,7 +18,7 @@ import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment } from "../../state/server.ts";
 import { copyText, showAlert } from "../../ui/uikit.ts";
 
-const CLI_COMMAND = "npx @eugene-ganshin/q-code triage";
+const CLI_COMMAND = "npx @eugene-ganshin/q3-lab triage";
 
 function nitroClientMetadata(): AuthClientPresentationMetadata {
   const build = t3Platform().getAppBuild();
@@ -26,7 +26,7 @@ function nitroClientMetadata(): AuthClientPresentationMetadata {
   const deviceModel = build.deviceName.trim();
   return {
     // oxlint-disable-next-line t3code/no-untranslated-copy -- product name
-    label: "Q Code Mobile",
+    label: "Q3-lab Mobile",
     deviceType: "mobile",
     ...(Platform.OS === "ios"
       ? { os: "iOS" as const }
@@ -60,7 +60,7 @@ function showTriageFailure(message: string): void {
 }
 
 /**
- * In-app `qcode triage`, matching apps/mobile's `useStartTriage`:
+ * In-app `q3lab triage`, matching apps/mobile's `useStartTriage`:
  * asks the server to prepare the triage session files and source checkout, opens the scratch
  * project, pre-fills a NewChat draft with the triage playbook prompt, and opens NewChat.
  */

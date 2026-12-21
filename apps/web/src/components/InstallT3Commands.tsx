@@ -4,7 +4,7 @@ import { cn } from "~/lib/utils";
 import { CommandBlock } from "./CommandBlock";
 
 /**
- * Setup steps for another computer: install `qcode`, then run `command`. Both installers are shown
+ * Setup steps for another computer: install `q3lab`, then run `command`. Both installers are shown
  * because the browser showing this is often not the computer being set up.
  */
 export function InstallT3Commands({
@@ -17,17 +17,17 @@ export function InstallT3Commands({
   return (
     <div className={cn("space-y-2", className)}>
       <p className="text-xs text-muted-foreground">macOS, Linux</p>
-      <CommandBlock command="curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q-code/main/scripts/install.sh | sh" />
+      <CommandBlock command="curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | sh" />
       <p className="text-xs text-muted-foreground">Windows (PowerShell)</p>
-      <CommandBlock command="irm https://raw.githubusercontent.com/eugene-ganshin/q-code/main/scripts/install.ps1 | iex" />
+      <CommandBlock command="irm https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.ps1 | iex" />
       <p className="text-xs text-muted-foreground">
         <T>Then</T>
       </p>
       <CommandBlock command={command} />
       <p className="text-xs text-muted-foreground">
         <T>
-          Skip the install if you already have <code className="font-mono">qcode</code>. If{" "}
-          <code className="font-mono">qcode</code> is not found after installing, add the folder the
+          Skip the install if you already have <code className="font-mono">q3lab</code>. If{" "}
+          <code className="font-mono">q3lab</code> is not found after installing, add the folder the
           installer names to your PATH.
         </T>
       </p>

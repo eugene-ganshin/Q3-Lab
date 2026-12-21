@@ -73,8 +73,8 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt`Q Code is preparing this environment for secure access through T3 Connect.`
-              : gt`Q Code needs the relay client to make this environment available through T3 Connect.`}
+              ? gt`Q3-lab is preparing this environment for secure access through T3 Connect.`
+              : gt`Q3-lab needs the relay client to make this environment available through T3 Connect.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel scrollFade={false}>
@@ -95,7 +95,7 @@ export function RelayClientInstallDialog() {
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <T>Keep Q Code open while the relay client is installed.</T>
+                <T>Keep Q3-lab open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
@@ -105,7 +105,7 @@ export function RelayClientInstallDialog() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 <T>
-                  Q Code will download and install version{" "}
+                  Q3-lab will download and install version{" "}
                   <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
                 </T>
               </p>

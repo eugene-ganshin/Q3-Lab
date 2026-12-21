@@ -147,7 +147,7 @@ function useCopyMcpUrl() {
       toastManager.add({
         type: "success",
         title: gt`MCP URL copied`,
-        description: gt`Add it to an agent, e.g. claude mcp add --transport http qcode ${{ url }}`,
+        description: gt`Add it to an agent, e.g. claude mcp add --transport http q3lab ${{ url }}`,
       });
     },
     onError: (error) => {
@@ -409,7 +409,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Q Code server inside sentences such as {serverLabel} updated",
+            context: "names a Q3-lab server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -421,7 +421,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Q Code server inside sentences such as {serverLabel} updated",
+            context: "names a Q3-lab server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -873,12 +873,12 @@ function ConfiguredCloudLinkRow({
       ) : linkRevoked ? (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`This environment was removed from T3 Connect. Run \`qcode connect link\` on the host to link it again.`}
+          description={gt`This environment was removed from T3 Connect. Run \`q3lab connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`qcode connect link\` on the host, then restart Q Code there.`}
+          description={gt`Run \`q3lab connect link\` on the host, then restart Q3-lab there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

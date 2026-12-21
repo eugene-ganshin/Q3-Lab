@@ -117,8 +117,8 @@ const discovered = (
     environmentId: EnvironmentId.make(id),
     label,
     endpoint: {
-      httpBaseUrl: `https://${id}.qcode.example`,
-      wsBaseUrl: `wss://${id}.qcode.example`,
+      httpBaseUrl: `https://${id}.q3lab.example`,
+      wsBaseUrl: `wss://${id}.q3lab.example`,
       providerKind: "cloudflare_tunnel",
     },
     linkedAt: "2026-10-01T00:00:00.000Z",
@@ -130,8 +130,8 @@ const discovered = (
       : Option.some({
           environmentId: EnvironmentId.make(id),
           endpoint: {
-            httpBaseUrl: `https://${id}.qcode.example`,
-            wsBaseUrl: `wss://${id}.qcode.example`,
+            httpBaseUrl: `https://${id}.q3lab.example`,
+            wsBaseUrl: `wss://${id}.q3lab.example`,
             providerKind: "cloudflare_tunnel",
           },
           status: "online",

@@ -134,7 +134,7 @@ const withTempDirectory = <A, E, R>(
     (root) => Effect.promise(() => NodeFSP.rm(root, { recursive: true, force: true })),
   );
 
-describe("qcode server command safety", () => {
+describe("q3lab server command safety", () => {
   it.effect("rejects unknown command words without creating a home or project", () =>
     withTempDirectory("t3-cli-unknown-", (root) =>
       Effect.gen(function* () {
@@ -160,7 +160,7 @@ describe("qcode server command safety", () => {
   );
 });
 
-describe("qcode app", () => {
+describe("q3lab app", () => {
   it.live.each(["permissions", "owner", "symlink", "missing owner"] as const)(
     "rejects unsafe %s on the socket directory before sending",
     (unsafe) =>
@@ -175,7 +175,7 @@ describe("qcode app", () => {
                 Effect.sync(() => setProcessEnv("TMPDIR", root)),
                 (restore) => Effect.sync(restore),
               );
-              const baseDir = NodePath.join(root, ".qcode");
+              const baseDir = NodePath.join(root, ".q3lab");
               const userId = yield* HostProcess.UserId;
               assert(userId !== undefined);
               const expectedUserId =
@@ -208,7 +208,7 @@ describe("qcode app", () => {
       }),
   );
 
-  it.effect("uses QCODE_HOME or --base-dir and sends the default or explicit path", () =>
+  it.effect("uses Q3LAB_HOME or --base-dir and sends the default or explicit path", () =>
     withTempDirectory("t3-app-command-test-", (root) =>
       Effect.gen(function* () {
         const baseDir = NodePath.join(root, "t3-home");
@@ -217,7 +217,7 @@ describe("qcode app", () => {
         const workingDirectory = yield* HostProcess.WorkingDirectory;
         const desktop = yield* fakeDesktop({ baseDir });
 
-        yield* runCli(["app"], { QCODE_HOME: baseDir });
+        yield* runCli(["app"], { Q3LAB_HOME: baseDir });
         yield* runCli(["app", explicitPath, "--base-dir", baseDir]);
 
         expect(desktop.received.map((request) => request.workspaceRoot)).toEqual([

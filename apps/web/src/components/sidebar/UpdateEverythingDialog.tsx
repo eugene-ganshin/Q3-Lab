@@ -166,7 +166,7 @@ function UpdateEverythingDialogContent({
               </T>
             ) : (
               <>
-                Q Code <span className="font-mono text-xs">{version}</span>
+                Q3-lab <span className="font-mono text-xs">{version}</span>
               </>
             )}
             {version !== null && providerCount > 0 ? " · " : null}
@@ -206,7 +206,7 @@ function UpdateEverythingDialogContent({
                   <span role="columnheader">
                     <T>Machine</T>
                   </span>
-                  <span role="columnheader">Q Code</span>
+                  <span role="columnheader">Q3-lab</span>
                   <span role="columnheader">
                     <T>Providers</T>
                   </span>

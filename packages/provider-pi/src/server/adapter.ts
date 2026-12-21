@@ -504,7 +504,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
             environment: {
               ...options.environment,
               ...ProviderAdapter.runtimePolicyEnvironment(input.runtimePolicy),
-              QCODE_THREAD_ID: input.threadId,
+              Q3LAB_THREAD_ID: input.threadId,
             },
             mcpSession,
             extensionPath,
@@ -535,7 +535,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
                 ? trackAgentProcess(agentScope, connectionScope, pid, "pi", input.threadId)
                 : agentScope.hold(scopeUnit, pid),
           });
-          // Its tools carry QCODE_THREAD_ID, so port discovery must scan while Pi runs.
+          // Its tools carry Q3LAB_THREAD_ID, so port discovery must scan while Pi runs.
           const trackAgent = host.trackAgent;
           if (trackAgent !== undefined) {
             yield* Effect.acquireRelease(Effect.sync(trackAgent), (release) =>
@@ -3266,7 +3266,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
             const disposition = recordString(result, "disposition");
             if (disposition !== undefined && disposition !== "handled") {
               return yield* protocolError(
-                "Q Code's Pi extension did not take the prepared compaction",
+                "Q3-lab's Pi extension did not take the prepared compaction",
               );
             }
             if (payload === undefined) preparedMayBeInstalled = false;
@@ -3325,7 +3325,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
                 environment: {
                   ...options.environment,
                   ...copyInput.environment,
-                  QCODE_THREAD_ID: input.threadId,
+                  Q3LAB_THREAD_ID: input.threadId,
                 },
                 mcpSession,
                 extensionPath,
@@ -4049,7 +4049,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
           // Pi before 0.99 acknowledges a handled extension command without a disposition.
           const disposition = recordString(result, "disposition");
           if (disposition !== undefined && disposition !== "handled") {
-            return yield* protocolError("Q Code's Pi extension did not apply the service tier");
+            return yield* protocolError("Q3-lab's Pi extension did not apply the service tier");
           }
           serviceTierMayBeSet = serviceTier !== null;
         }

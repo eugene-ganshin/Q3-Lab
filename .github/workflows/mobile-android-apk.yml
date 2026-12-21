@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: write
     env:
-      PACKAGE_NAME: com.quantron.qcode
+      PACKAGE_NAME: com.quantron.q3lab
     steps:
       - id: credentials
         name: Check for Play credentials

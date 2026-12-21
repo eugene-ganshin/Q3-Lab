@@ -18,7 +18,7 @@ function needsConsoleStdin(input: {
   return (
     input.platform === "win32" &&
     // Set only by the launcher (DesktopCliShim), never for the desktop backend.
-    input.env.QCODE_DESKTOP_CLI_LAUNCHER === "1" &&
+    input.env.Q3LAB_DESKTOP_CLI_LAUNCHER === "1" &&
     input.stdinMissing &&
     input.stdoutIsConsole
   );
@@ -75,8 +75,8 @@ export function attachConsoleStdin(overrides?: Partial<ConsoleStdinIo>): number 
     stdinMissing: isMissingInput(0, io),
     stdoutIsConsole: io.isatty(1),
   });
-  // The launcher marker must not propagate to child shells or qcode processes.
-  delete io.env.QCODE_DESKTOP_CLI_LAUNCHER;
+  // The launcher marker must not propagate to child shells or q3lab processes.
+  delete io.env.Q3LAB_DESKTOP_CLI_LAUNCHER;
   if (!needed) return undefined;
   let fd: number;
   try {

@@ -77,7 +77,7 @@ export function trackAgentProcess(
 }
 
 export interface AgentControlGroups {
-  /** Relative to the cgroup root, such as `/user.slice/.../app-qcode-agents.slice`. */
+  /** Relative to the cgroup root, such as `/user.slice/.../app-q3lab-agents.slice`. */
   readonly slice: string;
   readonly scopes: ReadonlyArray<{
     readonly path: string;

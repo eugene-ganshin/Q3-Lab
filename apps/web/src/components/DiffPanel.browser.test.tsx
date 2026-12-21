@@ -621,7 +621,7 @@ it("skips diff, patch, status, checkpoint, and ref queries while hidden and load
     {
       runId: RunId.make("run-1"),
       checkpointTurnCount: 1,
-      checkpointRef: CheckpointRef.make("refs/qcode/root-1"),
+      checkpointRef: CheckpointRef.make("refs/q3lab/root-1"),
       status: "ready",
       files: [],
       assistantMessageId: null,

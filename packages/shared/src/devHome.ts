@@ -1,4 +1,4 @@
-/** Worktrees use isolated .qcode state; ambient QCODE_HOME could otherwise select the live userdata database. */
+/** Worktrees use isolated .q3lab state; ambient Q3LAB_HOME could otherwise select the live userdata database. */
 
 import { HOME_DIRECTORY } from "./product.ts";
 import * as Effect from "effect/Effect";

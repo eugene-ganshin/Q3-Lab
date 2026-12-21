@@ -272,7 +272,7 @@ export const hiddenWhileThreadGroupsOff = (): boolean => {
   return scope?.threadGroups === true;
 };
 
-/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `qcode feedback`. */
+/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `q3lab feedback`. */
 export const hiddenWhileFeedbackOff = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
@@ -342,7 +342,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling Q Code thread, so it needs an agent running inside Q Code. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling Q3-lab thread, so it needs an agent running inside Q3-lab. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

@@ -49,7 +49,7 @@ export class ServerAlreadyRunningError extends Schema.TaggedError<ServerAlreadyR
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A Q Code server already owns ${this.stateDir}. Stop that server, or use a separate Q Code home and pair with it, then retry. No server was stopped. server-owner.sqlite is the ownership lock; do not delete it while a server is running.`;
+    return `A Q3-lab server already owns ${this.stateDir}. Stop that server, or use a separate Q3-lab home and pair with it, then retry. No server was stopped. server-owner.sqlite is the ownership lock; do not delete it while a server is running.`;
   }
 }
 
@@ -60,7 +60,7 @@ export class OlderBootServiceError extends Schema.TaggedError<OlderBootServiceEr
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A Q Code background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`qcode update\` and let it restart (or run \`qcode service restart\` if the update is already installed). If the older launcher cannot update, run \`qcode service uninstall\`, then reinstall with \`qcode service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx @eugene-ganshin/q-code@latest\` if \`qcode\` is not installed or is outdated. Then retry. No server was stopped.`;
+    return `A Q3-lab background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`q3lab update\` and let it restart (or run \`q3lab service restart\` if the update is already installed). If the older launcher cannot update, run \`q3lab service uninstall\`, then reinstall with \`q3lab service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx @eugene-ganshin/q3-lab@latest\` if \`q3lab\` is not installed or is outdated. Then retry. No server was stopped.`;
   }
 }
 
@@ -71,7 +71,7 @@ export class BootServiceUpdatingError extends Schema.TaggedError<BootServiceUpda
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `The Q Code background service for ${this.baseDir} is updating. Wait for the update to finish or roll back, then retry.`;
+    return `The Q3-lab background service for ${this.baseDir} is updating. Wait for the update to finish or roll back, then retry.`;
   }
 }
 
@@ -359,7 +359,7 @@ export const acquireServerOwnership = Effect.fn("acquireServerOwnership")(functi
         current.ino !== lock.identity.ino;
     }
     yield* Effect.logError(
-      `Server ownership lock at ${lockPath} was deleted or replaced. Another server may now share this Q Code home. Stop any other server using this home, then restart this server. Do not delete server-owner.sqlite while a server is running.`,
+      `Server ownership lock at ${lockPath} was deleted or replaced. Another server may now share this Q3-lab home. Stop any other server using this home, then restart this server. Do not delete server-owner.sqlite while a server is running.`,
     );
   }).pipe(Effect.forkScoped);
 

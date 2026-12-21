@@ -111,7 +111,7 @@ const makeHarness = Effect.fn(function* (options: {
   const tempRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-setup-runner-" });
   const logsDir = path.join(tempRoot, "logs");
   const projectRoot = path.join(tempRoot, "repo");
-  const worktreePath = path.join(projectRoot, ".qcode", "worktrees", "feature");
+  const worktreePath = path.join(projectRoot, ".q3lab", "worktrees", "feature");
   yield* fs.makeDirectory(worktreePath, { recursive: true });
 
   const listeners = new Set<(event: TerminalEvent) => Effect.Effect<void>>();
@@ -618,14 +618,14 @@ const pwshAvailable =
 
 describe.skipIf(!pwshAvailable)("PowerShell setup completion", () => {
   it.live.each([
-    { name: "a failed cmdlet", command: "Get-Item ./.qcode-missing-path", exitCode: 1 },
+    { name: "a failed cmdlet", command: "Get-Item ./.q3lab-missing-path", exitCode: 1 },
     { name: "a missing command", command: "t3-missing-command", exitCode: 1 },
     { name: "a throw", command: "Write-Output started\r\nthrow 'boom'", exitCode: 1 },
     { name: "a syntax error", command: "if (", exitCode: 1 },
     { name: "a native exit code", command: "pwsh -NoProfile -Command 'exit 7'", exitCode: 7 },
     {
       name: "a failed cmdlet after a native success",
-      command: "pwsh -NoProfile -Command 'exit 0'\r\nGet-Item ./.qcode-missing-path",
+      command: "pwsh -NoProfile -Command 'exit 0'\r\nGet-Item ./.q3lab-missing-path",
       exitCode: 1,
     },
     {
@@ -635,7 +635,7 @@ describe.skipIf(!pwshAvailable)("PowerShell setup completion", () => {
     },
     {
       name: "a failed cmdlet in a named block",
-      command: "end {\r\n  Get-Item ./.qcode-missing-path\r\n}",
+      command: "end {\r\n  Get-Item ./.q3lab-missing-path\r\n}",
       exitCode: 1,
     },
     { name: "a script of named blocks", command: "end {\r\n  Write-Output ok\r\n}", exitCode: 0 },

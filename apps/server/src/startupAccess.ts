@@ -267,7 +267,7 @@ export const renderTerminalQrCode = (value: string, margin = 2): string => {
 
 const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "Q Code server is ready.",
+    "Q3-lab server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,
@@ -343,7 +343,7 @@ const issueHeadlessServeAccessInfo = Effect.fn("issueHeadlessServeAccessInfo")(f
 });
 
 /**
- * What `qcode serve` prints once it is ready. A terminal gets pairing details. The background
+ * What `q3lab serve` prints once it is ready. A terminal gets pairing details. The background
  * service's output is its log file, so it gets the address and the command that pairs a device.
  */
 export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (options: {
@@ -361,10 +361,10 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
   const { baseDir } = yield* ServerConfig.ServerConfig;
   const pairCommand =
     baseDir === (yield* resolveBaseDir(undefined))
-      ? "qcode pair"
-      : `qcode pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
+      ? "q3lab pair"
+      : `q3lab pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
   return [
-    "Q Code server is ready.",
+    "Q3-lab server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
     `Run \`${pairCommand}\` on this machine to connect a device.`,
     "",

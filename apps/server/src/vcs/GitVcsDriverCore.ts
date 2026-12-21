@@ -104,7 +104,7 @@ function filterPrivateCheckpointRefs(stdout: string): string {
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 /** T3's record of the branch, named as on the host, that a branch was cut from. */
-const branchBaseConfigKey = (branch: string) => `branch.${branch}.qcode-merge-base`;
+const branchBaseConfigKey = (branch: string) => `branch.${branch}.q3lab-merge-base`;
 /**
  * Where T3 kept that record before it had a key of its own, for every host alike: the GitHub
  * CLI's key, which branches cut before then still carry instead.
@@ -230,7 +230,7 @@ const STATUS_UPSTREAM_REFRESH_ENV = Object.freeze({
   SSH_ASKPASS_REQUIRE: "never",
 } satisfies NodeJS.ProcessEnv);
 const upstreamRefreshEnvironment = Effect.map(HostProcess.Environment, (environment) =>
-  environment.QCODE_GIT_PRESERVE_ASKPASS === "1"
+  environment.Q3LAB_GIT_PRESERVE_ASKPASS === "1"
     ? { ...STATUS_UPSTREAM_REFRESH_ENV, GIT_ASKPASS: environment.GIT_ASKPASS ?? "" }
     : STATUS_UPSTREAM_REFRESH_ENV,
 );
@@ -1771,7 +1771,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           });
         // cmd wrappers truncate multiline commits; leave git.cmd handling to Node lookup.
         const executable = resolved.shell ? "git" : resolved.command;
-        // Git would otherwise inherit the server's own score, which `qcode service protect` lowers.
+        // Git would otherwise inherit the server's own score, which `q3lab service protect` lowers.
         const [spawnCommand, spawnCommandArgs] =
           input.raisesOomScore && hostPlatform === "linux"
             ? [
@@ -3699,7 +3699,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     options?: { readonly allowRemoteOfCurrent?: boolean },
     trace?: { dependsOnRemoteOfCurrent: boolean; degraded: boolean },
   ) {
-    const configuredBaseRef = yield* readConfigValue(cwd, `branch.${refName}.qcode-merge-base-ref`);
+    const configuredBaseRef = yield* readConfigValue(cwd, `branch.${refName}.q3lab-merge-base-ref`);
     if (
       configuredBaseRef?.startsWith("refs/heads/") ||
       configuredBaseRef?.startsWith("refs/remotes/")
@@ -4228,7 +4228,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       );
       const branchConfig = new Map(configRows.filter(([key]) => isCurrentBranchKey(key)));
       const configValue = (key: string) => trimAsciiWhitespace(branchConfig.get(key) ?? "");
-      const configuredBaseRef = configValue(`${branchPrefix}qcode-merge-base-ref`);
+      const configuredBaseRef = configValue(`${branchPrefix}q3lab-merge-base-ref`);
       const configuredBase =
         configValue(branchBaseConfigKey(branch ?? "")) ||
         configValue(legacyBranchBaseConfigKey(branch ?? ""));
@@ -4522,7 +4522,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       Effect.tryPromise({
         try: async () => {
           const original = indexFileStamp(indexPath);
-          const copyPath = `${indexPath}.qcode-refresh-${process.pid}-${++indexRefreshCopies}`;
+          const copyPath = `${indexPath}.q3lab-refresh-${process.pid}-${++indexRefreshCopies}`;
           await NodeFS.promises.copyFile(indexPath, copyPath, NodeFS.constants.COPYFILE_EXCL);
           return { copyPath, original };
         },
@@ -6186,10 +6186,10 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           key: branchBaseConfigKey(branch),
           value: upstream.branchName,
         });
-        if (!(yield* readConfigValue(cwd, `branch.${branch}.qcode-merge-base-ref`))) {
+        if (!(yield* readConfigValue(cwd, `branch.${branch}.q3lab-merge-base-ref`))) {
           yield* writeConfigValue({
             cwd,
-            key: `branch.${branch}.qcode-merge-base-ref`,
+            key: `branch.${branch}.q3lab-merge-base-ref`,
             value:
               upstream.remoteName === "."
                 ? `refs/heads/${upstream.branchName}`
@@ -9620,7 +9620,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     // Waiting here would hold up the thread's agent, and refreshing in place later would hold the
     // index lock while its setup script and agent run Git. So refresh a copy in the background and
     // take the lock only to swap it in, unless Git holds it or the index changed since the copy.
-    const copyPath = `${indexPath}.qcode-refresh`;
+    const copyPath = `${indexPath}.q3lab-refresh`;
     const lockPath = `${indexPath}.lock`;
     const stamp = () => {
       const info = NodeFS.statSync(indexPath);
@@ -10247,7 +10247,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           // The base key names a branch on the host; this one keeps the remote it came from.
           yield* writeConfigValue({
             cwd: input.cwd,
-            key: `branch.${newRefName}.qcode-merge-base-ref`,
+            key: `branch.${newRefName}.q3lab-merge-base-ref`,
             value: base.baseRef,
           });
         }
@@ -10306,7 +10306,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const remoteName = input.remoteName ?? (yield* resolvePrimaryRemoteName(input.cwd));
     // A private ref, not a branch (it may be checked out elsewhere) and not FETCH_HEAD (any
     // other fetch in this worktree can replace it before it is read).
-    const fetchedRef = `refs/qcode/fetch-ref/${yield* random.uuidV4()}`;
+    const fetchedRef = `refs/q3lab/fetch-ref/${yield* random.uuidV4()}`;
     const dropFetchedRef = executeGit(
       "GitVcsDriver.fetchRefCommit.dropRef",
       input.cwd,
@@ -10426,7 +10426,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           yield* executeGit(
             "GitVcsDriver.refreshCheckedOutBranch.keepPrevious",
             input.cwd,
-            ["update-ref", "refs/qcode/pre-refresh", headCommit],
+            ["update-ref", "refs/q3lab/pre-refresh", headCommit],
             { fallbackErrorDetail: "git failed to record the previous checkout commit" },
           );
         }

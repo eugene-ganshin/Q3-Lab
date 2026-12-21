@@ -72,7 +72,7 @@ const withImporter = Effect.fnUntraced(function* () {
         Layer.provide(DesktopManagedPolicy.layerTest()),
         Layer.provide(layerEnvironment),
         Layer.provide(Layer.succeed(HostProcess.Platform, "darwin")),
-        Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/Applications/Q Code.app")),
+        Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/Applications/Q3-lab.app")),
         Layer.provide(NodeServices.layer),
       ),
     ),
@@ -176,7 +176,7 @@ describe("BrowserImport.importCookies", () => {
         assert.deepEqual(
           yield* importer.importCookies({
             input,
-            scope: "persist:qcode-preview-test",
+            scope: "persist:q3lab-preview-test",
             persistent: true,
           }),
           { imported: 1, skipped: 0, skippedDomains: [] },
@@ -220,7 +220,7 @@ describe("BrowserImport.importCookies", () => {
             sourceProfileDirectory: "../../../../secrets",
             targetProfileId: "default",
           },
-          scope: "persist:qcode-preview-test",
+          scope: "persist:q3lab-preview-test",
           persistent: true,
         })
         .pipe(Effect.flip);
@@ -245,7 +245,7 @@ describe("BrowserImport.importCookies", () => {
               sourceProfileDirectory: "Default",
               targetProfileId: "default",
             },
-            scope: "persist:qcode-preview-test",
+            scope: "persist:q3lab-preview-test",
             persistent: true,
           })
           .pipe(Effect.flip);

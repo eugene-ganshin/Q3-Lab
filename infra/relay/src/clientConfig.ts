@@ -30,13 +30,13 @@ export class RelayUrlUnavailableError extends Schema.TaggedError<RelayUrlUnavail
 
 const relayClientConfigEnv = (config: RelayClientConfig & { readonly url: string }) =>
   ({
-    QCODE_RELAY_URL: config.url,
-    QCODE_MOBILE_OTLP_TRACES_URL: config.mobileTracingUrl,
-    QCODE_MOBILE_OTLP_TRACES_DATASET: config.mobileTracingDataset,
-    QCODE_MOBILE_OTLP_TRACES_TOKEN: config.mobileTracingToken,
-    QCODE_RELAY_CLIENT_OTLP_TRACES_URL: config.clientTracingUrl,
-    QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET: config.clientTracingDataset,
-    QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.clientTracingToken,
+    Q3LAB_RELAY_URL: config.url,
+    Q3LAB_MOBILE_OTLP_TRACES_URL: config.mobileTracingUrl,
+    Q3LAB_MOBILE_OTLP_TRACES_DATASET: config.mobileTracingDataset,
+    Q3LAB_MOBILE_OTLP_TRACES_TOKEN: config.mobileTracingToken,
+    Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL: config.clientTracingUrl,
+    Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET: config.clientTracingDataset,
+    Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.clientTracingToken,
   }) as const;
 
 export class EnvValueNotSingleLineError extends Schema.TaggedError<EnvValueNotSingleLineError>()(
@@ -94,7 +94,7 @@ export const PublishClientConfig = Alchemy.Action(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const override = yield* Config.String("QCODE_RELAY_CLIENT_CONFIG_ENV").pipe(Config.option);
+    const override = yield* Config.String("Q3LAB_RELAY_CLIENT_CONFIG_ENV").pipe(Config.option);
     const repoRootEnv = path.fromFileUrl(new URL("../../../.env", import.meta.url));
     const target = Option.isSome(override) ? override.value : yield* repoRootEnv;
     return Effect.fn(function* (input: RelayClientConfig) {

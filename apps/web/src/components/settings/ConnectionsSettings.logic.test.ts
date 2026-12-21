@@ -40,7 +40,7 @@ describe("togglePairingScopeSelection", () => {
 
 describe("resolveCurrentOriginPairingUrl", () => {
   it.each([
-    ["qcode://app/settings/connections", null],
+    ["q3lab://app/settings/connections", null],
     ["http://127.0.0.1:3774/settings", null],
     ["http://t3.localhost:4773/settings/connections", null],
     ["http://t3.localhost.:4773/settings", null],

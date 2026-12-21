@@ -411,7 +411,7 @@ const syncAntigravityUserSkillsConfig = Effect.fn("syncAntigravityUserSkillsConf
           );
       if (current !== undefined && current !== "" && current !== desired) {
         const legacyCopy = yield* fs
-          .readFileString(path.join(input.profileDirectory, ".qcode-rule-copies.json"))
+          .readFileString(path.join(input.profileDirectory, ".q3lab-rule-copies.json"))
           .pipe(
             Effect.map(
               (text) => Option.getOrUndefined(decodeRuleCopies(text))?.["config/skills.json"],

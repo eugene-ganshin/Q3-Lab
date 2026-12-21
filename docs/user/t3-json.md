@@ -1,6 +1,6 @@
 # Project configuration (`t3.json`) and actions
 
-Check a `t3.json` file into your repository root to share project actions (setup, dev, test, and cleanup scripts), worktree defaults, icons, and multi-repo settings with everyone opening the repo in Q Code.
+Check a `t3.json` file into your repository root to share project actions (setup, dev, test, and cleanup scripts), worktree defaults, icons, and multi-repo settings with everyone opening the repo in Q3-lab.
 
 ## Inheritance order
 
@@ -21,7 +21,7 @@ Add `"$schema": "https://t3.codes/schema/t3.json"` for editor autocomplete and v
   "iconPath": "assets/logo.svg",
   "defaultThreadEnvMode": "worktree",
   "worktreeSubmodules": "top-level",
-  "worktreeSparsePatternsPath": ".qcode/sparse-checkout",
+  "worktreeSparsePatternsPath": ".q3lab/sparse-checkout",
   "ignoreRepositories": ["vendor/big"],
   "scripts": [
     {

@@ -1,2 +1,2 @@
 // Legacy background services still enter the npm package through this path.
-import "../bin/qcode.mjs";
+import "../bin/q3lab.mjs";

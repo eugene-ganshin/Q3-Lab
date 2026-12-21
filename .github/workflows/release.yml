@@ -204,7 +204,7 @@ jobs:
             echo "release_channel=stable" >> "$GITHUB_OUTPUT"
             echo "version=$version" >> "$GITHUB_OUTPUT"
             echo "tag=v$version" >> "$GITHUB_OUTPUT"
-            echo "name=Q Code v$version" >> "$GITHUB_OUTPUT"
+            echo "name=Q3-lab v$version" >> "$GITHUB_OUTPUT"
             echo "cli_dist_tag=latest" >> "$GITHUB_OUTPUT"
             if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
@@ -391,7 +391,7 @@ jobs:
         with:
           task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
 
-      # No Electron setup here: `qcode` (apps/server) has no Electron dependency
+      # No Electron setup here: `q3lab` (apps/server) has no Electron dependency
       # and none of its tests touch the runtime. Only the non-server `test`
       # job, which covers @t3tools/desktop, needs the download.
       # Cache the pinned browser and skip apt unless shared libraries are missing.
@@ -487,9 +487,9 @@ jobs:
           token="$(field clientTracingToken)"
           echo "::add-mask::$token"
           {
-            echo "QCODE_RELAY_CLIENT_OTLP_TRACES_URL=$url"
-            echo "QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET=$dataset"
-            echo "QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=$token"
+            echo "Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL=$url"
+            echo "Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET=$dataset"
+            echo "Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN=$token"
           } > "$RUNNER_TEMP/relay-client-tracing.env"
 
       - name: Upload relay client tracing config
@@ -509,11 +509,11 @@ jobs:
           set -euo pipefail
 
           if [[ "$PREVIEW" == "true" ]]; then
-            env_example() { sed -n "s|^QCODE_$1=||p" .env.example; }
+            env_example() { sed -n "s|^Q3LAB_$1=||p" .env.example; }
             CLERK_PUBLISHABLE_KEY="$(env_example CLERK_PUBLISHABLE_KEY)"
             CLERK_JWT_TEMPLATE="$(env_example CLERK_JWT_TEMPLATE)"
             CLERK_CLI_OAUTH_CLIENT_ID="$(env_example CLERK_CLI_OAUTH_CLIENT_ID)"
-            RELAY_DOMAIN="$(sed -n 's|^QCODE_RELAY_URL=https://||p' .env.example)"
+            RELAY_DOMAIN="$(sed -n 's|^Q3LAB_RELAY_URL=https://||p' .env.example)"
           fi
 
           relay_domain="${RELAY_DOMAIN:-}"
@@ -557,10 +557,10 @@ jobs:
     outputs:
       npm_launcher_artifact_id: ${{ steps.npm_launcher.outputs.artifact-id }}
     env:
-      QCODE_CLERK_PUBLISHABLE_KEY: ${{ needs.relay_public_config.outputs.clerk_publishable_key }}
-      QCODE_CLERK_JWT_TEMPLATE: ${{ needs.relay_public_config.outputs.clerk_jwt_template }}
-      QCODE_CLERK_CLI_OAUTH_CLIENT_ID: ${{ needs.relay_public_config.outputs.clerk_cli_oauth_client_id }}
-      QCODE_RELAY_URL: ${{ needs.relay_public_config.outputs.relay_url }}
+      Q3LAB_CLERK_PUBLISHABLE_KEY: ${{ needs.relay_public_config.outputs.clerk_publishable_key }}
+      Q3LAB_CLERK_JWT_TEMPLATE: ${{ needs.relay_public_config.outputs.clerk_jwt_template }}
+      Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID: ${{ needs.relay_public_config.outputs.clerk_cli_oauth_client_id }}
+      Q3LAB_RELAY_URL: ${{ needs.relay_public_config.outputs.relay_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -597,7 +597,7 @@ jobs:
         shell: bash
         run: |
           config_path="$RUNNER_TEMP/relay-client-tracing/relay-client-tracing.env"
-          tracing_token="$(sed -n 's/^QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=//p' "$config_path")"
+          tracing_token="$(sed -n 's/^Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN=//p' "$config_path")"
           echo "::add-mask::$tracing_token"
           cat "$config_path" >> "$GITHUB_ENV"
 
@@ -628,7 +628,7 @@ jobs:
       # other repositories report "dev" telemetry.
       - name: Build JS bundle
         env:
-          QCODE_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && needs.preflight.outputs.release_channel || 'dev' }}
+          Q3LAB_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && needs.preflight.outputs.release_channel || 'dev' }}
         run: vp run ${{ steps.bundle_build.outputs.script }}
 
       # Upload only the expected hidden file, without opting all build outputs into hidden uploads.
@@ -664,7 +664,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-launcher
-          path: npm-packages/qcode.tgz
+          path: npm-packages/q3lab.tgz
           if-no-files-found: error
           retention-days: 30
 
@@ -967,7 +967,7 @@ jobs:
         timeout-minutes: 5
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          PACKAGE_NAME: com.quantron.qcode
+          PACKAGE_NAME: com.quantron.q3lab
           APK_OUTPUT_DIR: ${{ runner.temp }}/android-apk
         run: |
           if [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" ]; then
@@ -1005,7 +1005,7 @@ jobs:
           set -euo pipefail
           cd release-assets
           shopt -s nullglob
-          archives=(qcode-*.tar.gz qcode-*.zip)
+          archives=(q3lab-*.tar.gz q3lab-*.zip)
           if [[ ${#archives[@]} -eq 0 ]]; then
             echo "No CLI archives were produced." >&2
             exit 1
@@ -1110,7 +1110,7 @@ jobs:
           > [!WARNING]
           > **This is a preview build. Do not install it unless you know exactly why you are here.**
           >
-          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want Q Code, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
+          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want Q3-lab, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
 
           Built from `${{ needs.preflight.outputs.ref }}`.
           EOF
@@ -1227,7 +1227,7 @@ jobs:
             const { readNightlyPointer } = require('./.github/scripts/check-nightly-release.cjs');
             await readNightlyPointer({ context, expectedTag: process.env.RELEASE_TAG });
 
-  # The `qcode` npm package is a launcher that downloads this version's CLI
+  # The `q3lab` npm package is a launcher that downloads this version's CLI
   # archive from the GitHub Release, so it publishes only once that release
   # exists. A preview release stays a draft, whose files are not public, so
   # a preview never publishes the launcher.
@@ -1237,7 +1237,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.release.result == 'success' && needs.preflight.outputs.release_channel != 'preview' }}
     runs-on: ubuntu-24.04 # blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 15
-    # npm's trusted publisher for `qcode` names this environment, which admits only
+    # npm's trusted publisher for `q3lab` names this environment, which admits only
     # main and v* tags.
     environment: production
     permissions:
@@ -1295,9 +1295,9 @@ jobs:
         env:
           RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
         run: |
-          built="$(tar -xzOf npm-packages/qcode.tgz package/package.json | jq -r .version)"
+          built="$(tar -xzOf npm-packages/q3lab.tgz package/package.json | jq -r .version)"
           if [[ "$built" != "$RELEASE_VERSION" ]]; then
-            echo "::error::npm-launcher holds qcode@$built, expected qcode@$RELEASE_VERSION." >&2
+            echo "::error::npm-launcher holds q3lab@$built, expected q3lab@$RELEASE_VERSION." >&2
             exit 1
           fi
 
@@ -1306,7 +1306,7 @@ jobs:
           DIST_TAG: ${{ needs.preflight.outputs.cli_dist_tag }}
         run: |
           # The ./ keeps npm from reading the path as a GitHub owner/repo spec.
-          if ! npm publish --access public --tag "$DIST_TAG" --provenance ./npm-packages/qcode.tgz; then
+          if ! npm publish --access public --tag "$DIST_TAG" --provenance ./npm-packages/q3lab.tgz; then
             echo "::error::npm publish failed. Make sure package t3 has a trusted publisher registered for .github/workflows/release.yml (see docs/operations/03_release.md)." >&2
             exit 1
           fi
@@ -1336,11 +1336,11 @@ jobs:
     outputs:
       deployment_url: ${{ steps.deploy.outputs.deployment_url }}
     env:
-      QCODE_CLERK_PUBLISHABLE_KEY: ${{ needs.relay_public_config.outputs.clerk_publishable_key }}
-      QCODE_CLERK_JWT_TEMPLATE: ${{ needs.relay_public_config.outputs.clerk_jwt_template }}
-      QCODE_CLERK_CLI_OAUTH_CLIENT_ID: ${{ needs.relay_public_config.outputs.clerk_cli_oauth_client_id }}
-      QCODE_RELAY_URL: ${{ needs.relay_public_config.outputs.relay_url }}
-      QCODE_WEB_ROUTER_URL: ${{ vars.QCODE_WEB_ROUTER_URL }}
+      Q3LAB_CLERK_PUBLISHABLE_KEY: ${{ needs.relay_public_config.outputs.clerk_publishable_key }}
+      Q3LAB_CLERK_JWT_TEMPLATE: ${{ needs.relay_public_config.outputs.clerk_jwt_template }}
+      Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID: ${{ needs.relay_public_config.outputs.clerk_cli_oauth_client_id }}
+      Q3LAB_RELAY_URL: ${{ needs.relay_public_config.outputs.relay_url }}
+      Q3LAB_WEB_ROUTER_URL: ${{ vars.Q3LAB_WEB_ROUTER_URL }}
       VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
     steps:
       - name: Checkout
@@ -1367,7 +1367,7 @@ jobs:
         shell: bash
         run: |
           config_path="$RUNNER_TEMP/relay-client-tracing/relay-client-tracing.env"
-          tracing_token="$(sed -n 's/^QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=//p' "$config_path")"
+          tracing_token="$(sed -n 's/^Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN=//p' "$config_path")"
           echo "::add-mask::$tracing_token"
           cat "$config_path" >> "$GITHUB_ENV"
 
@@ -1393,7 +1393,7 @@ jobs:
             exit 1
           fi
 
-          router_url="${QCODE_WEB_ROUTER_URL:-https://app.t3.codes}"
+          router_url="${Q3LAB_WEB_ROUTER_URL:-https://app.t3.codes}"
           if [[ "${{ needs.preflight.outputs.release_channel }}" == "stable" ]]; then
             channel_name="latest"
           else
@@ -1410,13 +1410,13 @@ jobs:
               --token "$VERCEL_TOKEN" \
               --scope "${VERCEL_TEAM_SLUG:-$VERCEL_ORG_ID}" \
               --build-env "APP_VERSION=${{ needs.preflight.outputs.version }}" \
-              --build-env "QCODE_CLERK_PUBLISHABLE_KEY=${QCODE_CLERK_PUBLISHABLE_KEY:-}" \
-              --build-env "QCODE_CLERK_JWT_TEMPLATE=${QCODE_CLERK_JWT_TEMPLATE:-}" \
-              --build-env "QCODE_CLERK_CLI_OAUTH_CLIENT_ID=${QCODE_CLERK_CLI_OAUTH_CLIENT_ID:-}" \
-              --build-env "QCODE_RELAY_URL=${QCODE_RELAY_URL:-}" \
-              --build-env "QCODE_RELAY_CLIENT_OTLP_TRACES_URL=${QCODE_RELAY_CLIENT_OTLP_TRACES_URL:-}" \
-              --build-env "QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET=${QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET:-}" \
-              --build-env "QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=${QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN:-}" \
+              --build-env "Q3LAB_CLERK_PUBLISHABLE_KEY=${Q3LAB_CLERK_PUBLISHABLE_KEY:-}" \
+              --build-env "Q3LAB_CLERK_JWT_TEMPLATE=${Q3LAB_CLERK_JWT_TEMPLATE:-}" \
+              --build-env "Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID=${Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID:-}" \
+              --build-env "Q3LAB_RELAY_URL=${Q3LAB_RELAY_URL:-}" \
+              --build-env "Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL=${Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL:-}" \
+              --build-env "Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET=${Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET:-}" \
+              --build-env "Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN=${Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN:-}" \
               --build-env "VITE_HOSTED_APP_URL=$router_url" \
               --build-env "VITE_HOSTED_APP_CHANNEL=$channel_name"
           )"
@@ -1441,9 +1441,9 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      QCODE_WEB_ROUTER_URL: ${{ vars.QCODE_WEB_ROUTER_URL }}
-      QCODE_WEB_LATEST_DOMAIN: ${{ vars.QCODE_WEB_LATEST_DOMAIN }}
-      QCODE_WEB_NIGHTLY_DOMAIN: ${{ vars.QCODE_WEB_NIGHTLY_DOMAIN }}
+      Q3LAB_WEB_ROUTER_URL: ${{ vars.Q3LAB_WEB_ROUTER_URL }}
+      Q3LAB_WEB_LATEST_DOMAIN: ${{ vars.Q3LAB_WEB_LATEST_DOMAIN }}
+      Q3LAB_WEB_NIGHTLY_DOMAIN: ${{ vars.Q3LAB_WEB_NIGHTLY_DOMAIN }}
       VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
     steps:
       # Only the nightly check and what setup-ci-deps reads to install vp and Node.
@@ -1484,9 +1484,9 @@ jobs:
             exit 1
           fi
 
-          router_url="${QCODE_WEB_ROUTER_URL:-https://app.t3.codes}"
-          latest_domain="${QCODE_WEB_LATEST_DOMAIN:-latest.app.t3.codes}"
-          nightly_domain="${QCODE_WEB_NIGHTLY_DOMAIN:-nightly.app.t3.codes}"
+          router_url="${Q3LAB_WEB_ROUTER_URL:-https://app.t3.codes}"
+          latest_domain="${Q3LAB_WEB_LATEST_DOMAIN:-latest.app.t3.codes}"
+          nightly_domain="${Q3LAB_WEB_NIGHTLY_DOMAIN:-nightly.app.t3.codes}"
           router_domain="${router_url#http://}"
           router_domain="${router_domain#https://}"
           router_domain="${router_domain%%/*}"
@@ -1581,7 +1581,7 @@ jobs:
               --prod \
               --skip-domain \
               --yes \
-              --build-env "QCODE_GITHUB_STARS=$github_stars" \
+              --build-env "Q3LAB_GITHUB_STARS=$github_stars" \
               --token "$VERCEL_TOKEN" \
               --scope "${VERCEL_TEAM_SLUG:-$VERCEL_ORG_ID}"
           )"

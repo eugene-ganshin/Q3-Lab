@@ -34,9 +34,9 @@ const REAL_PROVIDERS = ["codex", "claudeAgent", "cursor", "muse", "pi", "opencod
 export const SCENARIO_LINEAR_PORT = 13_997;
 
 export const SCENARIO_MACHINE_ENV = {
-  QCODE_ENVIRONMENT_LABEL: "Scenario",
-  QCODE_ENVIRONMENT_MACHINE_KIND: "laptop",
-  QCODE_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
+  Q3LAB_ENVIRONMENT_LABEL: "Scenario",
+  Q3LAB_ENVIRONMENT_MACHINE_KIND: "laptop",
+  Q3LAB_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
 };
 
 const encodeSettings = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -129,7 +129,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
     PATH: [path.join(input.home, "bin"), hostEnvironment.PATH ?? ""].join(
       (yield* HostProcess.Platform) === "win32" ? ";" : ":",
     ),
-    QCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    Q3LAB_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
     ...SCENARIO_MACHINE_ENV,
   };
   const devRunner = (mode: string, args: ReadonlyArray<string>) => [
@@ -154,15 +154,15 @@ const startApp = Effect.fn("startApp")(function* (input: {
       mode: 0o600,
     });
     const ports = ["--port", serverPort, "--dev-url", origin];
-    const webEnv = { ...env, QCODE_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
+    const webEnv = { ...env, Q3LAB_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
     const server = yield* start({
       cwd: checkout,
       command: node,
       args: devRunner("dev:server", ports),
       env: {
         ...webEnv,
-        QCODE_DEV_ALLOWED_ORIGINS: origin,
-        QCODE_DEV_AUTH_TOKEN: credential,
+        Q3LAB_DEV_ALLOWED_ORIGINS: origin,
+        Q3LAB_DEV_AUTH_TOKEN: credential,
       },
       onLine: (line) => (line.includes("pairingUrl:") ? Effect.void : Console.log(line)),
     });
@@ -215,7 +215,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
   const metro = yield* start({
     cwd: path.join(checkout, "apps/mobile"),
     command: "npx",
-    args: ["expo", "start", "--dev-client", "--scheme", "qcode-dev", "--lan", "--port", metroPort],
+    args: ["expo", "start", "--dev-client", "--scheme", "q3lab-dev", "--lan", "--port", metroPort],
     env: {
       ...env,
       APP_VARIANT: "development",

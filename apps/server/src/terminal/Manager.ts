@@ -1925,7 +1925,7 @@ function toSessionKey(threadId: string, terminalId: string): string {
 
 function shouldExcludeTerminalEnvKey(key: string): boolean {
   const normalizedKey = key.toUpperCase();
-  if (normalizedKey.startsWith("QCODE_")) {
+  if (normalizedKey.startsWith("Q3LAB_")) {
     return true;
   }
   if (normalizedKey.startsWith("VITE_")) {
@@ -3525,7 +3525,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               shellResolver,
               platform,
               baseEnv,
-              session.runtimeEnv?.QCODE_TERMINAL_SHELL ?? baseEnv.QCODE_TERMINAL_SHELL,
+              session.runtimeEnv?.Q3LAB_TERMINAL_SHELL ?? baseEnv.Q3LAB_TERMINAL_SHELL,
             ).pipe(
               Effect.provideService(FileSystem.FileSystem, fileSystem),
               withShellPreparationTimeout,

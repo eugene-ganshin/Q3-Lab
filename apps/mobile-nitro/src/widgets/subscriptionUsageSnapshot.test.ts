@@ -62,7 +62,7 @@ describe("subscriptionUsageSnapshot", () => {
           }),
         ],
       ]) as never,
-      "qcodenitro://settings/usage?tab=limits",
+      "q3labnitro://settings/usage?tab=limits",
     );
 
     expect(snapshot.providers).toHaveLength(1);

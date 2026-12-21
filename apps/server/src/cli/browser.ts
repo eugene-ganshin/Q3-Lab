@@ -61,10 +61,10 @@ const runStep = Effect.fn("browserSetup.runStep")(function* (
   }
 });
 
-/** Under sudo, an unspecified home uses the invoking user's ~/.qcode. */
+/** Under sudo, an unspecified home uses the invoking user's ~/.q3lab. */
 const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Option.Option<string>) {
   const env = yield* HostProcess.Environment;
-  const raw = Option.getOrUndefined(explicit) ?? env.QCODE_HOME;
+  const raw = Option.getOrUndefined(explicit) ?? env.Q3LAB_HOME;
   if (raw !== undefined || env.SUDO_USER === undefined) return yield* resolveBaseDir(raw);
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const entry = yield* spawner
@@ -74,7 +74,7 @@ const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Opti
     .pipe(Effect.orElseSucceed(() => ""));
   const home = entry.trim().split(":")[5];
   const path = yield* Path.Path;
-  return home ? path.join(home, ".qcode") : yield* resolveBaseDir(undefined);
+  return home ? path.join(home, ".q3lab") : yield* resolveBaseDir(undefined);
 });
 
 const aptOffers = Effect.fn("browserSetup.aptOffers")(function* (name: string) {
@@ -138,12 +138,12 @@ const FONT_PACKAGES = ["fontconfig", "fonts-liberation"];
 
 const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe(
   Command.withDescription(
-    "Set up this Linux host for Q Code's browser: allow Chrome's sandbox and install its libraries and fonts.",
+    "Set up this Linux host for Q3-lab's browser: allow Chrome's sandbox and install its libraries and fonts.",
   ),
   Command.withHandler(({ baseDir }) =>
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "linux") {
-        return yield* Console.log("Nothing to set up: Q Code's browser runs as is on this system.");
+        return yield* Console.log("Nothing to set up: Q3-lab's browser runs as is on this system.");
       }
       const fs = yield* FileSystem.FileSystem;
       const isRoot = (yield* HostProcess.UserId) === 0;
@@ -152,7 +152,7 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       // sudo resets the environment, so a chosen home has to be on the command line.
       const setupCommand = yield* resolveRootCliCommand(
         PreviewBrowserHost.SETUP_SUBCOMMAND,
-        Option.isSome(baseDir) || env.QCODE_HOME !== undefined ? ["--base-dir", baseDirPath] : [],
+        Option.isSome(baseDir) || env.Q3LAB_HOME !== undefined ? ["--base-dir", baseDirPath] : [],
       );
       // Root, unless sudo came from another user, is likely the server's own account.
       const rootWarning =
@@ -179,8 +179,8 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
         return yield* Console.log(
           rootWarning ??
             (Option.isSome(browser)
-              ? "This host is ready for Q Code's browser."
-              : "Chrome's sandbox is allowed here. Q Code's browser installs on first use; if it then reports missing libraries, run this again.") +
+              ? "This host is ready for Q3-lab's browser."
+              : "Chrome's sandbox is allowed here. Q3-lab's browser installs on first use; if it then reports missing libraries, run this again.") +
               reloadHint,
         );
       }
@@ -188,17 +188,17 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       if (!isRoot) {
         if (needsProfile) {
           yield* Console.log(
-            `This host blocks the sandbox Q Code's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
+            `This host blocks the sandbox Q3-lab's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
           );
         }
         if (missing.length > 0) {
           yield* Console.log(
-            `Q Code's browser is missing ${missing.join(", ")}; setup installs them.`,
+            `Q3-lab's browser is missing ${missing.join(", ")}; setup installs them.`,
           );
         }
         if (needsFonts) {
           yield* Console.log(
-            "Q Code's browser needs fontconfig and system fonts; setup installs them.",
+            "Q3-lab's browser needs fontconfig and system fonts; setup installs them.",
           );
         }
         return yield* Console.log(`\nThis needs root. Run:\n\n  ${setupCommand}\n`);
@@ -231,20 +231,20 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
         ]);
         yield* Console.log(
           profileOnDisk
-            ? `Reloaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Q Code's browser.`
-            : `Wrote and loaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Q Code's browser.`,
+            ? `Reloaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Q3-lab's browser.`
+            : `Wrote and loaded the AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows Chrome's sandbox for Q3-lab's browser.`,
         );
       }
 
       if ((missing.length > 0 || needsFonts) && !hasApt) {
         if (missing.length > 0) {
           yield* Console.log(
-            `Q Code's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
+            `Q3-lab's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
           );
         }
         if (needsFonts) {
           yield* Console.log(
-            "Q Code's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
+            "Q3-lab's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
           );
         }
         return;
@@ -279,11 +279,11 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
           );
         }
         yield* Console.log(
-          "Installed the browser's fonts. Restart the Q Code server if browser tabs were already open.",
+          "Installed the browser's fonts. Restart the Q3-lab server if browser tabs were already open.",
         );
       }
 
-      yield* Console.log(rootWarning ?? "This host is ready for Q Code's browser.");
+      yield* Console.log(rootWarning ?? "This host is ready for Q3-lab's browser.");
     }),
   ),
 );
@@ -311,7 +311,7 @@ export const openBrowserUrl = Effect.fn("cli.browser.open")(function* <E1, R1, E
     const opened = yield* Effect.exit(input.openInThread(ThreadId.make(threadId), input.url));
     if (Exit.isSuccess(opened) && opened.value === "app") {
       return yield* Console.error(
-        `Opened in Q Code's browser. If the page does not load, use this URL: ${input.url}`,
+        `Opened in Q3-lab's browser. If the page does not load, use this URL: ${input.url}`,
       );
     }
   }

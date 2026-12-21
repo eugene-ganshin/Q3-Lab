@@ -346,7 +346,7 @@ it.effect.each([false])(
 );
 
 it.effect(
-  "points a stale qcode launcher at the updated AppImage and accepts t3 <dir> with Local environment off",
+  "points a stale q3lab launcher at the updated AppImage and accepts t3 <dir> with Local environment off",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -363,7 +363,7 @@ it.effect(
       yield* fs.writeFileString(
         launcher,
         DesktopCliShim.renderCliShim({
-          target: { kind: "appimage", appImage: removedAppImage, executableName: "qcode" },
+          target: { kind: "appimage", appImage: removedAppImage, executableName: "q3lab" },
           shimPath: launcher,
           t3Home: baseDir,
         }),
@@ -394,7 +394,7 @@ it.effect(
       assert.include(
         content,
         `app='${updatedAppImage}'`,
-        "startup left the qcode launcher pointing at the removed AppImage",
+        "startup left the q3lab launcher pointing at the removed AppImage",
       );
       assert.isTrue(
         yield* Deferred.isDone(activationStarted),

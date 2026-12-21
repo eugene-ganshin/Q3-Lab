@@ -503,7 +503,7 @@ function SidebarUpdateControl() {
       rows={everything.rows}
       notes={
         manualVersion
-          ? [gt`Update Q Code to ${{ version: manualVersion }} manually on this machine.`]
+          ? [gt`Update Q3-lab to ${{ version: manualVersion }} manually on this machine.`]
           : []
       }
       restarts={everything.restarts}

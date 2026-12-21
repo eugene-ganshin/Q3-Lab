@@ -10,7 +10,7 @@ export class DevRunnerStateDirInUseError extends Schema.TaggedError<DevRunnerSta
   { stateDir: Schema.String, owner: Schema.String },
 ) {
   override get message(): string {
-    return `Another dev runner already uses ${this.stateDir} (${this.owner}). Stop it, or pass --home-dir to use a separate Q Code home.`;
+    return `Another dev runner already uses ${this.stateDir} (${this.owner}). Stop it, or pass --home-dir to use a separate Q3-lab home.`;
   }
 }
 

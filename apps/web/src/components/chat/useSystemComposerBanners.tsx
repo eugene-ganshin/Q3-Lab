@@ -156,7 +156,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
   const versionMismatchServerLabel =
     versionMismatchServerName !== null
       ? gt`${{ environment: versionMismatchServerName }} server`
-      : gt({ context: "noun, the Q Code server" })`server`;
+      : gt({ context: "noun, the Q3-lab server" })`server`;
   const serverUpdateEnvironmentId = activeThreadEnvironmentId;
   const versionMismatchSelfUpdate = resolveServerSelfUpdateCapability(serverConfig);
   const versionMismatchInstallation = serverConfig?.environment.capabilities.serverInstallation;

@@ -32,7 +32,7 @@ const listen = Effect.fn("scenario.listen")(function* (threadId: string, arg: st
   const hostEnvironment = yield* HostProcess.Environment;
   const child = yield* spawner.spawn(
     ChildProcess.make(yield* HostProcess.ExecutablePath, ["-e", LISTENER, "--", arg], {
-      env: { PATH: hostEnvironment.PATH, QCODE_THREAD_ID: threadId },
+      env: { PATH: hostEnvironment.PATH, Q3LAB_THREAD_ID: threadId },
       extendEnv: false,
       stdin: "ignore",
       stdout: "pipe",

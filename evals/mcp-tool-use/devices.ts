@@ -682,7 +682,7 @@ export const makeDeviceTools = Effect.fn("evaluateMcpToolUse.makeDeviceTools")(f
     const session = yield* agentDeviceSession(threadId, device.hostId, deviceId);
     owners.push({ deviceId, threadId, session });
   }
-  const config = ServerConfig.layerTest(environment.cwd, `${home}/.qcode`);
+  const config = ServerConfig.layerTest(environment.cwd, `${home}/.q3lab`);
   const files = FileSystem.layerNoop({
     lstat: () =>
       Effect.succeed({
@@ -714,7 +714,7 @@ export const makeDeviceTools = Effect.fn("evaluateMcpToolUse.makeDeviceTools")(f
       const { stateDir } = yield* ServerConfig.ServerConfig;
       const agentEntry = path.join(
         home,
-        ".qcode",
+        ".q3lab",
         "tools",
         "agent-device",
         "bin",

@@ -13,25 +13,25 @@ import {
 } from "./appLinking";
 
 describe("shouldHandleAppLink", () => {
-  it.each(["qcode://"])("ignores scheme-only URL %s", (url) => {
+  it.each(["q3lab://"])("ignores scheme-only URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(false);
   });
 
-  it.each(["qcode://threads/env-1/thread-1", "qcode://pair?pairingUrl=x"])(
+  it.each(["q3lab://threads/env-1/thread-1", "q3lab://pair?pairingUrl=x"])(
     "handles path-bearing URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(true);
     },
   );
 
-  it.each(["qcode://expo-sharing/anything"])("ignores lifecycle URL %s", (url) => {
+  it.each(["q3lab://expo-sharing/anything"])("ignores lifecycle URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(false);
   });
 });
 
 describe("consumeInitialAppURL", () => {
   it("clears a handled Android launch URL once consumed so a later reload does not reopen it", async () => {
-    let activityUrl: string | null = "qcode://threads/env-1/settled-thread";
+    let activityUrl: string | null = "q3lab://threads/env-1/settled-thread";
     const clearInitialURL = vi.fn();
     const consumeNativeLaunchIntent = vi.fn(async () => {
       if (activityUrl === null) return false;
@@ -47,7 +47,7 @@ describe("consumeInitialAppURL", () => {
         isAndroid: true,
       });
 
-    await expect(read()).resolves.toBe("qcode://threads/env-1/settled-thread");
+    await expect(read()).resolves.toBe("q3lab://threads/env-1/settled-thread");
     expect(clearInitialURL).toHaveBeenCalledTimes(1);
     expect(consumeNativeLaunchIntent).toHaveBeenCalledTimes(1);
 
@@ -63,33 +63,33 @@ describe("consumeInitialAppURL", () => {
     await expect(
       consumeInitialAppURL({
         getInitialURL: async () =>
-          "qcode-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1",
+          "q3lab-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1",
         clearInitialURL,
         consumeNativeLaunchIntent,
         cloudConfigured: true,
         isAndroid: true,
       }),
-    ).resolves.toBe("qcode-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1");
+    ).resolves.toBe("q3lab-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1");
 
     await expect(
       consumeInitialAppURL({
-        getInitialURL: async () => "qcode://expo-sharing/anything",
+        getInitialURL: async () => "q3lab://expo-sharing/anything",
         clearInitialURL,
         consumeNativeLaunchIntent,
         cloudConfigured: true,
         isAndroid: true,
       }),
-    ).resolves.toBe("qcode://expo-sharing/anything");
+    ).resolves.toBe("q3lab://expo-sharing/anything");
 
     await expect(
       consumeInitialAppURL({
-        getInitialURL: async () => "qcode://threads/env-1/thread-1",
+        getInitialURL: async () => "q3lab://threads/env-1/thread-1",
         clearInitialURL,
         consumeNativeLaunchIntent,
         cloudConfigured: true,
         isAndroid: false,
       }),
-    ).resolves.toBe("qcode://threads/env-1/thread-1");
+    ).resolves.toBe("q3lab://threads/env-1/thread-1");
 
     expect(clearInitialURL).not.toHaveBeenCalled();
     expect(consumeNativeLaunchIntent).not.toHaveBeenCalled();
@@ -107,13 +107,13 @@ describe("consumeInitialAppURL", () => {
     try {
       await expect(
         consumeInitialAppURL({
-          getInitialURL: async () => "qcode://threads/env-1/thread-1",
+          getInitialURL: async () => "q3lab://threads/env-1/thread-1",
           clearInitialURL,
           consumeNativeLaunchIntent,
           cloudConfigured: true,
           isAndroid: true,
         }),
-      ).resolves.toBe("qcode://threads/env-1/thread-1");
+      ).resolves.toBe("q3lab://threads/env-1/thread-1");
 
       expect(clearInitialURL).toHaveBeenCalledTimes(1);
       expect(consumeNativeLaunchIntent).toHaveBeenCalledTimes(1);
@@ -151,12 +151,12 @@ describe("file deep links", () => {
 });
 
 describe("cloud-only deep links", () => {
-  it.each(["qcode://connect-onboarding"])("ignores %s without cloud config", (url) => {
+  it.each(["q3lab://connect-onboarding"])("ignores %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(false);
     expect(shouldHandleAppLink(url, true)).toBe(true);
   });
 
-  it.each(["qcode://settings"])("still handles %s without cloud config", (url) => {
+  it.each(["q3lab://settings"])("still handles %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(true);
   });
 });

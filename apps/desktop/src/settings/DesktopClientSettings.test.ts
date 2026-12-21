@@ -87,7 +87,7 @@ function layer(baseDir: string) {
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ QCODE_HOME: baseDir }),
+        DesktopConfig.layerTest({ Q3LAB_HOME: baseDir }),
       ),
     ),
   );

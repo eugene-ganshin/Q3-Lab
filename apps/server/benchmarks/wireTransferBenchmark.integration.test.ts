@@ -2289,8 +2289,8 @@ it.live("enforces bidirectional RX+TX wire transfer benchmarks across real serve
 
     const fs = yield* FileSystem.FileSystem;
     const outputPaths = yield* Config.all({
-      report: Config.String("QCODE_WIRE_BENCHMARK_REPORT_PATH").pipe(Config.withDefault("")),
-      result: Config.String("QCODE_WIRE_BENCHMARK_RESULT_PATH").pipe(Config.withDefault("")),
+      report: Config.String("Q3LAB_WIRE_BENCHMARK_REPORT_PATH").pipe(Config.withDefault("")),
+      result: Config.String("Q3LAB_WIRE_BENCHMARK_RESULT_PATH").pipe(Config.withDefault("")),
     });
     if (outputPaths.report !== "") {
       yield* fs.writeFileString(outputPaths.report, markdown);

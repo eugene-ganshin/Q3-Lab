@@ -150,7 +150,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     }).catch(() => null);
     if (opened === null) {
       openedLinkKeys.delete(locationKey);
-      setState({ status: "failed", message: gt`Q Code could not open a new thread.` });
+      setState({ status: "failed", message: gt`Q3-lab could not open a new thread.` });
       return;
     }
     setState({ status: "opened" });
@@ -227,7 +227,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     if (environmentId === null || serverConfig === null || newProjectsRoot === null) {
       setState({
         status: "failed",
-        message: gt`This machine cannot clone from a link. Update Q Code on it, or clone the repository from the command palette.`,
+        message: gt`This machine cannot clone from a link. Update Q3-lab on it, or clone the repository from the command palette.`,
       });
       return;
     }

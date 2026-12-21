@@ -20,10 +20,10 @@ import {
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import { usePrepareTriage } from "./usePrepareTriage";
 
-const CLI_COMMAND = "npx @eugene-ganshin/q-code triage";
+const CLI_COMMAND = "npx @eugene-ganshin/q3-lab triage";
 
 /**
- * In-app `qcode triage`, as on web: the server writes the session files and
+ * In-app `q3lab triage`, as on web: the server writes the session files and
  * clones the matching source, then a No project draft opens with the prompt.
  */
 export function useStartTriage() {

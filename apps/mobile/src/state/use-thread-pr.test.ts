@@ -152,7 +152,7 @@ describe("git menu linked pull requests", () => {
       selectInlineLinkedPullRequests(links, link.url, "open_pr").quickActionDuplicatesLinkedPr,
     ).toBe(true);
     for (const url of [
-      "https://github.example.com/quantron/qcode/pull/10",
+      "https://github.example.com/quantron/q3lab/pull/10",
       "https://github.com/other/repo/pull/10",
       "https://github.com/t3tools/t3code/pull/11",
     ]) {

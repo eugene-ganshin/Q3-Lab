@@ -72,7 +72,7 @@ export interface RunFilter {
   readonly keyPrefix?: string | undefined;
   readonly kind?: string | undefined;
   readonly tag?: string | undefined;
-  /** A subject's kind and key, or a web address matched as `qcode workflow list --subject` does. */
+  /** A subject's kind and key, or a web address matched as `q3lab workflow list --subject` does. */
   readonly subject?: { readonly kind: string; readonly key: string } | string | undefined;
   /** Only runs listed after the run with this id. */
   readonly before?: string | undefined;

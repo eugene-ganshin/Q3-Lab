@@ -28,7 +28,7 @@ const nativeUpdater = vi.hoisted(() => {
   electronModule.exports = {
     app: {
       getVersion: () => "1.0.0",
-      getName: () => "Q Code",
+      getName: () => "Q3-lab",
       isPackaged: true,
       quit: () => undefined,
       once: () => undefined,

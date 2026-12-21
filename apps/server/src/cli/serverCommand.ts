@@ -52,7 +52,7 @@ const runServerCommand = Effect.fnUntraced(function* (
   if (config.autoBootstrapProjectFromCwd && config.cwd !== config.cwd.trimEnd()) {
     return yield* new CliError.UserError({
       cause:
-        "Project paths cannot end in whitespace. Rename the folder or start Q Code from another directory.",
+        "Project paths cannot end in whitespace. Rename the folder or start Q3-lab from another directory.",
     });
   }
   const run = Effect.raceFirst(
@@ -85,7 +85,7 @@ export const runDefaultServerCommand = Effect.fnUntraced(function* (flags: CliSe
     if (!explicitPath && (!(yield* fs.exists(cwd)) || (yield* fs.stat(cwd)).type !== "Directory")) {
       return yield* new CliError.UserError({
         cause: cwd,
-        userMessage: `Unknown command ${yield* encodeCommand(cwd)}. Use "qcode --help" for commands or an explicit path such as "qcode ./my-project" for a new directory.`,
+        userMessage: `Unknown command ${yield* encodeCommand(cwd)}. Use "q3lab --help" for commands or an explicit path such as "q3lab ./my-project" for a new directory.`,
       });
     }
   }
@@ -93,7 +93,7 @@ export const runDefaultServerCommand = Effect.fnUntraced(function* (flags: CliSe
 });
 
 export const startCommand = Command.make("start", { ...sharedServerCommandFlags }).pipe(
-  Command.withDescription("Same as `qcode`."),
+  Command.withDescription("Same as `q3lab`."),
   Command.unlisted,
   Command.withHandler((flags) => runServerCommand(flags, { rejectRunningServer: true })),
 );
@@ -102,9 +102,9 @@ export const startCommand = Command.make("start", { ...sharedServerCommandFlags 
 const { autoBootstrapProjectFromCwd: _, ...serveCommandFlags } = sharedServerCommandFlags;
 
 export const serveCommand = Command.make("serve", serveCommandFlags).pipe(
-  Command.withShortDescription("Run Q Code in this terminal, with no browser."),
+  Command.withShortDescription("Run Q3-lab in this terminal, with no browser."),
   Command.withDescription(
-    "Run Q Code in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `qcode pair`. To set up access from your other devices, run `qcode up`.",
+    "Run Q3-lab in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `q3lab pair`. To set up access from your other devices, run `q3lab up`.",
   ),
   Command.withHandler((flags) =>
     runServerCommand(

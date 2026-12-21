@@ -71,7 +71,7 @@ export function ChatGptWelcomeCoordinator() {
           </DialogTitle>
           <DialogDescription>
             <T>
-              Eligible usage in Q Code uses your ChatGPT plan. Manage your shared usage and any
+              Eligible usage in Q3-lab uses your ChatGPT plan. Manage your shared usage and any
               credit settings in ChatGPT.
             </T>
           </DialogDescription>

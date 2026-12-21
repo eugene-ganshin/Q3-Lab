@@ -149,17 +149,17 @@ describe("VcsProcess.run", () => {
       }),
   );
 
-  it("stops Git discovery at the Q Code home and keeps the user's own ceilings", () => {
-    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.qcode", "linux")).toEqual({
-      GIT_CEILING_DIRECTORIES: "/home/me/.qcode",
+  it("stops Git discovery at the Q3-lab home and keeps the user's own ceilings", () => {
+    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.q3lab", "linux")).toEqual({
+      GIT_CEILING_DIRECTORIES: "/home/me/.q3lab",
     });
     expect(
       VcsProcess.ceilingDirectoriesEnv(
         { GIT_CEILING_DIRECTORIES: "D:\\work" },
-        "C:\\qcode",
+        "C:\\q3lab",
         "win32",
       ),
-    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\qcode;D:\\work" });
+    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\q3lab;D:\\work" });
   });
 
   it("appends server Git config after inherited entries and updates every count spelling", () => {
@@ -234,13 +234,13 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/qcode/checkpoints/x': cannot update ref 'refs/qcode/checkpoints/x': couldn't write '/Volumes/share/.git/refs/qcode/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/q3lab/checkpoints/x': cannot update ref 'refs/q3lab/checkpoints/x': couldn't write '/Volumes/share/.git/refs/q3lab/checkpoints/x.lock'",
       fsyncMethods: ["fsync", "writeout-only"],
     },
     { stderr: "fatal: Operation not supported", fsyncMethods: ["fsync"] },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/qcode/checkpoints/x': cannot update ref 'refs/qcode/checkpoints/x': couldn't write '/Volumes/share/.git/refs/qcode/checkpoints/x.lock': Input/output error",
+        "fatal: update_ref failed for ref 'refs/q3lab/checkpoints/x': cannot update ref 'refs/q3lab/checkpoints/x': couldn't write '/Volumes/share/.git/refs/q3lab/checkpoints/x.lock': Input/output error",
       fsyncMethods: ["fsync"],
     },
     {
@@ -264,7 +264,7 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/qcode/checkpoints/x': cannot update ref 'refs/qcode/checkpoints/x': couldn't write '/Volumes/share/.git/refs/qcode/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/q3lab/checkpoints/x': cannot update ref 'refs/q3lab/checkpoints/x': couldn't write '/Volumes/share/.git/refs/q3lab/checkpoints/x.lock'",
       fsyncMethods: ["batch", "writeout-only"],
     },
   ] as const)(

@@ -111,7 +111,7 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install Q Code on your phone and sign in to T3 Connect to get push notifications and
+            Install Q3-lab on your phone and sign in to T3 Connect to get push notifications and
             Live Activities.
           </T>
         </EmptyDescription>

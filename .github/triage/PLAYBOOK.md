@@ -23,8 +23,8 @@ the server process is currently running, and the exact paths for state, logs, an
 the database.
 
 Its triage CLI version (called "Installed version" in older context files) is only
-the version of the `qcode` that ran `qcode triage`. It is often not the build the bug
-happened on: `npx @eugene-ganshin/q-code triage` runs whatever `qcode` npm resolves, while the user may
+the version of the `q3lab` that ran `q3lab triage`. It is often not the build the bug
+happened on: `npx @eugene-ganshin/q3-lab triage` runs whatever `q3lab` npm resolves, while the user may
 run the desktop app, the background service, or a nightly. The server process line
 gives the local server's version when the server recorded one.
 
@@ -65,7 +65,7 @@ Diagnosis grounded in source beats guessing.
 First establish the shape of the install, because the same symptom points at
 different code depending on it:
 
-- How is T3 Code running on this machine: `npx @eugene-ganshin/q-code serve` in a terminal, the
+- How is T3 Code running on this machine: `npx @eugene-ganshin/q3-lab serve` in a terminal, the
   background service, or the desktop app?
 - Which surface is the user connecting from: the website (app.t3.codes), the
   desktop app against a local server, the desktop app against a remote server,

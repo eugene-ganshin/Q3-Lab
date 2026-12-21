@@ -276,7 +276,7 @@ export function makeApplyDesktopShellEnvironmentSnapshot(
         ),
       );
     }
-    if (message.discovered) delete environment.QCODE_DESKTOP_SHELL_DISCOVERY_PENDING;
+    if (message.discovered) delete environment.Q3LAB_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 

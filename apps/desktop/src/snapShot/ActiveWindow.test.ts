@@ -121,7 +121,7 @@ it.each([
     ],
     content: {
       id: 92,
-      title: "Q Code (Nightly)",
+      title: "Q3-lab (Nightly)",
       bounds: { x: 0, y: 33, width: 1_512, height: 949 },
     },
   },

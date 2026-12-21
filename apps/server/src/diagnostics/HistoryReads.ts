@@ -95,7 +95,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("QCODE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("Q3LAB_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

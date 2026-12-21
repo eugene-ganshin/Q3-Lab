@@ -247,12 +247,12 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "schedule-delete",
   ),
   request_secret: tool(["Ask for", "Asking for", "Asked for", "a secret"], "secret-request"),
-  create_threads: tool(["Create", "Creating", "Created", "Q Code threads"], "thread-create"),
-  t3_thread_start: tool(["Start", "Starting", "Started", "a Q Code thread"], "thread-create"),
-  t3_thread_list: tool(["List", "Listing", "Listed", "Q Code threads"], "thread-list"),
-  t3_thread_read: tool(["Read", "Reading", "Read", "a Q Code thread"], "thread-read"),
-  t3_thread_send: tool(["Send", "Sending", "Sent", "to a Q Code thread"], "thread-send"),
-  t3_thread_wait: tool(["Wait", "Waiting", "Waited", "for a Q Code thread"], "thread-wait"),
+  create_threads: tool(["Create", "Creating", "Created", "Q3-lab threads"], "thread-create"),
+  t3_thread_start: tool(["Start", "Starting", "Started", "a Q3-lab thread"], "thread-create"),
+  t3_thread_list: tool(["List", "Listing", "Listed", "Q3-lab threads"], "thread-list"),
+  t3_thread_read: tool(["Read", "Reading", "Read", "a Q3-lab thread"], "thread-read"),
+  t3_thread_send: tool(["Send", "Sending", "Sent", "to a Q3-lab thread"], "thread-send"),
+  t3_thread_wait: tool(["Wait", "Waiting", "Waited", "for a Q3-lab thread"], "thread-wait"),
   t3_workflow_stop: tool(
     ["Stop", "Stopping", "Requested a stop for", "a workflow"],
     "workflow-stop",
@@ -262,11 +262,11 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "background-wait",
   ),
   t3_thread_interrupt: tool(
-    ["Interrupt", "Interrupting", "Requested an interrupt of", "a Q Code thread"],
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "a Q3-lab thread"],
     "thread-interrupt",
   ),
   t3_thread_force_stop: tool(
-    ["Interrupt", "Interrupting", "Requested an interrupt of", "a Q Code thread"],
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "a Q3-lab thread"],
     "thread-interrupt",
   ),
   t3_worktree_handoff: tool(
@@ -423,7 +423,7 @@ const T3_MCP_TOOL_DEFINITIONS = {
   t3_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
   t3_thread_group: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
   t3_thread_update: tool(
-    ["Update", "Updating", "Updated", "Q Code thread metadata"],
+    ["Update", "Updating", "Updated", "Q3-lab thread metadata"],
     "thread-update",
   ),
   t3_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),

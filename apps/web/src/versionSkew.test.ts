@@ -5,7 +5,7 @@ vi.mock("./branding", () => branding);
 import { manualServerUpdateCommand, resolveVersionMismatch } from "./versionSkew";
 
 const MISMATCH_HINT =
-  "Version mismatch. Try syncing the client and server to the same Q Code version.";
+  "Version mismatch. Try syncing the client and server to the same Q3-lab version.";
 
 describe("versionSkew", () => {
   it("updates only the proven install and safely quotes its paths", () => {
@@ -19,9 +19,9 @@ describe("versionSkew", () => {
       manualServerUpdateCommand("0.0.45", {
         kind: "t3-launcher",
         launcher: "t3",
-        baseDir: "/home/u/.qcode",
+        baseDir: "/home/u/.q3lab",
       }),
-    ).toBe("'t3' update --base-dir '/home/u/.qcode' 0.0.45");
+    ).toBe("'t3' update --base-dir '/home/u/.q3lab' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
         kind: "t3-launcher",

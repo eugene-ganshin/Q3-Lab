@@ -41,10 +41,10 @@ export function projectScriptRuntimeEnv(
   input: ProjectScriptRuntimeEnvInput,
 ): Record<string, string> {
   const env: Record<string, string> = {
-    QCODE_PROJECT_ROOT: input.project.cwd,
+    Q3LAB_PROJECT_ROOT: input.project.cwd,
   };
   if (input.worktreePath) {
-    env.QCODE_WORKTREE_PATH = input.worktreePath;
+    env.Q3LAB_WORKTREE_PATH = input.worktreePath;
   }
   if (input.extraEnv) {
     return { ...env, ...input.extraEnv };

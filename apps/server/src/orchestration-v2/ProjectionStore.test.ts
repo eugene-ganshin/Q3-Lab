@@ -2578,7 +2578,7 @@ const commandReadsSkipSettledLeafNodes = Effect.gen(function* () {
       parentCheckpointId: null,
       ordinalWithinScope: 1,
       appRunOrdinal: 1,
-      ref: CheckpointRef.make("refs/qcode/settled-leaf-nodes/1"),
+      ref: CheckpointRef.make("refs/q3lab/settled-leaf-nodes/1"),
       status: "ready",
       files: [],
       capturedAt: now,
@@ -3556,7 +3556,7 @@ it.effect("SQL shells read a subagent family and a worktree's threads", () =>
     const store = yield* ProjectionStore.ProjectionStoreV2;
     const now = yield* DateTime.now;
     const projectId = ProjectId.make("project:family");
-    const worktreePath = "/repo/.qcode/worktrees/family";
+    const worktreePath = "/repo/.q3lab/worktrees/family";
     const id = (name: string) => ThreadId.make(`thread:family:${name}`);
     const payloadOf = (input: {
       readonly name: string;
@@ -5561,7 +5561,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           parentCheckpointId: null,
           ordinalWithinScope: 0,
           appRunOrdinal: null,
-          ref: CheckpointRef.make("refs/qcode/bounded-sql-history/0"),
+          ref: CheckpointRef.make("refs/q3lab/bounded-sql-history/0"),
           status: "ready",
           files: [],
           capturedAt: now,
@@ -5607,7 +5607,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           parentCheckpointId: null,
           ordinalWithinScope: 1_000,
           appRunOrdinal: null,
-          ref: CheckpointRef.make("refs/qcode/bounded-sql-history/repository/1000"),
+          ref: CheckpointRef.make("refs/q3lab/bounded-sql-history/repository/1000"),
           status: "ready",
           files: [{ path: "src/main.ts", kind: "modified", additions: 1, deletions: 0 }],
           capturedAt: now,
@@ -9466,7 +9466,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
   );
 
   it.effect.each([
-    ["Q Code's idle compaction", "agent", "server", undefined, true, "/compact"],
+    ["Q3-lab's idle compaction", "agent", "server", undefined, true, "/compact"],
     ["compacting on return", "user", "web", "onReturn", true, "/compact"],
     ["a typed /compact", "user", "mobile", undefined, false, "/compact"],
   ] as const)(
@@ -12904,7 +12904,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             ordinalWithinScope: 2,
             appRunOrdinal: 2,
             status: "ready",
-            ref: CheckpointRef.make("refs/qcode/test/busy"),
+            ref: CheckpointRef.make("refs/q3lab/test/busy"),
             files: [],
             capturedAt: at,
           },
@@ -12925,7 +12925,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             ordinalWithinScope: 1,
             appRunOrdinal: 1,
             status: "ready",
-            ref: CheckpointRef.make("refs/qcode/test/idle"),
+            ref: CheckpointRef.make("refs/q3lab/test/idle"),
             files: [],
             capturedAt: at,
           },
@@ -14183,7 +14183,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             parentCheckpointId: null,
             ordinalWithinScope: 1,
             appRunOrdinal: 2,
-            ref: CheckpointRef.make("refs/qcode/checkpoints/prune-1"),
+            ref: CheckpointRef.make("refs/q3lab/checkpoints/prune-1"),
             status: "ready",
             files: [],
             capturedAt: ts(2),
@@ -15280,7 +15280,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
               parentCheckpointId: null,
               ordinalWithinScope: input.runIndex,
               appRunOrdinal: input.runIndex,
-              ref: CheckpointRef.make(`refs/qcode/defer-v2/${input.runIndex}`),
+              ref: CheckpointRef.make(`refs/q3lab/defer-v2/${input.runIndex}`),
               status: "ready",
               files: [{ path: "src/app.ts", kind: "modified", additions: 5, deletions: 2 }],
               capturedAt: now,

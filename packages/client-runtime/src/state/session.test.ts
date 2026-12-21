@@ -42,7 +42,7 @@ const SESSION = {
     policy: "remote-reachable",
     bootstrapMethods: [],
     sessionMethods: [],
-    sessionCookieName: "qcode_session",
+    sessionCookieName: "q3lab_session",
   },
   scopes: ["orchestration:read"],
 } satisfies AuthSessionState;

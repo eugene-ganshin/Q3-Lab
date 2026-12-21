@@ -12,7 +12,7 @@ curl -fsSL https://vite.plus | bash
 On Windows, clone with long paths enabled so `.repos/` checks out cleanly:
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/pingdotgg/t3code.git
+git clone -c core.longpaths=true https://github.com/eugene-ganshin/q3-lab.git
 ```
 
 From the repository root:
@@ -24,31 +24,23 @@ vp run dev
 
 Open the pairing URL printed by the dev runner (the bare origin does not authenticate a new browser). Prefer a container? See [Dev container](./01_devcontainer.md).
 
-## Forge mirror (optional)
+## Repository remotes
 
-GitHub is the source of truth; [source.tanstack.com/@pingdotgg/t3code](https://source.tanstack.com/@pingdotgg/t3code) is a two-way mirror for parallel agent work:
-
-```sh
-git remote set-url origin https://source.tanstack.com/@pingdotgg/t3code.git
-git remote add github https://github.com/pingdotgg/t3code.git
-src auth login --web && src auth setup-git
-```
-
-With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still merge on GitHub, and numbers can differ between forges—use the GitHub number in text that reaches GitHub.
+Use [GitHub](https://github.com/eugene-ganshin/q3-lab) as `origin` for Q3-lab. Add [T3 Code](https://github.com/pingdotgg/t3code) as `upstream` when following the [stable merge workflow](./merge-upstream.md).
 
 ## Running dev servers
 
 - `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. See [apps/mobile/README.md](../../apps/mobile/README.md) for mobile.
 - To hot reload a trusted worktree in the desktop app you already have open, run `vp run dev:web` in that worktree and paste its **Local** URL into **View → Use Custom Frontend…**. This starts only Vite. The checkout needs the desktop frontend plugin in its Vite config and a compatible desktop bridge and server API. Leave T3 Connect settings unset to inherit the desktop build’s public configuration. See [custom frontends](../user/custom-frontends.md) for LAN and Tailscale setup, verification and recovery.
-- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/qcode-dev`, `--browser`).
-- **State and ports:** Linked worktrees default to `<worktree>/.qcode/userdata` (outranking `QCODE_HOME`) and seed on first start from a read-only snapshot of `~/.qcode/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `QCODE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.qcode/dev`. Never point a dev server at `~/.qcode/userdata`. Read actual ports from `[dev-runner]` output (`QCODE_PORT_OFFSET` / `QCODE_DEV_INSTANCE` override).
+- Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/q3lab-dev`, `--browser`).
+- **State and ports:** Linked worktrees default to `<worktree>/.q3lab/userdata` (outranking `Q3LAB_HOME`) and seed on first start from a read-only snapshot of `~/.q3lab/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `Q3LAB_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.q3lab/dev`. Never point a dev server at `~/.q3lab/userdata`. Read actual ports from `[dev-runner]` output (`Q3LAB_PORT_OFFSET` / `Q3LAB_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
 - **Sharing:** `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL. Add `--built` to serve `apps/web/dist` via `vp build --watch` (no HMR, faster over slow links). Never set `VITE_HTTP_URL` or `VITE_WS_URL` in dev—Vite proxies `/api` and `/ws` single-origin.
-- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.qcode/startup-profiles/<timestamp>`.
+- **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.q3lab/startup-profiles/<timestamp>`.
 
 ### Measure history reads locally
 
-Set `QCODE_DEBUG_HISTORY_READS=1` in the **server process** environment and restart that server. For a managed service, put the line in `service.env` under its Q Code home. Only the exact value `1` enables the probe. Unset it and restart to stop. Existing files remain on disk.
+Set `Q3LAB_DEBUG_HISTORY_READS=1` in the **server process** environment and restart that server. For a managed service, put the line in `service.env` under its Q3-lab home. Only the exact value `1` enables the probe. Unset it and restart to stop. Existing files remain on disk.
 
 Each minute and on clean shutdown, the server appends one aggregate to `debug/history-reads.ndjson` next to the database, with up to three numbered backups at 4 MiB per file. The probe has no upload path. It keeps source thread IDs in memory for a batched read-only lookup. It writes no IDs, titles, search terms, commands, tool names or content.
 
@@ -69,7 +61,7 @@ Only use this on a hostname where you trust every service (browsers share cookie
 
 ```sh
 openssl rand -hex 32
-# Add to .env: QCODE_DEV_AUTH_TOKEN=<value>
+# Add to .env: Q3LAB_DEV_AUTH_TOKEN=<value>
 ```
 
 Restart `vp run dev --share` and open its printed pairing URL once per browser profile. Never commit or publish the token or startup URLs. Desktop and non-dev servers ignore it; see [environment auth](../internals/04_environment-auth.md#reusable-dev-credential).

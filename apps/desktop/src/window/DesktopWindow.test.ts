@@ -86,7 +86,7 @@ function makeFakeBrowserWindow() {
     copyImageAt: vi.fn(),
     focus: vi.fn(),
     isDestroyed: vi.fn(() => false),
-    getURL: vi.fn(() => "qcode-dev://app/"),
+    getURL: vi.fn(() => "q3lab-dev://app/"),
     getZoomLevel: vi.fn(() => zoomLevel),
     getZoomFactor: vi.fn(() => 1.2 ** zoomLevel),
     setZoomLevel: vi.fn((level: number) => {
@@ -219,7 +219,7 @@ const layerDesktopEnvironmentFor = (platform: NodeJS.Platform) =>
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          QCODE_PORT: "4773",
+          Q3LAB_PORT: "4773",
           VITE_DEV_SERVER_URL: "http://127.0.0.1:6733",
         }),
       ),
@@ -378,8 +378,8 @@ function layerTest(input: {
           getBrowserSession: () => Effect.succeed({} as Electron.Session),
           setMainWindow: input.setPreviewMainWindow ?? (() => Effect.void),
           prepareWebview: () => Effect.void,
-          isBrowserPartition: (partition) => partition.startsWith("persist:qcode-preview-"),
-          getBrowserPartition: () => Effect.succeed("persist:qcode-preview-test"),
+          isBrowserPartition: (partition) => partition.startsWith("persist:q3lab-preview-"),
+          getBrowserPartition: () => Effect.succeed("persist:q3lab-preview-test"),
           reapplyZoom: () =>
             Effect.sync(() => {
               input.previewZoomReapplies?.push(input.window.webContents.getZoomLevel());
@@ -413,7 +413,7 @@ describe("DesktopWindow", () => {
   });
 
   it("rejects renderer navigations whose origin only serializes as null", () => {
-    for (const applicationUrl of ["qcode://app/", "qcode-dev://app/"]) {
+    for (const applicationUrl of ["q3lab://app/", "q3lab-dev://app/"]) {
       assert.isTrue(
         DesktopWindow.isSameOriginRendererNavigation({
           applicationUrl,
@@ -423,21 +423,21 @@ describe("DesktopWindow", () => {
       );
     }
     for (const navigationUrl of [
-      "qcode://other/",
-      "qcode://app.example/",
-      "qcode://app:8080/",
-      "qcode://user@other/",
+      "q3lab://other/",
+      "q3lab://app.example/",
+      "q3lab://app:8080/",
+      "q3lab://user@other/",
       "t3code:app",
-      "qcode-dev://app/",
+      "q3lab-dev://app/",
       "file:///etc/passwd",
       "data:text/html,<p>hi</p>",
       "javascript:alert(1)",
       "about:blank",
-      "blob:qcode://app/0b5e2c4a",
+      "blob:q3lab://app/0b5e2c4a",
     ]) {
       assert.isFalse(
         DesktopWindow.isSameOriginRendererNavigation({
-          applicationUrl: "qcode://app/",
+          applicationUrl: "q3lab://app/",
           navigationUrl,
         }),
         navigationUrl,
@@ -837,7 +837,7 @@ describe("DesktopWindow", () => {
           }
           const webPreferences: Electron.WebPreferences = { preload: "/repo/elsewhere/other.cjs" };
           willAttachWebview({ preventDefault: () => {} }, webPreferences, {
-            partition: "persist:qcode-preview-test",
+            partition: "persist:q3lab-preview-test",
           });
 
           assert.deepEqual(webPreferences.additionalArguments, expected);
@@ -873,9 +873,9 @@ describe("DesktopWindow", () => {
           return yield* Effect.die("will-navigate listener was not registered");
         }
         for (const [url, expectedPrevented] of [
-          ["qcode-dev://app/threads?id=1#latest", false],
-          ["qcode-dev://other/", true],
-          ["qcode://app/", true],
+          ["q3lab-dev://app/threads?id=1#latest", false],
+          ["q3lab-dev://other/", true],
+          ["q3lab://app/", true],
         ] as const) {
           const preventDefault = vi.fn();
           willNavigate({ preventDefault }, url);
@@ -991,7 +991,7 @@ describe("DesktopWindow", () => {
         createCount,
         mainWindow,
         onReveal: () => {
-          foreground = "Q Code";
+          foreground = "Q3-lab";
           operations.push("reveal");
         },
       });
@@ -1004,7 +1004,7 @@ describe("DesktopWindow", () => {
         operations.length = 0;
         foreground = "Discord";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "started", id: captureOne });
-        assert.equal(foreground, "Q Code");
+        assert.equal(foreground, "Q3-lab");
         foreground = "Explorer";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "ready", id: captureOne });
         yield* desktopWindow.dispatchSnapShotEvent({ type: "failed", id: captureTwo });

@@ -91,14 +91,14 @@ function layerEnvironment(
         NodeServices.layer,
         NodeCrypto.layer,
         DesktopConfig.layerTest({
-          QCODE_HOME: baseDir,
-          QCODE_PORT: "9999",
-          QCODE_MODE: "desktop",
-          QCODE_DESKTOP_LAN_HOST: "192.168.1.50",
+          Q3LAB_HOME: baseDir,
+          Q3LAB_PORT: "9999",
+          Q3LAB_MODE: "desktop",
+          Q3LAB_DESKTOP_LAN_HOST: "192.168.1.50",
           VITE_DEV_SERVER_URL: options?.devServerUrl,
-          QCODE_OTLP_TRACES_URL: options?.otlpTracesUrl,
-          QCODE_OTLP_METRICS_URL: options?.otlpMetricsUrl,
-          QCODE_OTLP_LOGS_URL: options?.otlpLogsUrl,
+          Q3LAB_OTLP_TRACES_URL: options?.otlpTracesUrl,
+          Q3LAB_OTLP_METRICS_URL: options?.otlpMetricsUrl,
+          Q3LAB_OTLP_LOGS_URL: options?.otlpLogsUrl,
         }),
       ),
     ),
@@ -247,10 +247,10 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(first.cwd, environment.backendCwd);
         assert.equal(first.captureOutput, true);
         assert.equal(first.env.ELECTRON_RUN_AS_NODE, "1");
-        assert.equal(first.env.QCODE_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
-        assert.isUndefined(first.env.QCODE_PORT);
-        assert.isUndefined(first.env.QCODE_MODE);
-        assert.isUndefined(first.env.QCODE_DESKTOP_LAN_HOST);
+        assert.equal(first.env.Q3LAB_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
+        assert.isUndefined(first.env.Q3LAB_PORT);
+        assert.isUndefined(first.env.Q3LAB_MODE);
+        assert.isUndefined(first.env.Q3LAB_DESKTOP_LAN_HOST);
 
         assert.equal(first.bootstrap.mode, "desktop");
         assert.equal(first.bootstrap.noBrowser, true);
@@ -410,7 +410,7 @@ describe("DesktopBackendConfiguration", () => {
             "--exec",
             "env",
             `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${resolvedPath}`,
-            `QCODE_HOME=${t3Home}`,
+            `Q3LAB_HOME=${t3Home}`,
             `${linuxAppRoot}/t3`,
             "--bootstrap-fd",
             "0",
@@ -589,9 +589,9 @@ describe("DesktopBackendConfiguration", () => {
         const configuration = yield* DesktopBackendConfiguration.DesktopBackendConfiguration;
         const primary = yield* configuration.resolvePrimary;
         const wsl = yield* configuration.resolveWsl({ port: 5050, distro: null });
-        assert.equal(wsl.env.QCODE_DESKTOP_HOST_SCOPE, primary.env.QCODE_DESKTOP_HOST_SCOPE);
-        assert.include((wsl.env.WSLENV ?? "").split(":"), "QCODE_DESKTOP_HOST_SCOPE");
-        return primary.env.QCODE_DESKTOP_HOST_SCOPE;
+        assert.equal(wsl.env.Q3LAB_DESKTOP_HOST_SCOPE, primary.env.Q3LAB_DESKTOP_HOST_SCOPE);
+        assert.include((wsl.env.WSLENV ?? "").split(":"), "Q3LAB_DESKTOP_HOST_SCOPE");
+        return primary.env.Q3LAB_DESKTOP_HOST_SCOPE;
       }).pipe(
         Effect.provide(
           layerBackendConfiguration().pipe(
@@ -636,10 +636,10 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(config.httpBaseUrl.href, "http://172.27.0.99:5050/");
         assert.equal(config.env.OPENAI_API_KEY, "openai-key");
         assert.equal(config.env.ANTHROPIC_API_KEY, "anthropic-key");
-        assert.equal(config.env.QCODE_OTLP_PROTOCOL, "http/protobuf");
+        assert.equal(config.env.Q3LAB_OTLP_PROTOCOL, "http/protobuf");
         assert.equal(
           config.env.WSLENV,
-          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:QCODE_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:QCODE_OTLP_HEADERS:QCODE_OTLP_PROTOCOL",
+          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:Q3LAB_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:Q3LAB_OTLP_HEADERS:Q3LAB_OTLP_PROTOCOL",
         );
       }).pipe(
         Effect.provide(
@@ -661,8 +661,8 @@ describe("DesktopBackendConfiguration", () => {
           WSLENV: "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u",
           OPENAI_API_KEY: "openai-key",
           ANTHROPIC_API_KEY: "anthropic-key",
-          QCODE_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
-          QCODE_OTLP_PROTOCOL: "http/protobuf",
+          Q3LAB_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
+          Q3LAB_OTLP_PROTOCOL: "http/protobuf",
         }),
       );
     }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),

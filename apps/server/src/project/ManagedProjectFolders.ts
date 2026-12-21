@@ -40,7 +40,7 @@ export class ScratchUnavailableError extends Schema.TaggedError<ScratchUnavailab
     if (this.repositoryRoot === undefined) {
       return "Threads without a project are not available on this environment.";
     }
-    return `Threads without a project are off because the Q Code home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point QCODE_HOME (or --base-dir) at a folder outside it. Then restart Q Code.`;
+    return `Threads without a project are off because the Q3-lab home ${this.baseDir} is inside the Git repository ${this.repositoryRoot}. If that repository was created by mistake, move ${this.repositoryRoot}/.git out of the way; otherwise point Q3LAB_HOME (or --base-dir) at a folder outside it. Then restart Q3-lab.`;
   }
 }
 
@@ -206,7 +206,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [Q Code](https://t3.codes).",
+    "Created in [Q3-lab](https://t3.codes).",
     "",
   ].join("\n");
 }

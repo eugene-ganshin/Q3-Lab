@@ -33,51 +33,51 @@ import { resolveHostCliCommand } from "./invocation.ts";
 import { baseDirFlag, devUrlFlag } from "./serverFlags.ts";
 export { baseDirFlag, sharedServerCommandFlags } from "./serverFlags.ts";
 
-export const traceFileConfig = Config.String("QCODE_TRACE_FILE").pipe(
+export const traceFileConfig = Config.String("Q3LAB_TRACE_FILE").pipe(
   Config.option,
   Config.map(Option.getOrUndefined),
 );
-export const traceMaxFilesConfig = Config.Int("QCODE_TRACE_MAX_FILES").pipe(Config.withDefault(10));
+export const traceMaxFilesConfig = Config.Int("Q3LAB_TRACE_MAX_FILES").pipe(Config.withDefault(10));
 
 const EnvServerConfig = Config.all({
-  logLevel: Config.LogLevel("QCODE_LOG_LEVEL").pipe(Config.withDefault("Info")),
-  traceMinLevel: Config.LogLevel("QCODE_TRACE_MIN_LEVEL").pipe(Config.withDefault("Info")),
-  traceTimingEnabled: Config.Boolean("QCODE_TRACE_TIMING_ENABLED").pipe(Config.withDefault(true)),
+  logLevel: Config.LogLevel("Q3LAB_LOG_LEVEL").pipe(Config.withDefault("Info")),
+  traceMinLevel: Config.LogLevel("Q3LAB_TRACE_MIN_LEVEL").pipe(Config.withDefault("Info")),
+  traceTimingEnabled: Config.Boolean("Q3LAB_TRACE_TIMING_ENABLED").pipe(Config.withDefault(true)),
   traceFile: traceFileConfig,
-  traceMaxBytes: Config.Int("QCODE_TRACE_MAX_BYTES").pipe(Config.withDefault(10 * 1024 * 1024)),
+  traceMaxBytes: Config.Int("Q3LAB_TRACE_MAX_BYTES").pipe(Config.withDefault(10 * 1024 * 1024)),
   traceMaxFiles: traceMaxFilesConfig,
-  traceBatchWindowMs: Config.Int("QCODE_TRACE_BATCH_WINDOW_MS").pipe(Config.withDefault(1_000)),
-  otlpTracesUrl: Config.String("QCODE_OTLP_TRACES_URL").pipe(
+  traceBatchWindowMs: Config.Int("Q3LAB_TRACE_BATCH_WINDOW_MS").pipe(Config.withDefault(1_000)),
+  otlpTracesUrl: Config.String("Q3LAB_OTLP_TRACES_URL").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  otlpMetricsUrl: Config.String("QCODE_OTLP_METRICS_URL").pipe(
+  otlpMetricsUrl: Config.String("Q3LAB_OTLP_METRICS_URL").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  otlpLogsUrl: Config.String("QCODE_OTLP_LOGS_URL").pipe(
+  otlpLogsUrl: Config.String("Q3LAB_OTLP_LOGS_URL").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  otlpExportIntervalMs: Config.Int("QCODE_OTLP_EXPORT_INTERVAL_MS").pipe(
+  otlpExportIntervalMs: Config.Int("Q3LAB_OTLP_EXPORT_INTERVAL_MS").pipe(
     Config.withDefault(10_000),
   ),
-  otlpHeaders: Config.schema(OtlpHeadersFromString, "QCODE_OTLP_HEADERS").pipe(
+  otlpHeaders: Config.schema(OtlpHeadersFromString, "Q3LAB_OTLP_HEADERS").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  otlpProtocol: Config.schema(OtlpProtocol, "QCODE_OTLP_PROTOCOL").pipe(
+  otlpProtocol: Config.schema(OtlpProtocol, "Q3LAB_OTLP_PROTOCOL").pipe(
     Config.withDefault("http/json"),
   ),
-  mode: Config.schema(ServerConfig.RuntimeMode, "QCODE_MODE").pipe(
+  mode: Config.schema(ServerConfig.RuntimeMode, "Q3LAB_MODE").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
   port: Config.Port(PORT_ENV).pipe(Config.option, Config.map(Option.getOrUndefined)),
-  host: Config.String("QCODE_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  host: Config.String("Q3LAB_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
   t3Home: Config.String(HOME_ENV).pipe(Config.option, Config.map(Option.getOrUndefined)),
   devUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  devAllowedOrigins: Config.String("QCODE_DEV_ALLOWED_ORIGINS").pipe(
+  devAllowedOrigins: Config.String("Q3LAB_DEV_ALLOWED_ORIGINS").pipe(
     Config.withDefault(""),
     Config.map((value) =>
       value
@@ -86,34 +86,34 @@ const EnvServerConfig = Config.all({
         .filter((entry) => entry.length > 0),
     ),
   ),
-  noBrowser: Config.Boolean("QCODE_NO_BROWSER").pipe(
+  noBrowser: Config.Boolean("Q3LAB_NO_BROWSER").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  bootstrapFd: Config.Int("QCODE_BOOTSTRAP_FD").pipe(
+  bootstrapFd: Config.Int("Q3LAB_BOOTSTRAP_FD").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  autoBootstrapProjectFromCwd: Config.Boolean("QCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD").pipe(
+  autoBootstrapProjectFromCwd: Config.Boolean("Q3LAB_AUTO_BOOTSTRAP_PROJECT_FROM_CWD").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  logWebSocketEvents: Config.Boolean("QCODE_LOG_WS_EVENTS").pipe(
+  logWebSocketEvents: Config.Boolean("Q3LAB_LOG_WS_EVENTS").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  tailscaleServeEnabled: Config.Boolean("QCODE_TAILSCALE_SERVE").pipe(
+  tailscaleServeEnabled: Config.Boolean("Q3LAB_TAILSCALE_SERVE").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  tailscaleServePort: Config.Port("QCODE_TAILSCALE_SERVE_PORT").pipe(
+  tailscaleServePort: Config.Port("Q3LAB_TAILSCALE_SERVE_PORT").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
-  lan: Config.Boolean("QCODE_LAN").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  lan: Config.Boolean("Q3LAB_LAN").pipe(Config.option, Config.map(Option.getOrUndefined)),
 });
 
-const DevAuthTokenConfig = Config.Redacted("QCODE_DEV_AUTH_TOKEN").pipe(
+const DevAuthTokenConfig = Config.Redacted("Q3LAB_DEV_AUTH_TOKEN").pipe(
   Config.map((token) => Redacted.make(Redacted.value(token).trim())),
   Config.mapEffect((token) =>
     Redacted.value(token).length === 0 || Redacted.value(token).length >= 32
@@ -122,7 +122,7 @@ const DevAuthTokenConfig = Config.Redacted("QCODE_DEV_AUTH_TOKEN").pipe(
           new Config.ConfigError(
             new Schema.SchemaError(
               new SchemaIssue.InvalidValue({
-                message: "QCODE_DEV_AUTH_TOKEN must contain at least 32 characters.",
+                message: "Q3LAB_DEV_AUTH_TOKEN must contain at least 32 characters.",
               }),
             ),
           ),
@@ -274,13 +274,13 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
       (runtime.value.ownerId === undefined ||
         isServerOwnershipHeld(derivedPaths.serverRuntimeStatePath))
     ) {
-      // Bare `qcode pair` prefers a linked worktree's `.qcode`, so always name this home.
+      // Bare `q3lab pair` prefers a linked worktree's `.q3lab`, so always name this home.
       const { command: pairCommand } = yield* resolveHostCliCommand("pair", [
         "--base-dir",
         baseDir,
       ]);
       return yield* new CliError.UserError({
-        cause: `A Q Code server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). To open it, run \`${pairCommand}\` and open the pairing URL it prints. To start another server, stop this one first or use a different --base-dir.`,
+        cause: `A Q3-lab server is already running for ${baseDir} (pid ${runtime.value.pid}, ${runtime.value.origin}). To open it, run \`${pairCommand}\` and open the pairing URL it prints. To start another server, stop this one first or use a different --base-dir.`,
       });
     }
   }
@@ -360,8 +360,8 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     }),
   );
   // Private networks only, so clients learn a LAN address and prefer it over
-  // T3 Connect. `qcode service install` writes QCODE_LAN=false for a new
-  // service; one installed before QCODE_LAN existed keeps listening.
+  // T3 Connect. `q3lab service install` writes Q3LAB_LAN=false for a new
+  // service; one installed before Q3LAB_LAN existed keeps listening.
   const lan = resolveOptionPrecedence(normalizedFlags.lan, Option.fromUndefinedOr(env.lan));
   const privateNetworkOnly =
     Option.isNone(explicitHost) &&

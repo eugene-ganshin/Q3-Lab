@@ -100,8 +100,8 @@ reduced-capability local build. Personal Team builds omit the widget and share e
 entitlement, and native Sign in with Apple entitlement; builds without this opt-in are unchanged.
 
 ```bash
-QCODE_IOS_PERSONAL_TEAM=1 \
-QCODE_IOS_PERSONAL_TEAM_BUNDLE_ID=com.example.t3code.dev \
+Q3LAB_IOS_PERSONAL_TEAM=1 \
+Q3LAB_IOS_PERSONAL_TEAM_BUNDLE_ID=com.example.t3code.dev \
 vp run ios:dev
 ```
 
@@ -114,8 +114,8 @@ vp run ios:release
 The Personal Team equivalent also needs a unique bundle identifier:
 
 ```bash
-QCODE_IOS_PERSONAL_TEAM=1 \
-QCODE_IOS_PERSONAL_TEAM_BUNDLE_ID=com.example.t3code \
+Q3LAB_IOS_PERSONAL_TEAM=1 \
+Q3LAB_IOS_PERSONAL_TEAM_BUNDLE_ID=com.example.t3code \
 vp run ios:release
 ```
 
@@ -146,8 +146,8 @@ Preview and production variants use Expo fingerprinting so OTA updates only reac
 
 The development variant uses `appVersion` to avoid recalculating the native fingerprint for each Metro launch manifest. `MOBILE_VERSION_POLICY` can override either default. If you distribute a custom Release build with the development identity and publish OTA updates to it, set `MOBILE_VERSION_POLICY=fingerprint` for both its build and updates. Changing the runtime policy requires a native rebuild for OTA matching; an existing dev client can still load local Metro bundles.
 
-For preview or production EAS environments, set `QCODE_CLERK_PUBLISHABLE_KEY`,
-`QCODE_CLERK_JWT_TEMPLATE`, and `QCODE_RELAY_URL`
+For preview or production EAS environments, set `Q3LAB_CLERK_PUBLISHABLE_KEY`,
+`Q3LAB_CLERK_JWT_TEMPLATE`, and `Q3LAB_RELAY_URL`
 as EAS environment variables. Expo config maps the canonical values into the mobile build.
 
 Create a PR preview dev-client build manually:

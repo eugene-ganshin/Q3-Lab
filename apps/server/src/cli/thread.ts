@@ -71,7 +71,7 @@ export class ThreadServerNotRunningError extends Schema.TaggedError<ThreadServer
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `No running Q Code server uses ${this.baseDir}. Start Q Code, then retry.`;
+    return `No running Q3-lab server uses ${this.baseDir}. Start Q3-lab, then retry.`;
   }
 }
 
@@ -82,7 +82,7 @@ export class ThreadServerUnreachableError extends Schema.TaggedError<ThreadServe
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
     const reason = this.cause instanceof Error ? ` ${this.cause.message}` : "";
-    return `Could not reach the Q Code server at ${this.origin}.${reason}`;
+    return `Could not reach the Q3-lab server at ${this.origin}.${reason}`;
   }
 }
 
@@ -103,7 +103,7 @@ class ThreadToolMissingError extends Schema.TaggedError<ThreadToolMissingError>(
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `This Q Code server has no ${this.tool} tool. Update Q Code, then retry.`;
+    return `This Q3-lab server has no ${this.tool} tool. Update Q3-lab, then retry.`;
   }
 }
 
@@ -123,7 +123,7 @@ export class ThreadProjectNotFoundError extends Schema.TaggedError<ThreadProject
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `No Q Code project matches '${this.identifier}'. Pass a project id or a path inside a project.`;
+    return `No Q3-lab project matches '${this.identifier}'. Pass a project id or a path inside a project.`;
   }
 }
 
@@ -136,7 +136,7 @@ export class ThreadNeedsInputError extends Schema.TaggedError<ThreadNeedsInputEr
   override readonly [Runtime.errorExitCode] = 2;
 
   override get message(): string {
-    return `Thread ${this.threadId} is waiting for an answer. Open it in Q Code to respond.`;
+    return `Thread ${this.threadId} is waiting for an answer. Open it in Q3-lab to respond.`;
   }
 }
 
@@ -227,7 +227,7 @@ const makeThreadTools = (session: McpToolSession, origin: string) => {
   const unexpected = (tool: string) =>
     new ThreadToolFailedError({
       tool,
-      detail: `The server sent an unexpected ${tool} result. Update the qcode CLI to match the server.`,
+      detail: `The server sent an unexpected ${tool} result. Update the q3lab CLI to match the server.`,
     });
   return {
     call: Effect.fn("cli.thread.callTool")(function* <S extends Schema.Decoder<unknown>>(
@@ -292,7 +292,7 @@ export const withThreadTools = Effect.fn("cli.thread.withThreadTools")(function*
     const environmentAuth = yield* EnvironmentAuth.EnvironmentAuth;
     const issued = yield* Effect.acquireRelease(
       environmentAuth.issueMcpClientSession({
-        label: flags.clientLabel ?? "qcode thread cli",
+        label: flags.clientLabel ?? "q3lab thread cli",
         // The CLI runs as the machine's owner. New threads still start at
         // the project's default mode, never at this ceiling by default.
         access: "full-access",
@@ -1260,7 +1260,7 @@ const answerPendingQuestion = Effect.fn("cli.thread.answerPendingQuestion")(func
   if (requestId === undefined) return null;
   if (others.length > 0) {
     return yield* new ThreadUsageError({
-      detail: `Thread ${threadId} is waiting on ${requestIds.length} questions. Answer them in Q Code.`,
+      detail: `Thread ${threadId} is waiting on ${requestIds.length} questions. Answer them in Q3-lab.`,
     });
   }
   const { questions } = yield* tools.call(
@@ -1270,13 +1270,13 @@ const answerPendingQuestion = Effect.fn("cli.thread.answerPendingQuestion")(func
   );
   if (questions.length > 1) {
     return yield* new ThreadUsageError({
-      detail: `Thread ${threadId} is waiting on ${questions.length} questions. Answer them in Q Code.`,
+      detail: `Thread ${threadId} is waiting on ${questions.length} questions. Answer them in Q3-lab.`,
     });
   }
   const answers = questions.map((question) => [question.id, messageAnswer(question, message)]);
   if (answers.some(([, answer]) => answer === null)) {
     return yield* new ThreadUsageError({
-      detail: `Thread ${threadId} is waiting on a question this message does not answer. Answer it in Q Code.`,
+      detail: `Thread ${threadId} is waiting on a question this message does not answer. Answer it in Q3-lab.`,
     });
   }
   yield* tools.call(

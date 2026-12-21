@@ -20,8 +20,8 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
           stdio: "ignore",
           env: {
             ...process.env,
-            QCODE_AGENT_THREAD_ID: "thread-native-ffi-1",
-            QCODE_EMPTY_TEST_VAR: "",
+            Q3LAB_AGENT_THREAD_ID: "thread-native-ffi-1",
+            Q3LAB_EMPTY_TEST_VAR: "",
           },
         }),
       ),
@@ -48,7 +48,7 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
       runner,
       process.env,
       [pid],
-      "QCODE_EMPTY_TEST_VAR",
+      "Q3LAB_EMPTY_TEST_VAR",
     );
     assert.strictEqual(empty?.get(pid)?.value, "");
   }).pipe(Effect.scoped),

@@ -38,7 +38,7 @@ const makeRun = (status: WorkflowRun["status"]): WorkflowRun => ({
   endedAt: ["running", "waiting", "paused"].includes(status) ? null : "2026-11-20T00:00:00.000Z",
 });
 
-/** Runs `qcode workflow <args>` against a live-looking server whose t3_workflow is `call`. */
+/** Runs `q3lab workflow <args>` against a live-looking server whose t3_workflow is `call`. */
 const runCli = (args: ReadonlyArray<string>, call: McpToolSession["call"]) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -78,7 +78,7 @@ const runCli = (args: ReadonlyArray<string>, call: McpToolSession["call"]) =>
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { QCODE_PORT: "4773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { Q3LAB_PORT: "4773" } })),
       ),
     ),
   );

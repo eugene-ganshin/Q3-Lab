@@ -58,10 +58,10 @@ it("orders exact semantic versions without treating build metadata as precedence
 });
 
 const unitPlan = (root: string, version: string) => ({
-  program: [`${root}/runtime/versions/${version}/qcode`, "__service-launcher"],
+  program: [`${root}/runtime/versions/${version}/q3lab`, "__service-launcher"],
   baseDir: root,
   logPath: `${root}/logs/boot-service.log`,
-  unitPath: `${root}/unit/qcode.service`,
+  unitPath: `${root}/unit/q3lab.service`,
 });
 
 const writeFakeRuntime = (
@@ -71,7 +71,7 @@ const writeFakeRuntime = (
   childSource: string,
 ) =>
   Effect.gen(function* () {
-    const entryPath = path.join(versionDir, "qcode");
+    const entryPath = path.join(versionDir, "q3lab");
     yield* fs.makeDirectory(versionDir, { recursive: true });
     yield* fs.writeFileString(entryPath, `#!${process.execPath}\n${childSource}`);
     yield* fs.chmod(entryPath, 0o755);
@@ -83,7 +83,7 @@ const writeFakeRuntime = (
   });
 
 const runLauncher = async (root: string) => {
-  vi.stubEnv("QCODE_HOME", root);
+  vi.stubEnv("Q3LAB_HOME", root);
   try {
     await main();
   } finally {
@@ -147,7 +147,7 @@ it.layer(NodeServices.layer)("service state persistence", (it) => {
       yield* fs.writeFileString(databasePath, "before trial");
       const childSource = `
 const fs = require("node:fs");
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   if (context.childVersion !== context.update.targetVersion) throw new Error("wrong trial version");
   if (fs.readFileSync(${JSON.stringify(path.dirname(backupPath))} + "/" + context.update.id + "/database", "utf8") !== "before trial") {
@@ -335,10 +335,10 @@ setInterval(() => {}, 1_000);
         const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-env-" });
         const inherited = Object.freeze({
           PATH: "inherited-path",
-          QCODE_HOME: root,
-          QCODE_BOOT_SERVICE_UNIT: "managed-unit",
-          QCODE_SERVICE_LAUNCHER_CONTEXT: "managed-context",
-          QCODE_PORT: "ambient",
+          Q3LAB_HOME: root,
+          Q3LAB_BOOT_SERVICE_UNIT: "managed-unit",
+          Q3LAB_SERVICE_LAUNCHER_CONTEXT: "managed-context",
+          Q3LAB_PORT: "ambient",
         });
         assert.deepEqual(
           yield* Effect.promise(() => readServiceEnvironment(root, inherited)),
@@ -348,24 +348,24 @@ setInterval(() => {}, 1_000);
           path.join(root, SERVICE_ENV_FILE),
           [
             "# service configuration",
-            "export QCODE_PORT=1234 # inline comment",
-            'QCODE_TOKEN="literal $HOME ${USER} $(whoami) # token"',
+            "export Q3LAB_PORT=1234 # inline comment",
+            'Q3LAB_TOKEN="literal $HOME ${USER} $(whoami) # token"',
             'MULTILINE="first\nsecond"',
             "EMPTY=",
             "PATH=/bad",
             "Path=/bad",
-            "QCODE_HOME=/bad",
-            "qcode_home=/bad",
-            "QCODE_BOOT_SERVICE_UNIT=bad",
-            "qcode_boot_service_unit=bad",
-            "QCODE_SERVICE_LAUNCHER_CONTEXT=bad",
-            "qcode_service_launcher_context=bad",
+            "Q3LAB_HOME=/bad",
+            "q3lab_home=/bad",
+            "Q3LAB_BOOT_SERVICE_UNIT=bad",
+            "q3lab_boot_service_unit=bad",
+            "Q3LAB_SERVICE_LAUNCHER_CONTEXT=bad",
+            "q3lab_service_launcher_context=bad",
           ].join("\n"),
         );
         assert.deepEqual(yield* Effect.promise(() => readServiceEnvironment(root, inherited)), {
           ...inherited,
-          QCODE_PORT: "1234",
-          QCODE_TOKEN: "literal $HOME ${USER} $(whoami) # token",
+          Q3LAB_PORT: "1234",
+          Q3LAB_TOKEN: "literal $HOME ${USER} $(whoami) # token",
           MULTILINE: "first\nsecond",
           EMPTY: "",
         });
@@ -377,26 +377,26 @@ setInterval(() => {}, 1_000);
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-task-" });
-      const unitPath = path.join(root, "qcode-task.xml");
+      const unitPath = path.join(root, "q3lab-task.xml");
       const unit = renderBootServiceTask(unitPlan(root, "1.1.0"), {
         userId: "PC\\theo",
         homeDir: "C:\\Users\\theo",
         conhostPath: "conhost.exe",
       });
       yield* fs.writeFileString(unitPath, unit);
-      // Task Scheduler's copy: `qcode doctor` disabled it to keep the service stopped.
+      // Task Scheduler's copy: `q3lab doctor` disabled it to keep the service stopped.
       let task = disabledServiceTask(unit.replace("1.1.0", "1.0.0"));
       const schtasks = async (...args: ReadonlyArray<string>) => {
         if (args[0] === "/Create") task = decodeServiceUnit(await NodeFSP.readFile(args[2] ?? ""));
         return { stdout: task };
       };
 
-      yield* Effect.promise(() => registerServiceTask(unitPath, "qcode-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "q3lab-PC-theo", schtasks));
       assert.equal(task, disabledServiceTask(unit));
-      assert.deepEqual(yield* fs.readDirectory(root), ["qcode-task.xml"]);
+      assert.deepEqual(yield* fs.readDirectory(root), ["q3lab-task.xml"]);
 
       task = unit.replace("1.1.0", "1.0.0");
-      yield* Effect.promise(() => registerServiceTask(unitPath, "qcode-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "q3lab-PC-theo", schtasks));
       assert.equal(task, unit);
     }),
   );
@@ -410,7 +410,7 @@ setInterval(() => {}, 1_000);
         const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-xdg-" });
         const home = path.join(root, "home");
         const managerUnitDir = path.join(home, ".config", "systemd", "user");
-        const unitPath = path.join(managerUnitDir, "qcode.service");
+        const unitPath = path.join(managerUnitDir, "q3lab.service");
         const render = (version: string) =>
           renderBootServiceUnit({ ...unitPlan(root, version), unitPath });
         yield* fs.makeDirectory(managerUnitDir, { recursive: true });
@@ -454,7 +454,7 @@ setInterval(() => {}, 1_000);
         vi.stubEnv("HOME", home);
         // environment.d changes what services inherit, not where the manager reads units.
         vi.stubEnv("XDG_CONFIG_HOME", path.join(home, "service-config"));
-        vi.stubEnv("QCODE_BOOT_SERVICE_UNIT", "qcode.service");
+        vi.stubEnv("Q3LAB_BOOT_SERVICE_UNIT", "q3lab.service");
 
         yield* Effect.promise(() =>
           expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -517,14 +517,14 @@ process.exit(0);
         );
       }
       // The launch agent runs the fixed launcher copy; 1.1.0 is only staged.
-      const plistPath = path.join(root, "Library", "LaunchAgents", "qcode.plist");
+      const plistPath = path.join(root, "Library", "LaunchAgents", "q3lab.plist");
       yield* fs.makeDirectory(path.dirname(plistPath), { recursive: true });
       yield* fs.writeFileString(
         plistPath,
         renderBootServicePlist(
           {
             ...unitPlan(root, "1.0.0"),
-            program: [`${root}/runtime/launcher/qcode`, "__service-launcher"],
+            program: [`${root}/runtime/launcher/q3lab`, "__service-launcher"],
           },
           { homeDir: root, environmentPath: "/usr/bin" },
         ),
@@ -535,7 +535,7 @@ process.exit(0);
         "1.0.0\n",
       );
       vi.stubEnv("HOME", root);
-      vi.stubEnv("QCODE_BOOT_SERVICE_UNIT", "qcode.plist");
+      vi.stubEnv("Q3LAB_BOOT_SERVICE_UNIT", "q3lab.plist");
 
       yield* Effect.promise(() =>
         expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -679,7 +679,7 @@ process.exit(0);
   );
 
   it.effect(
-    "waits without exiting and restarts once the other owner releases the Q Code home",
+    "waits without exiting and restarts once the other owner releases the Q3-lab home",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -717,7 +717,7 @@ process.exit(0);
           {
             stateDirOwnerPollMs: 10,
             writeLog: (line) => {
-              if (line.includes("owns this Q Code home")) refused.resolve();
+              if (line.includes("owns this Q3-lab home")) refused.resolve();
             },
             onChildSpawn: (child) => {
               spawnCount += 1;
@@ -766,7 +766,7 @@ process.exit(0);
               `const db = new (require("node:sqlite").DatabaseSync)(${JSON.stringify(ownerPath)});`,
               `try { db.exec("PRAGMA busy_timeout = 0; BEGIN EXCLUSIVE;"); }`,
               `catch { process.exit(${SERVER_EXIT_CODE_STATE_DIR_OWNED}); }`,
-              "const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);",
+              "const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);",
               `require("node:fs").appendFileSync(${JSON.stringify(startsPath)}, context.childVersion + "\\n");`,
               'if (context.update?.status === "pending") {',
               `  require("node:fs").writeFileSync(${JSON.stringify(databasePath)}, "migrated by failed trial");`,
@@ -801,7 +801,7 @@ process.exit(0);
           {
             stateDirOwnerPollMs: 10,
             writeLog: (line) => {
-              if (line.includes("owns this Q Code home")) refused.resolve();
+              if (line.includes("owns this Q3-lab home")) refused.resolve();
             },
             onChildSpawn: (child) => {
               child.on("message", (message) => {
@@ -867,7 +867,7 @@ process.exit(0);
       const childSource = `
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 assert.equal(context.protocol, ${SERVICE_LAUNCHER_PROTOCOL});
 if (context.update?.status === "pending") {
   const state = JSON.parse(readFileSync(${JSON.stringify(statePath)}, "utf8"));
@@ -984,12 +984,12 @@ if (context.update?.status === "pending") {
       const { fs, root, unit, recover } = yield* commitUpdate(render);
       const expected = render({
         ...unitPlan(root, "1.1.0"),
-        program: [`${root}/runtime/launcher/qcode`, "__service-launcher"],
+        program: [`${root}/runtime/launcher/q3lab`, "__service-launcher"],
       });
       assert.equal(yield* fs.readFileString(unit.path), expected);
       assert.equal(
-        yield* fs.readFileString(`${root}/runtime/launcher/qcode`),
-        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/qcode`),
+        yield* fs.readFileString(`${root}/runtime/launcher/q3lab`),
+        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/q3lab`),
       );
       assert.equal(
         yield* fs.readFileString(`${root}/runtime/launcher/.install-complete`),
@@ -1005,14 +1005,14 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const render = (plan: Parameters<typeof renderBootServicePlist>[0]) =>
         renderBootServicePlist(
-          { ...plan, program: [`${plan.baseDir}/runtime/launcher/qcode`, "__service-launcher"] },
+          { ...plan, program: [`${plan.baseDir}/runtime/launcher/q3lab`, "__service-launcher"] },
           { homeDir: "/Users/test", environmentPath: "/usr/bin" },
         );
       const { fs, root, unit } = yield* commitUpdate(render);
       assert.equal(yield* fs.readFileString(unit.path), render(unitPlan(root, "1.0.0")));
       assert.equal(
-        yield* fs.readFileString(`${root}/runtime/launcher/qcode`),
-        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/qcode`),
+        yield* fs.readFileString(`${root}/runtime/launcher/q3lab`),
+        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/q3lab`),
       );
       assert.equal(
         yield* fs.readFileString(`${root}/runtime/launcher/.install-complete`),
@@ -1054,24 +1054,24 @@ if (context.update?.status === "pending") {
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const observationsPath = path.join(root, "environment-observations.jsonl");
       const envPath = path.join(root, SERVICE_ENV_FILE);
-      yield* fs.writeFileString(envPath, "QCODE_TEST_SERVICE_TOKEN=initial\n");
-      vi.stubEnv("QCODE_HOME", root);
-      vi.stubEnv("QCODE_TEST_SERVICE_TOKEN", "inherited");
+      yield* fs.writeFileString(envPath, "Q3LAB_TEST_SERVICE_TOKEN=initial\n");
+      vi.stubEnv("Q3LAB_HOME", root);
+      vi.stubEnv("Q3LAB_TEST_SERVICE_TOKEN", "inherited");
       yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
       yield* fs.writeFileString(databasePath, "before trial");
       const encodedDatabasePath = JSON.stringify(databasePath);
       const childSource = `
 import { appendFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 appendFileSync(${JSON.stringify(observationsPath)}, JSON.stringify({
-  token: process.env.QCODE_TEST_SERVICE_TOKEN,
+  token: process.env.Q3LAB_TEST_SERVICE_TOKEN,
   update: context.update?.status ?? "active",
 }) + "\\n");
 if (context.update?.status === "pending") {
   process.send({ type: "prepared", updateId: "wrong-update" });
 } else if (context.update === undefined) {
-  writeFileSync(${JSON.stringify(envPath)}, "QCODE_TEST_SERVICE_TOKEN=changed\\n");
+  writeFileSync(${JSON.stringify(envPath)}, "Q3LAB_TEST_SERVICE_TOKEN=changed\\n");
   process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: ${encodedDatabasePath} });
   setInterval(() => {}, 1_000);
 } else {
@@ -1130,8 +1130,8 @@ if (context.update?.status === "pending") {
         { token: "initial", update: "pending" },
         { token: "initial", update: "rolled-back" },
       ]);
-      assert.equal((yield* HostProcess.Environment).QCODE_TEST_SERVICE_TOKEN, "inherited");
-      assert.equal(yield* fs.readFileString(envPath), "QCODE_TEST_SERVICE_TOKEN=changed\n");
+      assert.equal((yield* HostProcess.Environment).Q3LAB_TEST_SERVICE_TOKEN, "inherited");
+      assert.equal(yield* fs.readFileString(envPath), "Q3LAB_TEST_SERVICE_TOKEN=changed\n");
     }),
   );
 
@@ -1197,7 +1197,7 @@ if (context.update?.status === "pending") {
         const encodedDatabasePath = JSON.stringify(databasePath);
         const childSource = `
 import { realpathSync, unlinkSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(context.update.dbPath, "database after migration");
   writeFileSync(context.update.dbPath + "-wal", "trial wal");
@@ -1323,7 +1323,7 @@ import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 const paths = ${encoded};
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.observationsPath + ".trial", JSON.stringify(
     readdirSync(paths.root + "/runtime/db-backup/" + context.update.id).sort(),
@@ -1506,7 +1506,7 @@ if (context.update?.status === "pending") {
         const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.trialMarker, "started");
   process.exit(1);
@@ -1592,9 +1592,9 @@ if (context.update?.status === "pending") {
       const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 if (context.update === undefined) {
-  // What \`qcode update\` writes when the restart is deferred.
+  // What \`q3lab update\` writes when the restart is deferred.
   writeFileSync(paths.statePath, JSON.stringify({ protocol: ${SERVICE_LAUNCHER_PROTOCOL}, activeVersion: "1.1.0" }));
   writeFileSync(paths.restartPending, "1.1.0\\n");
   process.on("message", (message) => {
@@ -1789,7 +1789,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: paths.dat
           yield* fs.rename(`${dbPath}${suffix}.left`, `${dbPath}${suffix}`);
         }
 
-        // A CLI command such as `qcode auth session issue` opens and closes the database mid-copy.
+        // A CLI command such as `q3lab auth session issue` opens and closes the database mid-copy.
         const bin = path.join(root, "bin");
         yield* fs.makeDirectory(bin, { recursive: true });
         yield* fs.writeFileString(
@@ -1814,7 +1814,7 @@ process.exit(rejected ? 1 : 0);
         yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
 
         const childSource = `
-const context = JSON.parse(process.env.QCODE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.Q3LAB_SERVICE_LAUNCHER_CONTEXT);
 process.exit(context.update?.status === "pending" ? 1 : 0);
 `;
         for (const version of ["1.0.0", "1.1.0"]) {

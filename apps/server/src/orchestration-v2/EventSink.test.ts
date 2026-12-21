@@ -1017,7 +1017,7 @@ describe("EventSinkV2 batching and isolation", () => {
         Effect.withTracerEnabled(true),
         Effect.provideService(
           ConfigProvider.ConfigProvider,
-          ConfigProvider.fromUnknown({ QCODE_PROVIDER_COMMIT_BATCHING: true }),
+          ConfigProvider.fromUnknown({ Q3LAB_PROVIDER_COMMIT_BATCHING: true }),
         ),
       );
     },

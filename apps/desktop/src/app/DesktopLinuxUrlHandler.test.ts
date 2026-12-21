@@ -24,7 +24,7 @@ interface RecordedRegistration {
 }
 
 const ICON_BYTES = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
-const HANDLER_PATH = "/home/alice/.local/share/com.quantron.QCode/open-url";
+const HANDLER_PATH = "/home/alice/.local/share/com.quantron.Q3Lab/open-url";
 const CURRENT_HANDLER = DesktopLinuxUrlHandler.renderAppImageUrlHandler({
   appImagePath: "/home/alice/Applications/T3-Code.AppImage",
   executablePath: process.execPath,
@@ -37,8 +37,8 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "Q Code (Alpha)",
-    linuxDesktopEntryName: "com.quantron.QCode.desktop",
+    displayName: "Q3-lab (Alpha)",
+    linuxDesktopEntryName: "com.quantron.Q3Lab.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
     appImagePath: Option.some("/home/alice/Applications/T3-Code.AppImage"),
@@ -207,9 +207,9 @@ describe("DesktopLinuxUrlHandler", () => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "Q Code (Beta)",
+        displayName: "Q3-lab (Beta)",
         execTarget: previous,
-        scheme: "qcode",
+        scheme: "q3lab",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -233,10 +233,10 @@ describe("DesktopLinuxUrlHandler", () => {
         assert.equal(recorded.files.length, 1);
         assert.equal(
           recorded.files[0]?.path,
-          "/home/alice/.local/share/applications/com.quantron.QCode.desktop",
+          "/home/alice/.local/share/applications/com.quantron.Q3Lab.desktop",
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/qcode;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/q3lab;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -244,7 +244,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "com.quantron.QCode.desktop", "x-scheme-handler/qcode"],
+            args: ["default", "com.quantron.Q3Lab.desktop", "x-scheme-handler/q3lab"],
           },
         ]);
       });
@@ -258,7 +258,7 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(recorded, { existingHandler: "" });
 
       assert.equal(recorded.files[0]?.content, CURRENT_HANDLER);
-      assert.notInclude(CURRENT_HANDLER, "QCODE_HOME");
+      assert.notInclude(CURRENT_HANDLER, "Q3LAB_HOME");
       assert.deepEqual(recorded.renames, [{ from: recorded.files[0]?.path, to: HANDLER_PATH }]);
       assert.include(recorded.files[1]?.content, `Exec=${HANDLER_PATH} %U`);
 
@@ -269,7 +269,7 @@ describe("DesktopLinuxUrlHandler", () => {
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$QCODE_HOME" ] || export QCODE_HOME='/home/alice/T3'"'"'s $HOME'`,
+        `[ -n "$Q3LAB_HOME" ] || export Q3LAB_HOME='/home/alice/T3'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames, [{ from: refreshed.files[0]?.path, to: HANDLER_PATH }]);
     });
@@ -284,10 +284,10 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "Q Code (Alpha)",
+          displayName: "Q3-lab (Alpha)",
           execTarget: process.execPath,
-          scheme: "qcode",
-          iconPath: "/home/alice/.local/share/icons/com.quantron.QCode.desktop.png",
+          scheme: "q3lab",
+          iconPath: "/home/alice/.local/share/icons/com.quantron.Q3Lab.desktop.png",
         }),
       );
     });
@@ -307,7 +307,7 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/com.quantron.QCode.desktop",
+          pathOrDescriptor: "/home/alice/.local/share/applications/com.quantron.Q3Lab.desktop",
         }),
       });
 

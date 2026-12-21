@@ -16,7 +16,7 @@ build/
 release/
 release-mock/
 .t3
-.qcode
+.q3lab
 .idea/
 apps/web/.playwright
 apps/web/playwright-report

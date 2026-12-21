@@ -460,7 +460,7 @@ const prefersMountCandidate = (
 /**
  * Local storage mounts from Linux `/proc/self/mountinfo`, deduplicated across bind mounts and
  * btrfs subvolumes. Matches `t3Dirs` before deduplicating so a bind mount such as
- * `~/.qcode -> /work/.qcode` maps back to `/work`.
+ * `~/.q3lab -> /work/.q3lab` maps back to `/work`.
  */
 export function parseLinuxMounts(
   mountInfo: string,
@@ -875,7 +875,7 @@ const make = Effect.fn("makeHostResources")(function* () {
 
   const resolvedStorageDirs = new Map<string, string>();
 
-  // Resolve symlinked storage dirs (e.g. `~/.qcode -> /work/.qcode`) once per discovery TTL before matching mounts.
+  // Resolve symlinked storage dirs (e.g. `~/.q3lab -> /work/.q3lab`) once per discovery TTL before matching mounts.
   const resolveStorageDir = (directory: string) =>
     Effect.promise<string | null>(() => {
       if (

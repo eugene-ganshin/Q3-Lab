@@ -89,7 +89,7 @@ export const makeWithRelease = Effect.fn("ProviderAuthService.makeWithRelease")(
         instanceId,
         operation,
         detail: instance
-          ? "This provider does not support sign-in in Q Code."
+          ? "This provider does not support sign-in in Q3-lab."
           : "This provider instance is no longer available.",
       });
     }

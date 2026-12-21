@@ -794,8 +794,8 @@ async function persistScopedSettingsPlan(
           message:
             environment.serverVersion !== undefined &&
             resolveVersionMismatch(environment.serverVersion) === null
-              ? m(msg("This setting no longer exists in the Q Code version this environment runs."))
-              : m(msg("This environment does not support this setting. Update Q Code on it.")),
+              ? m(msg("This setting no longer exists in the Q3-lab version this environment runs."))
+              : m(msg("This environment does not support this setting. Update Q3-lab on it.")),
         },
       ];
     }

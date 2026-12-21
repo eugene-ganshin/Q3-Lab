@@ -90,9 +90,9 @@ try {
         ...process.env,
         XDG_CONFIG_HOME: NodePath.join(home, ".config"),
         XDG_DATA_HOME: NodePath.join(home, ".local/share"),
-        QCODE_HOME: t3Home,
-        QCODE_TELEMETRY_ENABLED: "false",
-        QCODE_DISABLE_AUTO_UPDATE: "true",
+        Q3LAB_HOME: t3Home,
+        Q3LAB_TELEMETRY_ENABLED: "false",
+        Q3LAB_DISABLE_AUTO_UPDATE: "true",
       },
     },
   );

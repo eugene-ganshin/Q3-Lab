@@ -390,7 +390,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Q Code updates are managed manually.";
+    return "Q3-lab updates are managed manually.";
   }
   if (args.manualInstall) return null;
   if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
@@ -1639,7 +1639,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages Q Code updates.",
+          policyMessage: policy.message ?? "Your administrator manages Q3-lab updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

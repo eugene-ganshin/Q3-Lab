@@ -40,7 +40,7 @@ const makeSystemdProcessRunner = () =>
       }),
   });
 
-it.layer(layerTest)("qcode uninstall command", (it) => {
+it.layer(layerTest)("q3lab uninstall command", (it) => {
   it.effect("names another home's service it leaves installed", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -58,9 +58,9 @@ it.layer(layerTest)("qcode uninstall command", (it) => {
       yield* fs.writeFileString(
         unitPath,
         BootService.renderBootServiceUnit({
-          program: ["/home/me/.qcode/runtime/versions/1.0.0/qcode", "__service-launcher"],
-          baseDir: "/home/me/.qcode",
-          logPath: "/home/me/.qcode/userdata/logs/boot-service.log",
+          program: ["/home/me/.q3lab/runtime/versions/1.0.0/q3lab", "__service-launcher"],
+          baseDir: "/home/me/.q3lab",
+          logPath: "/home/me/.q3lab/userdata/logs/boot-service.log",
           unitPath,
         }),
       );
@@ -96,7 +96,7 @@ it.layer(layerTest)("qcode uninstall command", (it) => {
           ),
         ),
       );
-      assert.include(output, "--base-dir '/home/me/.qcode'");
+      assert.include(output, "--base-dir '/home/me/.q3lab'");
     }),
   );
 
@@ -107,15 +107,15 @@ it.layer(layerTest)("qcode uninstall command", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-cli-test-" });
-        const baseDir = path.join(home, ".qcode");
-        const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "qcode");
+        const baseDir = path.join(home, ".q3lab");
+        const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "q3lab");
         const installed = entry("0.1.0");
         for (const executable of [installed, entry(packageJson.version)]) {
           yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
           yield* fs.writeFileString(executable, "", { mode: 0o755 });
         }
         const binDir = path.join(home, ".local/bin");
-        const launcher = path.join(binDir, "qcode");
+        const launcher = path.join(binDir, "q3lab");
         yield* fs.makeDirectory(binDir, { recursive: true });
         yield* fs.symlink(installed, launcher);
         const bootServiceLayer = BootService.layer({
@@ -153,7 +153,7 @@ it.layer(layerTest)("qcode uninstall command", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
+it.layer(NodeServices.layer)("q3lab uninstall launcher", (it) => {
   it.effect("claims only a launcher that points into this home's runtime tree", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -163,15 +163,15 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
         .makeTempDirectoryScoped({ prefix: "t3-uninstall-" })
         .pipe(Effect.flatMap(fs.realPath));
       const versionsDir = path.join(root, "runtime/versions");
-      const exe = path.join(versionsDir, "1.0.0/qcode");
-      const otherExe = path.join(root, "other/runtime/versions/1.0.0/qcode");
-      const copy = path.join(root, "copy/qcode");
+      const exe = path.join(versionsDir, "1.0.0/q3lab");
+      const otherExe = path.join(root, "other/runtime/versions/1.0.0/q3lab");
+      const copy = path.join(root, "copy/q3lab");
       for (const file of [exe, otherExe, copy]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
-      const ours = path.join(root, "bin/qcode");
-      const theirs = path.join(root, "other/bin/qcode");
+      const ours = path.join(root, "bin/q3lab");
+      const theirs = path.join(root, "other/bin/q3lab");
       yield* fs.makeDirectory(path.dirname(ours), { recursive: true });
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
       yield* fs.symlink(exe, ours);
@@ -183,7 +183,7 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
       assert.isUndefined(yield* findOwnedLauncher({ launchedAs: undefined, versionsDir }));
       // A script launcher execs by absolute path, so argv0 names the executable.
       const scriptDir = path.join(root, "script-bin");
-      const script = path.join(scriptDir, "qcode");
+      const script = path.join(scriptDir, "q3lab");
       yield* fs.makeDirectory(scriptDir);
       yield* fs.writeFileString(script, posixLauncherScript(exe), { mode: 0o755 });
       assert.equal(
@@ -197,7 +197,7 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
 
       // On Windows, only the shim exactly as written is ours; a user's wrapper stays.
       const shimDir = path.join(root, "win-bin");
-      const shim = path.join(shimDir, "qcode.cmd");
+      const shim = path.join(shimDir, "q3lab.cmd");
       yield* fs.makeDirectory(shimDir);
       const windowsOwner = (contents: string) =>
         fs
@@ -217,16 +217,16 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
       const scriptThroughAlias = path.join(scriptDir, "t3-alias");
       const prunedScript = path.join(scriptDir, "t3-pruned");
       yield* fs.symlink(root, path.join(root, "alias"));
-      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/qcode"), throughAlias);
-      yield* fs.symlink(path.join(versionsDir, "0.9.0/qcode"), pruned);
+      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/q3lab"), throughAlias);
+      yield* fs.symlink(path.join(versionsDir, "0.9.0/q3lab"), pruned);
       yield* fs.writeFileString(
         scriptThroughAlias,
-        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/qcode")),
+        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/q3lab")),
         { mode: 0o755 },
       );
       yield* fs.writeFileString(
         prunedScript,
-        posixLauncherScript(path.join(versionsDir, "0.9.0/qcode")),
+        posixLauncherScript(path.join(versionsDir, "0.9.0/q3lab")),
         { mode: 0o755 },
       );
       // Another program inside a version is not a launcher.
@@ -259,14 +259,14 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
         ]);
       }
 
-      // On Windows only an unedited qcode.cmd is ours; a hand-edited wrapper belongs to the user.
-      const cmd = path.join(root, "bin/qcode.cmd");
+      // On Windows only an unedited q3lab.cmd is ours; a hand-edited wrapper belongs to the user.
+      const cmd = path.join(root, "bin/q3lab.cmd");
       const edited = path.join(root, "bin/edited.cmd");
       // A shim written through a junctioned home names the junction, not the real path.
       const cmdThroughAlias = path.join(root, "bin/t3-alias.cmd");
-      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/qcode");
+      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/q3lab");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
-      yield* fs.writeFileString(edited, `@echo off\r\nset "QCODE_HOME=D:\\other"\r\n"${exe}" %*`);
+      yield* fs.writeFileString(edited, `@echo off\r\nset "Q3LAB_HOME=D:\\other"\r\n"${exe}" %*`);
       yield* fs.writeFileString(cmdThroughAlias, `@echo off\r\n"${aliasExe}" %*`);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -293,17 +293,17 @@ it.layer(NodeServices.layer)("qcode uninstall launcher", (it) => {
 });
 
 it.live.runIf(HostProcess.Platform.defaultValue() === "win32")(
-  "qcode uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
+  "q3lab uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-" });
-      const runtimeDir = path.join(root, "qcode home %COMSPEC% !COMSPEC! & data", "runtime");
+      const runtimeDir = path.join(root, "q3lab home %COMSPEC% !COMSPEC! & data", "runtime");
       yield* fs.makeDirectory(path.join(runtimeDir, "versions", "1.0.0"), { recursive: true });
-      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "qcode.exe"), "");
+      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "q3lab.exe"), "");
 
-      // The directory `qcode uninstall` is run from holds its own `ping`, which must stay unused.
+      // The directory `q3lab uninstall` is run from holds its own `ping`, which must stay unused.
       const marker = path.join(root, "ping-ran.txt");
       yield* fs.writeFileString(path.join(root, "ping.cmd"), '@echo ran>"%~dp0ping-ran.txt"\r\n');
       yield* Effect.acquireRelease(

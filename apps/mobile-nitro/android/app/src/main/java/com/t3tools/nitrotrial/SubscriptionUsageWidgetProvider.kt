@@ -62,9 +62,9 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
     }
 
     val textObj = snapshot?.optJSONObject("text")
-    val refreshLabel = textObj?.optString("refresh")?.takeIf { it.isNotBlank() } ?: "Open Q Code to refresh"
+    val refreshLabel = textObj?.optString("refresh")?.takeIf { it.isNotBlank() } ?: "Open Q3-lab to refresh"
     val asOfTemplate = textObj?.optString("asOf")?.takeIf { it.isNotBlank() } ?: "As of {time}"
-    val tapToConnect = textObj?.optString("tapToConnect")?.takeIf { it.isNotBlank() } ?: "Tap to connect in Q Code"
+    val tapToConnect = textObj?.optString("tapToConnect")?.takeIf { it.isNotBlank() } ?: "Tap to connect in Q3-lab"
     val moreInApp = textObj?.optJSONObject("moreInApp")
 
     val providers = snapshot?.optJSONArray("providers") ?: defaultProviders()
@@ -146,7 +146,7 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
 
     if (hidden > 0) {
       val overflowText = moreInApp?.optString(hidden.toString())?.takeIf { it.isNotBlank() }
-        ?: "$hidden more in Q Code"
+        ?: "$hidden more in Q3-lab"
       views.setTextViewText(R.id.widget_overflow, overflowText)
       views.setTextColor(R.id.widget_overflow, secondaryColor)
       views.setViewVisibility(R.id.widget_overflow, View.VISIBLE)
@@ -166,7 +166,7 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
     views.setTextColor(R.id.widget_footer, secondaryColor)
 
     val url = snapshot?.optString("url")?.takeIf { it.isNotBlank() }
-      ?: "qcodenitro://settings/usage?tab=limits"
+      ?: "q3labnitro://settings/usage?tab=limits"
     val openIntent = Intent(context, MainActivity::class.java).apply {
       action = Intent.ACTION_VIEW
       data = Uri.parse(url)
@@ -189,8 +189,8 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
   }
 
   private fun defaultProviders(): JSONArray = JSONArray().apply {
-    put(JSONObject().put("name", "Codex").put("detail", "Open Q Code to connect"))
-    put(JSONObject().put("name", "Claude").put("detail", "Open Q Code to connect"))
+    put(JSONObject().put("name", "Codex").put("detail", "Open Q3-lab to connect"))
+    put(JSONObject().put("name", "Claude").put("detail", "Open Q3-lab to connect"))
   }
 
   private fun parseColorOr(hex: String?, fallback: String): Int {

@@ -32,7 +32,7 @@ describe("buildPairingUrl", () => {
 });
 
 describe("extractPairingUrlFromQrPayload", () => {
-  it.each(["qcode", "qcode-dev", "qcode-preview", "qcodenitro", "qcodenitro-dev"])(
+  it.each(["q3lab", "q3lab-dev", "q3lab-preview", "q3labnitro", "q3labnitro-dev"])(
     "unwraps %s:// deep links that carry an encoded pairing url",
     (scheme) => {
       expect(

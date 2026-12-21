@@ -21,7 +21,7 @@ export function supportsAndroidAgentNotifications(): boolean {
 
 function appScheme(): string {
   const scheme = Constants.expoConfig?.scheme;
-  return (Array.isArray(scheme) ? scheme[0] : scheme) ?? "qcode";
+  return (Array.isArray(scheme) ? scheme[0] : scheme) ?? "q3lab";
 }
 
 export function configureAndroidAgentNotifications(

@@ -277,7 +277,7 @@ describe("webhook route", () => {
         const response = yield* Effect.promise(() =>
           handler(
             new Request("http://env.local/api/hooks/id/tok", {
-              headers: { Cookie: "qcode_session=session-secret", "x-github-event": "push" },
+              headers: { Cookie: "q3lab_session=session-secret", "x-github-event": "push" },
             }),
           ),
         );

@@ -30,8 +30,8 @@ export class DeviceError extends Schema.TaggedError<DeviceError>()("DeviceError"
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
-export const APP_ID = "com.quantron.qcode.dev";
-export const SCHEME = "qcode-dev";
+export const APP_ID = "com.quantron.q3lab.dev";
+export const SCHEME = "q3lab-dev";
 
 export interface ProbeState {
   readonly route: {

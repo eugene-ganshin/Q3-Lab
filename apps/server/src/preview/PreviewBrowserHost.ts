@@ -12,14 +12,14 @@ export const NO_SANDBOX_SIGNATURE = "No usable sandbox";
 const ROOT_SANDBOX_SIGNATURE = "Running as root without --no-sandbox";
 
 export const sandboxDisabled = (env: Readonly<Record<string, string | undefined>>) =>
-  env.QCODE_SERVER_BROWSER_SANDBOX === "0";
+  env.Q3LAB_SERVER_BROWSER_SANDBOX === "0";
 
 /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
 const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
 export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/t3-chrome-headless-shell";
 
 /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
-export const APPARMOR_PROFILE = `# Written by \`qcode browser setup\`: lets Q Code's headless browser use Chrome's sandbox.
+export const APPARMOR_PROFILE = `# Written by \`q3lab browser setup\`: lets Q3-lab's headless browser use Chrome's sandbox.
 abi <abi/4.0>,
 include <tunables/global>
 
@@ -56,7 +56,7 @@ export class PreviewBrowserSandboxError extends Schema.TaggedError<PreviewBrowse
   { setupCommand: Schema.String },
 ) {
   override get message(): string {
-    return `This host blocks the sandbox Q Code's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
+    return `This host blocks the sandbox Q3-lab's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
   }
 }
 
@@ -65,7 +65,7 @@ export class PreviewBrowserLibrariesError extends Schema.TaggedError<PreviewBrow
   { setupCommand: Schema.String, libraries: Schema.Array(Schema.String) },
 ) {
   override get message(): string {
-    return `This host is missing libraries Q Code's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
+    return `This host is missing libraries Q3-lab's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
   }
 }
 
@@ -75,7 +75,7 @@ export class PreviewBrowserRootError extends Schema.TaggedError<PreviewBrowserRo
   {},
 ) {
   override get message(): string {
-    return "Q Code server is running as root; Chrome's sandbox cannot start. Run T3 as a nonroot user. Otherwise set `QCODE_SERVER_BROWSER_SANDBOX=0` in the Q Code server's environment and restart the server; this disables Chrome's sandbox. Manual: `QCODE_SERVER_BROWSER_SANDBOX=0 qcode serve`. Systemd: add `Environment=QCODE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `qcode browser setup` cannot fix root sandboxing.";
+    return "Q3-lab server is running as root; Chrome's sandbox cannot start. Run T3 as a nonroot user. Otherwise set `Q3LAB_SERVER_BROWSER_SANDBOX=0` in the Q3-lab server's environment and restart the server; this disables Chrome's sandbox. Manual: `Q3LAB_SERVER_BROWSER_SANDBOX=0 q3lab serve`. Systemd: add `Environment=Q3LAB_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `q3lab browser setup` cannot fix root sandboxing.";
   }
 }
 

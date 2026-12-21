@@ -19,7 +19,7 @@ class DesktopCliCommandUnavailableError extends Schema.TaggedError<DesktopCliCom
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("The qcode command is unavailable.")];
+    return [msg("The q3lab command is unavailable.")];
   }
 }
 
@@ -32,7 +32,7 @@ class DesktopCliCommandLoadError extends Schema.TaggedError<DesktopCliCommandLoa
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Failed to load the qcode command state.")];
+    return [msg("Failed to load the q3lab command state.")];
   }
 }
 

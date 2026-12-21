@@ -19,36 +19,36 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "QCODE_CLERK_PUBLISHABLE_KEY=pk_root\nQCODE_CLERK_JWT_TEMPLATE=template_root\nQCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nQCODE_RELAY_URL=https://root.example.test\n",
+      "Q3LAB_CLERK_PUBLISHABLE_KEY=pk_root\nQ3LAB_CLERK_JWT_TEMPLATE=template_root\nQ3LAB_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nQ3LAB_RELAY_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "QCODE_CLERK_PUBLISHABLE_KEY=pk_local\nQCODE_CLERK_JWT_TEMPLATE=template_local\nQCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nQCODE_RELAY_URL=https://local.example.test\n",
+      "Q3LAB_CLERK_PUBLISHABLE_KEY=pk_local\nQ3LAB_CLERK_JWT_TEMPLATE=template_local\nQ3LAB_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nQ3LAB_RELAY_URL=https://local.example.test\n",
     );
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).QCODE_RELAY_URL).toBe(
+    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).Q3LAB_RELAY_URL).toBe(
       "https://local.example.test",
     );
     expect(
       loadRepoEnv({
         baseEnv: {
-          QCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          QCODE_CLERK_JWT_TEMPLATE: "template_ci",
-          QCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          QCODE_RELAY_URL: "https://ci.example.test",
+          Q3LAB_CLERK_PUBLISHABLE_KEY: "pk_ci",
+          Q3LAB_CLERK_JWT_TEMPLATE: "template_ci",
+          Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+          Q3LAB_RELAY_URL: "https://ci.example.test",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      QCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      QCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+      Q3LAB_CLERK_PUBLISHABLE_KEY: "pk_ci",
+      Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
       VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
       EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      QCODE_CLERK_JWT_TEMPLATE: "template_ci",
+      Q3LAB_CLERK_JWT_TEMPLATE: "template_ci",
       VITE_CLERK_JWT_TEMPLATE: "template_ci",
       EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
-      QCODE_RELAY_URL: "https://ci.example.test",
-      VITE_QCODE_RELAY_URL: "https://ci.example.test",
+      Q3LAB_RELAY_URL: "https://ci.example.test",
+      VITE_Q3LAB_RELAY_URL: "https://ci.example.test",
     });
   });
 });

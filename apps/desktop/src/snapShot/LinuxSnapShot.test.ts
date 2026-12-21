@@ -36,7 +36,7 @@ vi.mock("electron", () => ({
 import { captureLinuxWindow, getLinuxCaptureSupport } from "./LinuxSnapShot.ts";
 
 const png = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0]);
-const appId = "com.quantron.QCode";
+const appId = "com.quantron.Q3Lab";
 const metadata = {
   title: "Editor",
   appName: "Text Editor",
@@ -196,7 +196,7 @@ it("retains the authenticated connection until the compositor flight has landed"
   const feedback = snapshot!.feedback!;
   expect(snapshot).toMatchObject({ png, window: metadata, feedback: { animationStarted: true } });
   expect(bus.disconnect).not.toHaveBeenCalled();
-  await feedback.activate("Q Code");
+  await feedback.activate("Q3-lab");
   const landed = Promise.withResolvers<void>();
   bus.animation = landed.promise;
   const flight = feedback.animateTo({ x: 0.1, y: 0.8, width: 0.2, height: 0.1 });
@@ -208,7 +208,7 @@ it("retains the authenticated connection until the compositor flight has landed"
     bus.calls
       .filter((call) => ["CaptureWithFeedback", "Activate", "Animate"].includes(call.member))
       .map((call) => call.body),
-  ).toEqual([[false, true], ["Q Code"], [0.1, 0.8, 0.2, 0.1]]);
+  ).toEqual([[false, true], ["Q3-lab"], [0.1, 0.8, 0.2, 0.1]]);
   expect(bus.disconnect).toHaveBeenCalledOnce();
   feedback.close();
   expect(bus.disconnect).toHaveBeenCalledOnce();

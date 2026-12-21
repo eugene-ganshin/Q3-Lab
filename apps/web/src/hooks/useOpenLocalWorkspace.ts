@@ -75,7 +75,7 @@ export function useOpenLocalWorkspace() {
           const error = squashAtomCommandFailure(result);
           throw error instanceof Error
             ? error
-            : new Error(m(msg("Q Code could not add the project.")));
+            : new Error(m(msg("Q3-lab could not add the project.")));
         }
         return projectId;
       },

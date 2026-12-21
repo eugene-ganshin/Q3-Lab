@@ -44,8 +44,8 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
       return path.resolve(input.userDataDirectoryOverride);
     }
     const names = input.isDevelopment
-      ? { current: "qcode-dev", legacy: "Q Code (Dev)" }
-      : { current: "qcode-v2", legacy: "Q Code (Alpha)" };
+      ? { current: "q3lab-dev", legacy: "Q3-lab (Dev)" }
+      : { current: "q3lab-v2", legacy: "Q3-lab (Alpha)" };
     const destinationPath = path.join(input.appDataDirectory, names.current);
     const legacyPath = path.join(input.appDataDirectory, names.legacy);
     const inspect = (resourcePath: string) =>
@@ -66,7 +66,7 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     const legacyState = path.join(legacyPath, "Local State");
     const sourceState = (yield* inspect(legacyState))
       ? legacyState
-      : path.join(input.appDataDirectory, "qcode", "Local State");
+      : path.join(input.appDataDirectory, "q3lab", "Local State");
     if (!(yield* inspect(sourceState))) return destinationPath;
     // Windows safeStorage keys live here. Copy only these preferences, never locked databases.
     const state = yield* fs

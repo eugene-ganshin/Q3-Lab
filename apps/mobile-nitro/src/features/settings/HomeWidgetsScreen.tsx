@@ -33,7 +33,7 @@ export function HomeWidgetsScreen() {
       <Note>
         {m(
           msg(
-            "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the Q Code widget to your Home Screen and pick it.",
+            "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the Q3-lab widget to your Home Screen and pick it.",
           ),
         )}
       </Note>

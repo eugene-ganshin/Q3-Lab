@@ -78,7 +78,7 @@ const auth = {
   policy: "loopback-browser",
   bootstrapMethods: ["one-time-token"],
   sessionMethods: ["browser-session-cookie"],
-  sessionCookieName: "qcode_session",
+  sessionCookieName: "q3lab_session",
 };
 
 const readyProvider = (
@@ -122,13 +122,13 @@ const makeServerConfig = (
     auth,
     cwd: "/workspace/render",
     ...(scratchWorkspaceRoot !== undefined ? { scratchWorkspaceRoot } : {}),
-    keybindingsConfigPath: "/workspace/.qcode/keybindings.json",
+    keybindingsConfigPath: "/workspace/.q3lab/keybindings.json",
     keybindings: [],
     issues: [],
     providers,
     availableEditors: [],
     observability: {
-      logsDirectoryPath: "/workspace/.qcode/logs",
+      logsDirectoryPath: "/workspace/.q3lab/logs",
       localTracingEnabled: false,
       otlpTracesEnabled: false,
       otlpMetricsEnabled: false,

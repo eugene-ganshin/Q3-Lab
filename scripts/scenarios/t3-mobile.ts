@@ -1,4 +1,4 @@
-// `test` for iOS scenarios: e2e's mobile test plus `qcode`, which seeds state like the web one and
+// `test` for iOS scenarios: e2e's mobile test plus `q3lab`, which seeds state like the web one and
 // opens the dev client paired with the scenario's server.
 import { test as base } from "@e2e-dev/mobile";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -11,8 +11,8 @@ import { APP_DIR, MOBILE, MOBILE_T3_HOME } from "../e2e.config.ts";
 import { run, ScenarioError } from "./shell.ts";
 import { makeState, runPromise, type T3State } from "./t3.ts";
 
-const APP_ID = "com.quantron.qcode.dev";
-const SCHEME = "qcode-dev";
+const APP_ID = "com.quantron.q3lab.dev";
+const SCHEME = "q3lab-dev";
 
 export interface MobileT3 extends T3State {
   /** Installs the dev client if the device lacks it, loads it from Metro, and pairs it. */
@@ -47,7 +47,7 @@ let paired = false;
 export const test = base.extend<{ t3: MobileT3 }>({
   t3: async ({ device, screen }, use) => {
     const { state, cli, cleanup } = makeState(MOBILE_T3_HOME, {
-      QCODE_PORT: String(MOBILE.serverPort),
+      Q3LAB_PORT: String(MOBILE.serverPort),
     });
     const pairingUrl = Effect.gen(function* () {
       const origin = `http://${MOBILE.host}:${MOBILE.serverPort}`;

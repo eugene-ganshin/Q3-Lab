@@ -59,7 +59,7 @@
     "testflight": {
       "extends": "production",
       "env": {
-        "QCODE_MOBILE_VERSION": "3.0.0"
+        "Q3LAB_MOBILE_VERSION": "3.0.0"
       }
     },
     "production": {

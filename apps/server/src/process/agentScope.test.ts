@@ -273,7 +273,7 @@ describe("AgentScope service", () => {
         const memoryLimits = () =>
           calls
             .filter(
-              ([, verb, , slice]) => verb === "set-property" && slice === "app-qcode-agents.slice",
+              ([, verb, , slice]) => verb === "set-property" && slice === "app-q3lab-agents.slice",
             )
             .map((args) => args.slice(4));
         yield* launch;
@@ -318,7 +318,7 @@ describe("AgentScope service", () => {
             name: "terminal",
             survivesRestart: true,
           });
-          expect(sliceOf(terminal)).toBe("app-qcode-agents.slice");
+          expect(sliceOf(terminal)).toBe("app-q3lab-agents.slice");
           expect(terminal.args).toContain("--no-ask-password");
           expect(stopsOf(calls)).toHaveLength(1);
         }),

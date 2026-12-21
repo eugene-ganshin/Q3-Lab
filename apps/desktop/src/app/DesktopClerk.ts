@@ -30,7 +30,7 @@ import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopState from "./DesktopState.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
 
-declare const __QCODE_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
+declare const __Q3LAB_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
 
 export class DesktopClerkBridgeInitializationError extends Schema.TaggedError<DesktopClerkBridgeInitializationError>()(
   "DesktopClerkBridgeInitializationError",
@@ -95,9 +95,9 @@ function resolveDesktopClerkFrontendApiHostname(
 }
 
 export const desktopClerkFrontendApiHostname = resolveDesktopClerkFrontendApiHostname(
-  typeof __QCODE_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
+  typeof __Q3LAB_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
     ? undefined
-    : __QCODE_BUILD_CLERK_PUBLISHABLE_KEY__,
+    : __Q3LAB_BUILD_CLERK_PUBLISHABLE_KEY__,
 );
 
 const decodeLaunchInstanceMetadata = Schema.decodeUnknownOption(
@@ -120,7 +120,7 @@ function createDesktopClerkBridge(tokenDirectory: string, isDevelopment: boolean
 }
 
 // Matches devSupervisedLaunchFlag in apps/desktop/scripts/dev-electron.mjs.
-const DEV_SUPERVISED_LAUNCH_FLAG = "--qcode-dev-supervised";
+const DEV_SUPERVISED_LAUNCH_FLAG = "--q3lab-dev-supervised";
 
 /** @public */
 export const make = Effect.gen(function* () {

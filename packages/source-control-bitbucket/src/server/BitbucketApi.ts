@@ -51,16 +51,16 @@ const BITBUCKET_API_REQUEST_TIMEOUT = "30 seconds";
 const CONCURRENCY = 4;
 
 const BitbucketApiEnvConfig = Config.all({
-  baseUrl: Config.String("QCODE_BITBUCKET_API_BASE_URL").pipe(
+  baseUrl: Config.String("Q3LAB_BITBUCKET_API_BASE_URL").pipe(
     Config.withDefault(DEFAULT_API_BASE_URL),
   ),
-  accessToken: Config.Redacted("QCODE_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
-  email: Config.String("QCODE_BITBUCKET_EMAIL").pipe(Config.option),
-  apiToken: Config.Redacted("QCODE_BITBUCKET_API_TOKEN").pipe(Config.option),
+  accessToken: Config.Redacted("Q3LAB_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
+  email: Config.String("Q3LAB_BITBUCKET_EMAIL").pipe(Config.option),
+  apiToken: Config.Redacted("Q3LAB_BITBUCKET_API_TOKEN").pipe(Config.option),
 });
 
 // Server and Data Center use a different API; a custom Cloud endpoint must be explicit.
-export const BitbucketServesHost = Config.String("QCODE_BITBUCKET_API_BASE_URL").pipe(
+export const BitbucketServesHost = Config.String("Q3LAB_BITBUCKET_API_BASE_URL").pipe(
   Config.option,
   Config.map(
     (baseUrl) => (host: string) =>
@@ -567,7 +567,7 @@ function checkoutBranchName(input: {
     return input.headBranch;
   }
 
-  return `qcode/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
+  return `q3lab/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
 }
 
 function repositoryNameWithOwner(
@@ -645,7 +645,7 @@ function authFromCredential(credential: BitbucketCredential | null): SourceContr
     account: Option.none(),
     host: Option.some("bitbucket.org"),
     detail: Option.some(
-      "Add a Bitbucket token in Settings → Source control & issues, or set the QCODE_BITBUCKET_* environment variables on the server.",
+      "Add a Bitbucket token in Settings → Source control & issues, or set the Q3LAB_BITBUCKET_* environment variables on the server.",
     ),
   };
 }

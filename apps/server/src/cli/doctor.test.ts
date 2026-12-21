@@ -40,7 +40,7 @@ const makeBootServiceLayer = (stateDir: string, calls: Array<string>) =>
       yield* fs.writeFileString(
         unitPath,
         BootService.renderBootServiceUnit({
-          program: ["/usr/bin/qcode", "__service-launcher"],
+          program: ["/usr/bin/q3lab", "__service-launcher"],
           baseDir: stateDir,
           logPath: path.join(stateDir, BootService.BOOT_SERVICE_LOG_FILE),
           unitPath,
@@ -129,8 +129,8 @@ it.effect("doctor --dry-run leaves the data directory and uploads alone", () =>
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              QCODE_PORT: "4773",
-              QCODE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              Q3LAB_PORT: "4773",
+              Q3LAB_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -169,8 +169,8 @@ it.effect("doctor names a settings file the server rejects, and why", () =>
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              QCODE_PORT: "4773",
-              QCODE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              Q3LAB_PORT: "4773",
+              Q3LAB_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -269,7 +269,7 @@ it.effect(
       ).pipe(Effect.flip);
       assert.equal(
         refused.message,
-        `Stop Q Code server process ${state.pid}, which the background service did not start, before repairing the database.`,
+        `Stop Q3-lab server process ${state.pid}, which the background service did not start, before repairing the database.`,
       );
       assert.deepEqual(calls, ["pause", "resume"]);
     }).pipe(Effect.provide(layerHost)),

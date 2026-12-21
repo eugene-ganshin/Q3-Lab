@@ -83,7 +83,7 @@ it.effect.each([
         "view",
         "--global",
         "--json",
-        `@eugene-ganshin/q-code@${fixture.spec}`,
+        `@eugene-ganshin/q3-lab@${fixture.spec}`,
         "version",
         "t3code",
       ],
@@ -152,9 +152,9 @@ it.effect("falls back to public npm only when npm is not installed", () =>
     yield* TestClock.adjust("15 seconds");
     expect(Result.isFailure(yield* Fiber.join(stalled))).toBe(true);
     expect(urls).toEqual([
-      "https://registry.npmjs.org/@eugene-ganshin%2fq-code/nightly",
-      "https://registry.npmjs.org/@eugene-ganshin%2fq-code/9.9.9",
-      "https://registry.npmjs.org/@eugene-ganshin%2fq-code/latest",
+      "https://registry.npmjs.org/@eugene-ganshin%2fq3-lab/nightly",
+      "https://registry.npmjs.org/@eugene-ganshin%2fq3-lab/9.9.9",
+      "https://registry.npmjs.org/@eugene-ganshin%2fq3-lab/latest",
     ]);
   }),
 );

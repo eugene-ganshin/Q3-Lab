@@ -66,7 +66,7 @@ it.effect("does not install the relay client when the user declines the managed 
 );
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))(
-  "qcode connect unlink and status",
+  "q3lab connect unlink and status",
   (it) => {
     const runConnect = (
       recordedPid: number,

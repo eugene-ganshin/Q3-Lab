@@ -98,7 +98,7 @@ const makeIssuer = Effect.gen(function* () {
       return yield* new PeerClientPairingRefused({ reason: "disabled", message: disabled });
     }
     // A full-access link's agents already run as this machine's user and could run
-    // `qcode auth pairing create` themselves, so minting here adds no power. Any lower link would
+    // `q3lab auth pairing create` themselves, so minting here adds no power. Any lower link would
     // gain more than it holds, and so would one an administrator's ceiling holds below full access.
     if (
       !caller.peerLink ||
@@ -164,7 +164,7 @@ const make = Effect.gen(function* () {
           sessions.find((session) => session.sessionId === sessionId)?.client,
         ),
       ),
-      Effect.orElseSucceed(() => "Q Code client"),
+      Effect.orElseSucceed(() => "Q3-lab client"),
     );
 
   /** Asks the linked environment for a pairing; `payload` says for whom. */

@@ -10,7 +10,7 @@ internal import UIKit
 internal import UserNotifications
 
 final class HybridT3Platform: HybridT3PlatformSpec {
-  private static let launchLog = OSLog(subsystem: "com.quantron.qcode.nitro", category: .pointsOfInterest)
+  private static let launchLog = OSLog(subsystem: "com.quantron.q3lab.nitro", category: .pointsOfInterest)
 
   func markStartupPhase(phase: String) throws {
     os_signpost(.event, log: Self.launchLog, name: "Startup phase", "%{public}@", phase)
@@ -46,7 +46,7 @@ final class HybridT3Platform: HybridT3PlatformSpec {
     DeviceSignals.shared.networkPathListener = listener
   }
 
-  private static let keychainService = "com.quantron.qcode.nitro.secure-store"
+  private static let keychainService = "com.quantron.q3lab.nitro.secure-store"
 
   func randomBytes(length: Double) throws -> ArrayBuffer {
     var bytes = Data(count: Int(length))

@@ -342,7 +342,7 @@ const closeReason = (setup: PreviewStreamHostSetup) => {
     ? reason
     : encodeHostSetup({
         need: setup.need,
-        command: "sudo npx @eugene-ganshin/q-code browser setup",
+        command: "sudo npx @eugene-ganshin/q3-lab browser setup",
       });
 };
 

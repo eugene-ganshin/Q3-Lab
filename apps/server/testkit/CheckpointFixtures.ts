@@ -63,7 +63,7 @@ export function makeCheckpoint(
     parentCheckpointId: null,
     ordinalWithinScope,
     appRunOrdinal: null,
-    ref: CheckpointRef.make(`refs/qcode/test/${scopeId}/${ordinalWithinScope}`),
+    ref: CheckpointRef.make(`refs/q3lab/test/${scopeId}/${ordinalWithinScope}`),
     status: "ready",
     files: [],
     capturedAt: now,

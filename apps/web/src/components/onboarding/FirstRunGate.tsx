@@ -149,7 +149,7 @@ export function FirstRunGate({
   }));
   const { decision, stalled } = gateState;
   const settingsReadFailed = hydrationStatus === "failed" || hydrationStatus === "retrying";
-  // The server's sole cwd-bootstrap project/thread still counts as fresh so npx @eugene-ganshin/q-code users see onboarding.
+  // The server's sole cwd-bootstrap project/thread still counts as fresh so npx @eugene-ganshin/q3-lab users see onboarding.
   const serverCwd = serverConfig?.cwd ?? null;
   const primaryEnvironmentId = serverConfig?.environment.environmentId ?? null;
   const workspaceFresh =
@@ -248,7 +248,7 @@ function FirstRunRecovery({
         <p className="mt-2 text-sm text-muted-foreground">
           {settingsReadFailed
             ? gt`Your saved settings could not be loaded.`
-            : gt`Q Code could not confirm this workspace.`}
+            : gt`Q3-lab could not confirm this workspace.`}
         </p>
         <Button
           className="mt-5"

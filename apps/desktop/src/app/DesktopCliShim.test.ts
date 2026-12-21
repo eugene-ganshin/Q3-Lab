@@ -27,7 +27,7 @@ const writeExecutable = (path: string, content: string) => {
 };
 
 const writeShim = (root: string, target: CliShimTarget) => {
-  const shim = NodePath.join(root, "bin", "qcode");
+  const shim = NodePath.join(root, "bin", "q3lab");
   writeExecutable(shim, renderCliShim({ target, shimPath: shim, t3Home: `${root}/home` }));
   return shim;
 };
@@ -39,13 +39,13 @@ const run = (shim: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv =
   });
 
 const REPORTER =
-  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$QCODE_CLI_PATH home=$QCODE_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
+  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$Q3LAB_CLI_PATH home=$Q3LAB_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
 
 const fakeAppImage = (canMount = true, app = REPORTER) => {
   const root = tempRoot();
   const image = NodePath.join(root, "image");
-  writeExecutable(NodePath.join(image, "qcode"), app);
-  const appImage = NodePath.join(root, "Q Code.AppImage");
+  writeExecutable(NodePath.join(image, "q3lab"), app);
+  const appImage = NodePath.join(root, "Q3-lab.AppImage");
   writeExecutable(
     appImage,
     [
@@ -63,7 +63,7 @@ const fakeAppImage = (canMount = true, app = REPORTER) => {
       "",
     ].join("\n"),
   );
-  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "qcode" });
+  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "q3lab" });
   return { root, image, appImage, shim };
 };
 
@@ -95,7 +95,7 @@ describe("renderCliShim", () => {
     const root = tempRoot();
     const image = NodePath.join(root, "image");
     // The CLI empties the mount, as the server's files leave it once the image is unmounted.
-    writeExecutable(NodePath.join(image, "qcode"), '#!/bin/sh\nrm -f "$0"\nexit 3\n');
+    writeExecutable(NodePath.join(image, "q3lab"), '#!/bin/sh\nrm -f "$0"\nexit 3\n');
     const runtime = NodePath.join(root, "runtime");
     writeExecutable(
       runtime,
@@ -108,7 +108,7 @@ describe("renderCliShim", () => {
         "",
       ].join("\n"),
     );
-    const appImage = NodePath.join(root, "Q Code.AppImage");
+    const appImage = NodePath.join(root, "Q3-lab.AppImage");
     writeExecutable(
       appImage,
       [
@@ -121,7 +121,7 @@ describe("renderCliShim", () => {
         "",
       ].join("\n"),
     );
-    const shim = writeShim(root, { kind: "appimage", appImage, executableName: "qcode" });
+    const shim = writeShim(root, { kind: "appimage", appImage, executableName: "q3lab" });
     const pids: Array<number> = [];
     try {
       expect(run(shim, ["--version"]).status).toBe(3);
@@ -139,7 +139,7 @@ describe("renderCliShim", () => {
     }
   });
 
-  it("keeps the install's Q Code home under sudo, unless one is set", () => {
+  it("keeps the install's Q3-lab home under sudo, unless one is set", () => {
     const root = tempRoot();
     writeExecutable(NodePath.join(root, "app"), REPORTER);
     const shim = writeShim(root, {
@@ -148,14 +148,14 @@ describe("renderCliShim", () => {
       entry: "/bin.mjs",
     });
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
-    expect(run(shim, [], { QCODE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-    const relative = NodeChildProcess.spawnSync("./bin/qcode", [], { cwd: root, encoding: "utf8" });
+    expect(run(shim, [], { Q3LAB_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
+    const relative = NodeChildProcess.spawnSync("./bin/q3lab", [], { cwd: root, encoding: "utf8" });
     expect(relative.stdout).toContain(`cli=${shim}`);
   });
 
   it("runs an installed app's server directly", () => {
     const root = tempRoot();
-    const executable = NodePath.join(root, "opt", "Q Code", "qcode");
+    const executable = NodePath.join(root, "opt", "Q3-lab", "q3lab");
     writeExecutable(executable, REPORTER);
     const shim = writeShim(root, {
       kind: "direct",
@@ -171,22 +171,22 @@ describe("renderCliShim", () => {
   });
 
   it("writes a Windows launcher that keeps cmd from reinterpreting paths", () => {
-    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\Q Code.exe";
+    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\Q3-lab.exe";
     const script = renderCliShim({
       target: { kind: "windows", executable, entry: "C:\\Apps\\server.asar\\bin.mjs" },
-      shimPath: "C:\\Users\\José\\.qcode\\bin\\qcode.cmd",
-      t3Home: "C:\\Users\\José\\.qcode",
+      shimPath: "C:\\Users\\José\\.q3lab\\bin\\q3lab.cmd",
+      t3Home: "C:\\Users\\José\\.q3lab",
     });
     const lines = script.split("\r\n");
     expect(lines).toContain("setlocal EnableExtensions DisableDelayedExpansion");
     expect(lines).toContain("chcp 65001 >nul");
     expect(lines).toContain(
-      'if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\Q Code.exe" goto run',
+      'if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\Q3-lab.exe" goto run',
     );
     const bare = lines.filter(
       (line) => line.includes("whoami") && !/"[^"]*whoami[^"]*"/.test(line),
     );
     expect(bare).toEqual([]);
-    expect(lines).toContain('set "QCODE_CLI_PATH=C:\\Users\\José\\.qcode\\bin\\qcode.cmd"');
+    expect(lines).toContain('set "Q3LAB_CLI_PATH=C:\\Users\\José\\.q3lab\\bin\\q3lab.cmd"');
   });
 });

@@ -44,7 +44,7 @@ const withTempHome = <A, E>(
           runningUnderArm64Translation: false,
         }).pipe(
           Layer.provide(
-            Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ QCODE_HOME: home })),
+            Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ Q3LAB_HOME: home })),
           ),
         ),
       ),
@@ -197,19 +197,19 @@ describe("DesktopHomeOwner.awaitHomeAvailable", () => {
 });
 
 describe("DesktopHomeOwner.homeOwnedMessage", () => {
-  it("gives a background service owner a stop command that names the Q Code home", () => {
+  it("gives a background service owner a stop command that names the Q3-lab home", () => {
     const message = DesktopHomeOwner.homeOwnedMessage(
       Option.some({ pid: 24684, port: 4773, serviceManaged: true, serverVersion: "0.1.16" }),
-      "C:\\Users\\me\\.qcode",
+      "C:\\Users\\me\\.q3lab",
     );
-    assert.match(message, /qcode service uninstall --base-dir \S+/);
-    assert.include(message, 'qcode service uninstall --base-dir "C:\\Users\\me\\.qcode"');
+    assert.match(message, /q3lab service uninstall --base-dir \S+/);
+    assert.include(message, 'q3lab service uninstall --base-dir "C:\\Users\\me\\.q3lab"');
   });
 
   it("names a known home when no owner is recorded, and stays generic when the home is unknown", () => {
     assert.include(
-      DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.qcode"),
-      '`--base-dir "/home/me/.qcode"`',
+      DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.q3lab"),
+      '`--base-dir "/home/me/.q3lab"`',
     );
     assert.notInclude(DesktopHomeOwner.unknownHomeOwnerMessage(null), '--base-dir "');
   });

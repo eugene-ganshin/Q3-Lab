@@ -10,7 +10,7 @@ import { isHostedStaticApp } from "../hostedPairing";
 export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(
   "CloudPublicConfigMissingError",
   {
-    key: Schema.Literal("QCODE_CLERK_JWT_TEMPLATE"),
+    key: Schema.Literal("Q3LAB_CLERK_JWT_TEMPLATE"),
   },
 ) {
   override get message(): string {
@@ -45,7 +45,7 @@ function normalizeSecureUrl(value: string): string | null {
 function resolveConnectConfig() {
   const clerkPublishableKey = trimNonEmpty(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
   const clerkJwtTemplate = trimNonEmpty(import.meta.env.VITE_CLERK_JWT_TEMPLATE);
-  const relayUrl = trimNonEmpty(import.meta.env.VITE_QCODE_RELAY_URL);
+  const relayUrl = trimNonEmpty(import.meta.env.VITE_Q3LAB_RELAY_URL);
 
   // Keep each deployment's Clerk identity and relay together, even with a partial override.
   if (!clerkPublishableKey && !clerkJwtTemplate && !relayUrl && typeof window !== "undefined") {
@@ -138,7 +138,7 @@ export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boole
 export function resolveRelayClerkTokenOptions() {
   const { clerkJwtTemplate } = resolveCloudPublicConfig();
   if (!clerkJwtTemplate) {
-    throw new CloudPublicConfigMissingError({ key: "QCODE_CLERK_JWT_TEMPLATE" });
+    throw new CloudPublicConfigMissingError({ key: "Q3LAB_CLERK_JWT_TEMPLATE" });
   }
   return relayClerkTokenOptions(clerkJwtTemplate);
 }

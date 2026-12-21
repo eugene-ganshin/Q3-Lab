@@ -604,7 +604,7 @@ export class DeviceOperationError extends Schema.TaggedError<DeviceOperationErro
       settings_failed: "Could not read or save device settings.",
       hub_rejected: "The device hub could not complete the request.",
       package_manager_missing:
-        "Device support needs npm, which is not on the Q Code server's PATH. Install npm (it comes with Node.js from nodejs.org), restart Q Code, then retry.",
+        "Device support needs npm, which is not on the Q3-lab server's PATH. Install npm (it comes with Node.js from nodejs.org), restart Q3-lab, then retry.",
     }[this.reason];
     return `Device ${this.operation} failed: ${explanation}`;
   }

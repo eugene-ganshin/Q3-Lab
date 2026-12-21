@@ -23,10 +23,10 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "47ccefec45028141": [["organization"], " hanterar uppdateringar av Q Code."],
-  "9d1485ce0e38de1b": [
+  "096520fde6e5a0c5": [["organization"], " hanterar uppdateringar av Q3-lab."],
+  "66db4bf7c6c92ff2": [
     ["organization"],
-    " hanterar uppdateringar av Q Code. Bara stabila versioner kan installeras."
+    " hanterar uppdateringar av Q3-lab. Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -57,12 +57,12 @@
     ["organization"],
     " tillåter inte projekts layoutkommandon för worktrees."
   ],
-  "29a457336ff59625": [
+  "22688d1578dc29b9": [
     "Förbered kontexten medan agenten arbetar med ",
     ["providers"],
     ". För ",
     ["openCode"],
-    " börjar ändringarna gälla nästa gång Q Code startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
+    " börjar ändringarna gälla nästa gång Q3-lab startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
   ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
@@ -71,7 +71,7 @@
   "173fdc5b4643db9d": "Inte installerad på den här datorn.",
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
-  "c012b67d6f658622": "Ge Q Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
+  "49976a7d3cad9e5d": "Ge Q3-lab Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
   "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
@@ -2732,23 +2732,23 @@
     ["host"],
     "."
   ],
-  "abddca9066b3487e": [
-    "Den här klienten kräver en nyare server. Uppdatera Q Code på ",
+  "baf796ca2acb31eb": [
+    "Den här klienten kräver en nyare server. Uppdatera Q3-lab på ",
     ["host"],
     " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "d015b011977d275a": [["host"], " kör en äldre Q Code"],
+  "65b0aab924e449e6": [["host"], " kör en äldre Q3-lab"],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "8751e7ee35a3f1e5": ["Tunneln fungerar, men Q Code på ", ["host"], " svarade inte"],
-  "abfb9912ae50853d": ["Q Code på ", ["host"], " skickade ett oväntat svar"],
+  "1f22f12b2384f6a9": ["Tunneln fungerar, men Q3-lab på ", ["host"], " svarade inte"],
+  "8fe34519840a4cca": ["Q3-lab på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -2770,14 +2770,14 @@
     ["host"],
     " och godkänn den här enheten."
   ],
-  "32cc86d189d8bce5": [
-    "Eller kör `qcode auth connect-device approve ",
+  "7808e45766c60a5f": [
+    "Eller kör `q3lab auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
     "."
   ],
-  "3f5fc70e214c12f5": ["Uppdatera Q Code på ", ["host"], "."],
+  "8c237cceb778f30c": ["Uppdatera Q3-lab på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -2789,18 +2789,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "04c305dc7dbddfef": "Vänta en minut. Q Code försöker igen av sig själv.",
-  "48ed60d9336301ae": "Vänta några minuter. Q Code försöker igen av sig själv.",
+  "d20f774ca04fdd3d": "Vänta en minut. Q3-lab försöker igen av sig själv.",
+  "8b53e4cb11451606": "Vänta några minuter. Q3-lab försöker igen av sig själv.",
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "401a23aef70bfec6": ["Se till att ", ["host"], " är vaken och att Q Code körs på den."],
+  "f21a77ecef9b5c89": ["Se till att ", ["host"], " är vaken och att Q3-lab körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "f690f1e5da988460": ["Öppna eller starta om Q Code på ", ["host"], "."],
+  "fa5d5d9fa3821118": ["Öppna eller starta om Q3-lab på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "3606d19d81ddc394": "Starta om Q Code på den här enheten.",
+  "1b9754fa47babc6d": "Starta om Q3-lab på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -2818,11 +2818,11 @@
     ["host"],
     "."
   ],
-  "ad65336b5a5721ec": ["Se till att Q Code körs på ", ["host"], "."],
+  "63c862f1bae9ca74": ["Se till att Q3-lab körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "8646e2ba5ef774b9": ["Q Code på ", ["host"]],
+  "2f8e5e87da2b798f": ["Q3-lab på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -2840,8 +2840,8 @@
     ["connectionId"],
     " är inte tillgänglig."
   ],
-  "073d41f6b4e6873d": [
-    "Den här adressen kör nu en annan Q Code-installation (",
+  "8c8dbd427868ac21": [
+    "Den här adressen kör nu en annan Q3-lab-installation (",
     ["actual"],
     ", inte ",
     ["expected"],
@@ -2868,7 +2868,7 @@
     ],
     ")."
   ],
-  "14a7cc7072ab71f1": ["Q Code på ", ["host"], " var för upptagen för att svara."],
+  "18262073cff3e3ab": ["Q3-lab på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -2878,12 +2878,12 @@
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
-  "f68acb4d6f3fc6f3": [
-    "Uppdatera Q Code på ",
+  "64aba5cdcae43cea": [
+    "Uppdatera Q3-lab på ",
     ["host"],
     " manuellt; det kan inte uppdatera sig självt."
   ],
-  "dae72fbe652c3599": [["host"], " kom inte tillbaka med en kompatibel version av Q Code."],
+  "dc0daff862f9f024": [["host"], " kom inte tillbaka med en kompatibel version av Q3-lab."],
   "967e098b5f1cd486": "Tillgänglig",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Ansluter...",
@@ -3017,7 +3017,7 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "7e40eea5fe89726a": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta Q Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
+  "28fe34f5e5366650": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta Q3-lab på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -3140,7 +3140,7 @@
   "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
   "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
   "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "c7ba730f36f3c3f8": "Den här miljöns Q Code-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
+  "616942a291b44514": "Den här miljöns Q3-lab-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
@@ -3388,8 +3388,8 @@
   "94e485621988ab44": ["Sökväg: ", ["path"]],
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
-  "78c03b78948d4186": "De trådarna och eventuella arkiverade trådar tas bort från Q Code. Leverantörssessioner behålls.",
-  "8788af0af2a80caf": "Eventuella arkiverade trådar tas bort från Q Code. Leverantörssessioner behålls.",
+  "7b1acff4df441234": "De trådarna och eventuella arkiverade trådar tas bort från Q3-lab. Leverantörssessioner behålls.",
+  "21c069ab7395baf9": "Eventuella arkiverade trådar tas bort från Q3-lab. Leverantörssessioner behålls.",
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
@@ -3399,20 +3399,20 @@
   "bc5b3e98befaf0e5": ["Miljön ", ["environmentId"], " är offline."],
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
-  "057b657f52e69baf": [
-    "Kunde inte bekräfta att servern startade igen på qcode@",
+  "95c5e3e73b95e05d": [
+    "Kunde inte bekräfta att servern startade igen på q3lab@",
     ["version"],
     ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
-  "67b578fa4657f925": [
-    "Uppdateringen till qcode@",
+  "7a099c583a51d9a3": [
+    "Uppdateringen till q3lab@",
     ["version"],
     " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "ec772baa7cdfb78b": ["Uppdateringen till qcode@", ["version"], " genomfördes."],
-  "6ffb698aa8e7b2e7": ["Uppdateringen till qcode@", ["version"], " återställdes."],
-  "c59b3c6599bab30d": ["Uppdateringen till qcode@", ["version"], " misslyckades."],
+  "27333c0e972e22d0": ["Uppdateringen till q3lab@", ["version"], " genomfördes."],
+  "aafbc9ed80746d7b": ["Uppdateringen till q3lab@", ["version"], " återställdes."],
+  "343ae262638f16ac": ["Uppdateringen till q3lab@", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -3454,7 +3454,7 @@
     " igen."
   ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
-  "ff6669551a091ca1": "Q Code-verktyg",
+  "f6ac915ff012b825": "Q3-lab-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
   "7d58eea9b7b3617b": "Kunde inte synkronisera miljöns data.",
   "1f18ce565b54190e": [
@@ -3650,7 +3650,7 @@
   "86fd5e56fce46f08": "Konfigurerad hook",
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
-  "f1b885e6466f72f2": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Q Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
+  "2451bf5b4fdd821b": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Q3-lab kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4442,87 +4442,87 @@
       }
     ]
   ],
-  "b6323a543a83f515": [
+  "3ff2151522e4b176": [
     [
       "status",
       "select",
       {
-        "completed": "Skapade Q Code-trådar",
-        "declined": "Avböjde att skapa Q Code-trådar",
-        "failed": "Kunde inte skapa Q Code-trådar",
-        "inProgress": "Skapar Q Code-trådar",
-        "other": "Skapar Q Code-trådar",
-        "stopped": "Slutade skapa Q Code-trådar"
+        "completed": "Skapade Q3-lab-trådar",
+        "declined": "Avböjde att skapa Q3-lab-trådar",
+        "failed": "Kunde inte skapa Q3-lab-trådar",
+        "inProgress": "Skapar Q3-lab-trådar",
+        "other": "Skapar Q3-lab-trådar",
+        "stopped": "Slutade skapa Q3-lab-trådar"
       }
     ]
   ],
-  "28ac01f02761e3a5": [
+  "09d682968de0da9c": [
     [
       "status",
       "select",
       {
-        "completed": "Startade en Q Code-tråd",
-        "declined": "Avböjde att starta en Q Code-tråd",
-        "failed": "Kunde inte starta en Q Code-tråd",
-        "inProgress": "Startar en Q Code-tråd",
-        "other": "Startar en Q Code-tråd",
-        "stopped": "Slutade starta en Q Code-tråd"
+        "completed": "Startade en Q3-lab-tråd",
+        "declined": "Avböjde att starta en Q3-lab-tråd",
+        "failed": "Kunde inte starta en Q3-lab-tråd",
+        "inProgress": "Startar en Q3-lab-tråd",
+        "other": "Startar en Q3-lab-tråd",
+        "stopped": "Slutade starta en Q3-lab-tråd"
       }
     ]
   ],
-  "c52f6aa66a355346": [
+  "81854f87acabc548": [
     [
       "status",
       "select",
       {
-        "completed": "Listade Q Code-trådar",
-        "declined": "Avböjde att lista Q Code-trådar",
-        "failed": "Kunde inte lista Q Code-trådar",
-        "inProgress": "Listar Q Code-trådar",
-        "other": "Listar Q Code-trådar",
-        "stopped": "Slutade lista Q Code-trådar"
+        "completed": "Listade Q3-lab-trådar",
+        "declined": "Avböjde att lista Q3-lab-trådar",
+        "failed": "Kunde inte lista Q3-lab-trådar",
+        "inProgress": "Listar Q3-lab-trådar",
+        "other": "Listar Q3-lab-trådar",
+        "stopped": "Slutade lista Q3-lab-trådar"
       }
     ]
   ],
-  "46a236ca9757859f": [
+  "144c42bc4ae94118": [
     [
       "status",
       "select",
       {
-        "completed": "Läste en Q Code-tråd",
-        "declined": "Avböjde att läsa en Q Code-tråd",
-        "failed": "Kunde inte läsa en Q Code-tråd",
-        "inProgress": "Läser en Q Code-tråd",
-        "other": "Läser en Q Code-tråd",
-        "stopped": "Slutade läsa en Q Code-tråd"
+        "completed": "Läste en Q3-lab-tråd",
+        "declined": "Avböjde att läsa en Q3-lab-tråd",
+        "failed": "Kunde inte läsa en Q3-lab-tråd",
+        "inProgress": "Läser en Q3-lab-tråd",
+        "other": "Läser en Q3-lab-tråd",
+        "stopped": "Slutade läsa en Q3-lab-tråd"
       }
     ]
   ],
-  "19dd8249ec71d4fe": [
+  "c8080956ab62e016": [
     [
       "status",
       "select",
       {
-        "completed": "Skickade till en Q Code-tråd",
-        "declined": "Avböjde att skicka till en Q Code-tråd",
-        "failed": "Kunde inte skicka till en Q Code-tråd",
-        "inProgress": "Skickar till en Q Code-tråd",
-        "other": "Skickar till en Q Code-tråd",
-        "stopped": "Slutade skicka till en Q Code-tråd"
+        "completed": "Skickade till en Q3-lab-tråd",
+        "declined": "Avböjde att skicka till en Q3-lab-tråd",
+        "failed": "Kunde inte skicka till en Q3-lab-tråd",
+        "inProgress": "Skickar till en Q3-lab-tråd",
+        "other": "Skickar till en Q3-lab-tråd",
+        "stopped": "Slutade skicka till en Q3-lab-tråd"
       }
     ]
   ],
-  "fb83ea2edc4c7995": [
+  "9d4d7015a58f278e": [
     [
       "status",
       "select",
       {
-        "completed": "Väntade på en Q Code-tråd",
-        "declined": "Avböjde att vänta på en Q Code-tråd",
-        "failed": "Kunde inte vänta på en Q Code-tråd",
-        "inProgress": "Väntar på en Q Code-tråd",
-        "other": "Väntar på en Q Code-tråd",
-        "stopped": "Slutade vänta på en Q Code-tråd"
+        "completed": "Väntade på en Q3-lab-tråd",
+        "declined": "Avböjde att vänta på en Q3-lab-tråd",
+        "failed": "Kunde inte vänta på en Q3-lab-tråd",
+        "inProgress": "Väntar på en Q3-lab-tråd",
+        "other": "Väntar på en Q3-lab-tråd",
+        "stopped": "Slutade vänta på en Q3-lab-tråd"
       }
     ]
   ],
@@ -4554,17 +4554,17 @@
       }
     ]
   ],
-  "60f172100ad592dc": [
+  "fd1bf5cdec2d0420": [
     [
       "status",
       "select",
       {
-        "completed": "Begärde avbrott av en Q Code-tråd",
-        "declined": "Avböjde att avbryta en Q Code-tråd",
-        "failed": "Kunde inte avbryta en Q Code-tråd",
-        "inProgress": "Avbryter en Q Code-tråd",
-        "other": "Avbryter en Q Code-tråd",
-        "stopped": "Slutade försöka avbryta en Q Code-tråd"
+        "completed": "Begärde avbrott av en Q3-lab-tråd",
+        "declined": "Avböjde att avbryta en Q3-lab-tråd",
+        "failed": "Kunde inte avbryta en Q3-lab-tråd",
+        "inProgress": "Avbryter en Q3-lab-tråd",
+        "other": "Avbryter en Q3-lab-tråd",
+        "stopped": "Slutade försöka avbryta en Q3-lab-tråd"
       }
     ]
   ],
@@ -5212,17 +5212,17 @@
       }
     ]
   ],
-  "4bbf578a12e66fd9": [
+  "a831b537d93ab6f0": [
     [
       "status",
       "select",
       {
-        "completed": "Uppdaterade Q Code-trådens metadata",
-        "declined": "Avböjde att uppdatera Q Code-trådens metadata",
-        "failed": "Kunde inte uppdatera Q Code-trådens metadata",
-        "inProgress": "Uppdaterar Q Code-trådens metadata",
-        "other": "Uppdaterar Q Code-trådens metadata",
-        "stopped": "Slutade uppdatera Q Code-trådens metadata"
+        "completed": "Uppdaterade Q3-lab-trådens metadata",
+        "declined": "Avböjde att uppdatera Q3-lab-trådens metadata",
+        "failed": "Kunde inte uppdatera Q3-lab-trådens metadata",
+        "inProgress": "Uppdaterar Q3-lab-trådens metadata",
+        "other": "Uppdaterar Q3-lab-trådens metadata",
+        "stopped": "Slutade uppdatera Q3-lab-trådens metadata"
       }
     ]
   ],
@@ -5715,16 +5715,16 @@
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
-  "2df5a262681bb379": [
+  "5931d44aaeb8f092": [
     "Den här prompten är längre än ",
     ["maxLength"],
-    " tecken, så Q Code öppnade den inte."
+    " tecken, så Q3-lab öppnade den inte."
   ],
-  "0ab3aa0222e501f0": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Q Code öppnade den inte.",
-  "8130c2f253703073": "Den här länken pekar på en pull request som Q Code inte kan läsa.",
+  "3fa71c096a2cb025": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Q3-lab öppnade den inte.",
+  "64af232e151642c9": "Den här länken pekar på en pull request som Q3-lab inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "f2d570cdab540990": "Den här länken pekar på ett repo som Q Code inte kan läsa.",
-  "ebad3aa769905ae7": [
+  "2f16777b8c908794": "Den här länken pekar på ett repo som Q3-lab inte kan läsa.",
+  "bfb3cec1c550772e": [
     "När du stoppar skickar ",
     ["environment"],
     " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. T3 begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
@@ -5772,15 +5772,15 @@
   "40c8e225eed10ca7": "Uppdatera en schemalagd uppgift",
   "0e50139ae52e8574": "Ta bort en schemalagd uppgift",
   "426e688beafeafb5": "Be om en hemlighet",
-  "a38a713fb792b252": "Skapa Q Code-trådar",
-  "ac4a44154c8d3fbe": "Starta en Q Code-tråd",
-  "0f233933ec1a05c7": "Lista Q Code-trådar",
-  "4976a266f1d470ff": "Läs en Q Code-tråd",
-  "23157b8d7104c898": "Skicka till en Q Code-tråd",
-  "034d73fc363a26f0": "Vänta på en Q Code-tråd",
+  "d7aa0cb7754f8dc8": "Skapa Q3-lab-trådar",
+  "9352bbf192a7cec3": "Starta en Q3-lab-tråd",
+  "ff7a744080474117": "Lista Q3-lab-trådar",
+  "d733be95397cb451": "Läs en Q3-lab-tråd",
+  "5e46f502e5630026": "Skicka till en Q3-lab-tråd",
+  "081d15788927661b": "Vänta på en Q3-lab-tråd",
   "6c0f36e93d8e8707": "Stoppa ett arbetsflöde",
   "ad9eee7524568002": "Uppdatera bakgrundsväntan",
-  "cc8478148453d456": "Avbryt en Q Code-tråd",
+  "6bf6b89bcaf9ec11": "Avbryt en Q3-lab-tråd",
   "c2df5bdda884d8bc": "Lämna över tråden till en git-worktree",
   "d27ed5407327d529": "Hämta trådens worktree-status",
   "fc504215ae399b8d": "Hämta förhandsvisningswebbläsarens status",
@@ -5827,7 +5827,7 @@
   "b8f026420851a65e": "Sök i trådinnehåll",
   "5f92fd5ae0997594": "Läs trådöverföringar",
   "51dba0dc3fafe4af": "Organisera en tråd",
-  "b4ec2a4eba7c0fc6": "Uppdatera Q Code-trådens metadata",
+  "b7c1c89174231273": "Uppdatera Q3-lab-trådens metadata",
   "bfe15d7f26aa7012": "Lista arbetsytans grenar",
   "509b376752a0aaac": "Lista förhandsvisningsflikar",
   "289a225a6b746ff3": "Stäng en förhandsvisningsflik",
@@ -6186,7 +6186,7 @@
   "6d29eb163aa86dc7": ["Går ut om ", ["duration"]],
   "33097b99f6ffff3b": "Filen är inte tillgänglig på den här datorn.",
   "5e082ee6394012c0": "Det gick inte att dra filen",
-  "9122e38c4e4482cd": "Versionerna matchar inte. Försök synka klienten och servern till samma Q Code-version.",
+  "c61ee513941594aa": "Versionerna matchar inte. Försök synka klienten och servern till samma Q3-lab-version.",
   "5a9071da109c45cb": "Temafilen är inte giltig JSON.",
   "891e0ec4c7b45484": "VS Code-tema",
   "a7bcc4ed3e4e3383": "VS Code-temat har ingen ”editor.background”-färg, så det finns inget att bygga en palett från.",
@@ -6261,8 +6261,8 @@
   "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln.",
   "3f9563182b529c14": "Kunde inte signera DPoP-beviset.",
   "ff1dd4ea3170126c": "Kunde inte kontrollera om reläklienten är tillgänglig.",
-  "36db243928e9083b": [
-    "Q Code kan inte installera reläklienten automatiskt på ",
+  "60830c56a9daeaf1": [
+    "Q3-lab kan inte installera reläklienten automatiskt på ",
     ["platform"],
     "-",
     ["arch"],
@@ -6565,7 +6565,7 @@
   "a3bf0c85c10be78d": "Sidochattar kan inte starta sidochattar.",
   "809d0e3585ae77f9": "Subagenttrådar kan inte starta sidochattar.",
   "2bf8fbd744403f7e": "Sidochattar är inte redo än. Försök igen om en stund.",
-  "c281e904296a22f5": "Uppdatera den här miljöns Q Code-server för att använda sidochattar.",
+  "d574976d8131a798": "Uppdatera den här miljöns Q3-lab-server för att använda sidochattar.",
   "7ce4baaec52762dd": "Återgå till huvudfönstret för att starta en sidochatt.",
   "04c97ae61f290b83": "Sidochattar startar efter det första meddelandet.",
   "48b6684ebd5e0190": "Tillgängligt när trådens worktree har konfigurerats.",
@@ -6632,7 +6632,7 @@
   "7ad1ff3a368cfe88": "Ny tråd i...",
   "571ffaa4bc0b1432": "Ny tråd utan projekt",
   "9a9813c9ac981d18": "Triagera ett ärende",
-  "f43c363fa9c3a8dd": "En agent undersöker ett problem i Q Code och hjälper till att skapa ett ärende",
+  "b67fdc0e3728eeab": "En agent undersöker ett problem i Q3-lab och hjälper till att skapa ett ärende",
   "f6386ab1adfc0f0a": "Sök i aktuell tråd",
   "0a11016604287688": "Sök på sidan i webbläsaren",
   "1e4799a24780496c": "Kopiera promptlänk",
@@ -6649,7 +6649,7 @@
   "5e80a98bcdfca4b7": "Öppna WSL-mapp",
   "62b66356b58cb841": "Öppna pull requests",
   "6e63446be265174c": "Öppna ärenden",
-  "856ac166b2341367": "Använd Q Code i en annan app (MCP)",
+  "f9db47125b8ed518": "Använd Q3-lab i en annan app (MCP)",
   "c4a57796810f295b": "Öppna arbetsflöden",
   "cb786d50180baabf": "Öppna användning",
   "43bf8f748f083289": "Fokusera nästa område i arbetsytan",
@@ -6958,7 +6958,7 @@
   "2c7dd1701c1e4878": "Leverantören sparade filinnehåll utan diff.",
   "7af7238975f15a8f": "Läser in kod...",
   "0b9f7b7a24d4faf3": ["Dator, ", ["label"]],
-  "179aa8915e34f5fc": "Q Code-miljö",
+  "235fd127591d5ccd": "Q3-lab-miljö",
   "6f06b922ea9c03e7": "Datorn finns inte i den här appen",
   "ad68fc61081a248e": "Moln-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7292,9 +7292,9 @@
   "809d74fd98dd8b0f": "Checka ut funktionsgren och fortsätt",
   "cfb1a85746fe42a4": "Stjärnmärker…",
   "567b7f461cf778d0": "Tack för stjärnan!",
-  "1d6b67cb9d44c5bd": "Det hjälper verkligen Q Code att växa.",
+  "3df6f3370ed76337": "Det hjälper verkligen Q3-lab att växa.",
   "3c5be802ccc64b05": "Öppna GitHub",
-  "d431a5a7b2fd307b": "Gillar du Q Code?",
+  "b6af68fe6401d6c2": "Gillar du Q3-lab?",
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
@@ -7302,7 +7302,7 @@
   "ae659281075cedc6": "Ingen dator ansluten",
   "3ad17519c118edf8": "Slå på den igen eller anslut en annan dator.",
   "1fa714c0c7855545": "Dina agenter körs på din dator.",
-  "475a013cb2f843b4": "Dina agenter körs på din dator. Starta Q Code där först.",
+  "489eb945000c4156": "Dina agenter körs på din dator. Starta Q3-lab där först.",
   "0e2f68b7c6915c72": "Öppna Miljöer",
   "6b4bbecf3df324fa": "Försök logga in igen",
   "83be7aade7ff6360": "Inloggad",
@@ -7312,19 +7312,19 @@
   "bc8ab792af1d656f": "Kör på din dator:",
   "0ba14e4e920cfa00": "Eller ladda ned skrivbordsappen",
   "0e79b7a6508a6286": "Sedan",
-  "cb2f23b92d55eea7": [
+  "74549969456854e9": [
     "Hoppa över installationen om du redan har ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode"
+      "c": "q3lab"
     },
     ". Om",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "qcode"
+      "c": "q3lab"
     },
     " inte hittas efter installationen, lägg till mappen som installationsprogrammet anger i din PATH."
   ],
@@ -7649,7 +7649,7 @@
   "d71dae2d1974f886": ["Tryck på ", ["shortcut"], " igen för att avsluta"],
   "95edd468c7119d8f": "Kunde inte öppna vyn igen",
   "158a785cabe10dda": "Arbetsytepanel",
-  "f177fb73b63126fe": "Webbläsarförhandsvisningar finns bara i skrivbordsappen Q Code.",
+  "59f86fee71946559": "Webbläsarförhandsvisningar finns bara i skrivbordsappen Q3-lab.",
   "0391227db64b87f9": "Terminalytor finns bara i en projekttråd.",
   "102c7f0fb471514a": "Filer är bara tillgängliga när ett projekt är öppet.",
   "f50dec606ae09c8d": "Diff är bara tillgänglig för servertrådar i Git-repon.",
@@ -7761,36 +7761,36 @@
   "ec8df24926ead85a": ["Uppdateringen av ", ["serverLabel"], " misslyckades"],
   "29a18fcd5f9d57b0": [["serverLabel"], " uppdaterad"],
   "4b827101f8a6eebf": ["Skrivbordsappen startades om med ", ["version"], "."],
-  "cace4e1698e4ee8f": ["Återansluten med qcode@", ["version"], "."],
+  "ffda897aa9d402ed": ["Återansluten med q3lab@", ["version"], "."],
   "90d7f42565532a9d": "Urklipps-API:t är inte tillgängligt vid kopiering av uppdateringskommandot.",
   "a44c52a5872e5f6a": "Kunde inte kopiera uppdateringskommandot till urklipp.",
   "d301890d58e8e79d": "Urklipps-API:t är inte tillgängligt vid kopiering av omstartskommandot.",
   "2bf4d5fc40e2f0fa": "Kunde inte kopiera omstartskommandot till urklipp.",
-  "b44d72ae3fdbf5aa": [
-    "Uppdatera Q Code-skrivbordsapparna på ",
+  "dcba97da5a539275": [
+    "Uppdatera Q3-lab-skrivbordsapparna på ",
     ["servers"],
     "? De stängs och startas om på de datorerna."
   ],
   "4b615738deb70c94": "Uppdatera alla",
   "fcd997c4fbc229c5": "Uppdateringskommandot kopierades",
   "8b21f11b7c0996f8": "Omstartskommandot kopierades",
-  "00ce7929f4d25b67": [
+  "02195ed3e72a971c": [
     "Kör `",
     ["command"],
     "` på ",
     ["serverLabel"],
-    " och starta sedan om qcode med dina vanliga alternativ."
+    " och starta sedan om q3lab med dina vanliga alternativ."
   ],
-  "94a162592eab4262": [
-    "Stoppa qcode på ",
+  "1e32608ba61009ab": [
+    "Stoppa q3lab på ",
     ["serverLabel"],
     " och starta sedan om med `",
     ["command"],
-    "` med samma underkommando och alternativ. Det här uppdaterar inte ett installerat qcode-kommando."
+    "` med samma underkommando och alternativ. Det här uppdaterar inte ett installerat q3lab-kommando."
   ],
   "bb3c0629dd10fa7b": "Kunde inte kopiera uppdateringskommandot",
-  "f9d8699ca9be2694": [
-    "Uppdatera Q Code-skrivbordsappen som kör ",
+  "7a9444a1068e83b5": [
+    "Uppdatera Q3-lab-skrivbordsappen som kör ",
     ["serverLabel"],
     "? Den stängs och startas om på den datorn."
   ],
@@ -8478,9 +8478,9 @@
   "d8b012879dd4aea8": ["Bildbilaga, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Otillgänglig kontext, ", ["label"]],
   "37f1cbba3275d771": "Den här installationen använder rätt arkitektur.",
-  "f7705f364420996a": "Den här Macen har Apple Silicon, men Q Code kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen.",
-  "b20e54632ed99537": "Den här Macen har Apple Silicon, men Q Code kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen.",
-  "6185b5fb14dc00ce": "Den här Macen har Apple Silicon, men Q Code kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen.",
+  "e614144226630342": "Den här Macen har Apple Silicon, men Q3-lab kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen.",
+  "cfb969d9bdc5485a": "Den här Macen har Apple Silicon, men Q3-lab kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen.",
+  "984a86639c15b367": "Den här Macen har Apple Silicon, men Q3-lab kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen.",
   "58403ab5a809153d": [
     "Uppdateringen ",
     ["version"],
@@ -8517,12 +8517,12 @@
   "da7dbb06eb0521bc": "Uppdaterad",
   "1d45e88138b4a837": "Uppdatering redo att laddas ned",
   "f44a122983fb1952": "Uppdatering redo att installeras",
-  "84003cd396498d2e": [
+  "75f2f2c3dbdaa051": [
     "Installera uppdateringen ",
     ["version"],
-    " och starta om Q Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
+    " och starta om Q3-lab?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
   ],
-  "d83dbb5421379a61": "Installera uppdateringen och starta om Q Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter.",
+  "6462be7ac2148764": "Installera uppdateringen och starta om Q3-lab?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter.",
   "592fa6b64e637926": "Automatiska uppdateringar är inte tillgängliga i den här versionen.",
   "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
   "785d723afe13e35d": "Sök efter uppdateringar",
@@ -8649,13 +8649,13 @@
     ["label"],
     ", en annan dator. Lägg till den som en egen miljö i stället."
   ],
-  "d518b85c04fa764e": [
+  "37502d66e862a8a4": [
     ["label"],
-    " kör Q Code ",
+    " kör Q3-lab ",
     ["serverVersion"],
     ", men den här skrivbordsappen är ",
     ["appVersion"],
-    ", och servern kunde inte ta emot parkopplingen. Starta om Q Code-servern på ",
+    ", och servern kunde inte ta emot parkopplingen. Starta om Q3-lab-servern på ",
     ["label"],
     " så att den kör ",
     ["appVersion"],
@@ -8834,7 +8834,7 @@
   "d13cfe60eca8e859": ["Skapade ", ["name"], " utan en första commit"],
   "9415847bb6dca558": [["error"], " Projektet finns i ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " Det visas i sidofältet när den här klienten har kommit ikapp."],
-  "937a24ad6b8bc0d7": "Q Code kunde inte lägga till projektet.",
+  "60fc5467d9e9e789": "Q3-lab kunde inte lägga till projektet.",
   "fb68ae7ea4686b5e": "Anslut den valda miljön och försök igen.",
   "12c17fc60b42a941": ["Anslut ", ["environment"], " och försök igen."],
   "03a98c96b3759e56": [["title"], " i den aktuella miljön"],
@@ -8872,7 +8872,7 @@
     ["command"],
     " i en terminal på den datorn i stället."
   ],
-  "52b4c593bab57e8b": "Q Code kunde inte öppna en ny tråd.",
+  "bce35c2110c8ed00": "Q3-lab kunde inte öppna en ny tråd.",
   "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
   "2154e532c4f5d9e7": "Startar felsökning…",
   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
@@ -9103,7 +9103,7 @@
     " för att ändra dess inställningar."
   ],
   "886648d451e3a22e": "Förhandsvisning finns bara i skrivbordsappen",
-  "9265dec86fb1605c": "Öppna Q Code i skrivbordsappen för att använda förhandsvisningen i appen.",
+  "94fc1b67e58c70a8": "Öppna Q3-lab i skrivbordsappen för att använda förhandsvisningen i appen.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9136,8 +9136,8 @@
   "1b97c33e42a717f1": "Utkastets miljö är inte tillgänglig för att städa transkriptionen.",
   "1db011556ef33d67": "Den ursprungliga transkriptionen lades till.",
   "6efe47ed9a984825": "Det gick inte att städa transkriptionen",
-  "45c07f93aeea35e5": "Kommandot qcode är inte tillgängligt.",
-  "cfc3a9bfef966a24": "Det gick inte att läsa in statusen för kommandot qcode.",
+  "f24ea888b3921344": "Kommandot q3lab är inte tillgängligt.",
+  "2a3562e47eca1c43": "Det gick inte att läsa in statusen för kommandot q3lab.",
   "9b0bc9933df21dd0": "Skrivbordsappens nätverksåtkomst är inte tillgänglig.",
   "cd762e21e23327b2": "Det gick inte att läsa in skrivbordsserverns exponeringsstatus.",
   "fdc822182cb2f080": "Det gick inte att läsa in skrivbordsappens annonserade slutpunkter.",
@@ -9274,13 +9274,13 @@
   ],
   "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
   "e9f4b93c4ec30453": "Inloggningskod",
-  "3f432b4167c77129": [
-    "Hämta en från Använd Q Code i en annan app (MCP), Inställningar → Delning och åtkomst eller",
+  "973ec849f2c38961": [
+    "Hämta en från Använd Q3-lab i en annan app (MCP), Inställningar → Delning och åtkomst eller",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode auth pairing create"
+      "c": "q3lab auth pairing create"
     },
     " på den här datorn."
   ],
@@ -10039,16 +10039,16 @@
       "v": "v"
     }
   ],
-  "a0776b09934f0104": ["Stäng av ", ["server"], " för agenter i Q Code"],
+  "b14fd939770624e9": ["Stäng av ", ["server"], " för agenter i Q3-lab"],
   "247271111f0b1553": ["Logga in på ", ["server"]],
   "44217ed844aab32e": ["Fråga inte igen om inloggning till ", ["server"]],
   "7833bb766b06f6d4": "Fråga inte igen",
   "34866ffe6c166212": "Stäng av",
   "f43fa890850a3e27": "Avstängd",
   "6e033e6754f40bdd": "Slå på",
-  "34f9336f0d2d0bba": "Servrar från dina agenters egna konfigurationer. När du lägger till en kopieras den till Q Code utan att ändra deras filer.",
+  "9f004decf8205f0a": "Servrar från dina agenters egna konfigurationer. När du lägger till en kopieras den till Q3-lab utan att ändra deras filer.",
   "03266c0790a8be16": ["Inloggad på ", ["server"]],
-  "e939dbfb336caf03": [["server"], " behöver en inloggning i Q Code"],
+  "337d1ed5a92be278": [["server"], " behöver en inloggning i Q3-lab"],
   "40444c5493b45927": "Agenten behöver den här inloggningen för att använda servern. Du slutför den i webbläsaren.",
   "8aecbd38f1facf71": "Godkänn åtkomsten i webbläsaren. Den öppnar sedan en sida som kanske inte laddas: kopiera sidans adress och klistra in den här.",
   "2281dc87b05d4a4c": "Startar inloggningen…",
@@ -10351,13 +10351,13 @@
   "0a390286be34ef82": "Sparar",
   "aa48b4d278b7fae5": "Redigeras i inmatningsfältet",
   "49414ffb9aed57ab": "Ta bort från kön",
-  "558d21b98f8203af": "Skickat av Q Code",
+  "f7e8dc33b399405a": "Skickat av Q3-lab",
   "ded43a280aed9f20": "Öppna tråd",
   "7635dd64bbbe10ec": "Öppna automatisering",
   "6f0e108a57a89d78": "Pull requests är inte tillgängliga",
-  "f37aa3f64d2731dd": "Uppdatera den här miljöns Q Code-server för att bläddra bland pull requests.",
+  "a8340a5437432f1e": "Uppdatera den här miljöns Q3-lab-server för att bläddra bland pull requests.",
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
-  "a8118f66732cf8ad": "Uppdatera Q Code-servern i den här miljön för att bläddra bland ärenden.",
+  "211cd861626a5832": "Uppdatera Q3-lab-servern i den här miljön för att bläddra bland ärenden.",
   "d11234c744676a1e": ["Visa ", ["label"]],
   "fe7cbb7c366db384": "Hela nyckeln visas i utkastet och i chatthistoriken om du skickar det.",
   "993dcd04611f9571": "Spara säkert",
@@ -11094,7 +11094,7 @@
   "75cdbffdefbbae3a": "Ultrasnabbt läge på",
   "79c3a186139f8c86": "Snabbläge på",
   "a772b49a38a3db40": "Vad gick fel?",
-  "cbd75805fee7e92d": "Agenten läser Q Codes loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
+  "4b64a20dc189de0e": "Agenten läser Q3-labs loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
   "b29e1856c4aab31f": "Den här datorn",
   "275a97b4af3c6482": "Kopiera kommando, för en terminal",
   "e7588632064e0364": "Kopierat",
@@ -11647,7 +11647,7 @@
   "491887c4084c9d9a": "Kunde inte koppla från servern",
   "edf6969e56e3b571": "Det gick inte att koppla från.",
   "bc57fdef2cf44507": ["Servern ", ["environment"]],
-  "795ad15811258306": "server",
+  "b5f81555e4f1dfc5": "server",
   "d64269d2c1506700": "Dölj den här serverns trådar. Slå på den igen under Miljöer.",
   "b06850d51cab5711": [["environment"], " väntar på att godkänna den här enheten"],
   "a6528cf818473317": [["environment"], " återansluter"],
@@ -11696,7 +11696,7 @@
   "5f22769ea6e0ca23": "Mobilklienter",
   "e3fdf96d0915cc82": "Mobila enheter som får aviseringar från dina miljöer.",
   "fe4e834cd36123fe": "Inga mobilklienter",
-  "0f6b96a0af6017c4": "Installera Q Code på telefonen och logga in på T3 Connect för att få push-aviseringar och liveaktiviteter.",
+  "865422a561926d34": "Installera Q3-lab på telefonen och logga in på T3 Connect för att få push-aviseringar och liveaktiviteter.",
   "de111af2fe5653a6": "Kunde inte läsa in mobilklienter",
   "789f6d23627d33da": "T3 Connect-inställningar",
   "095fd3460c161958": "Den finns inte längre på ditt T3 Connect-konto.",
@@ -11849,7 +11849,7 @@
   "c246e33dafd359cc": "Lägg till",
   "6e9c8c936d00accd": "Auktoriseringsbegäran",
   "574d77de110f6229": "Den här anslutningslänken är ofullständig",
-  "582f04c64a9764a3": "Länken saknar sin auktoriseringsbegäran. Kör `qcode connect` igen i terminalen och öppna den nyutskrivna URL:en.",
+  "4afb731fed3ea086": "Länken saknar sin auktoriseringsbegäran. Kör `q3lab connect` igen i terminalen och öppna den nyutskrivna URL:en.",
   "07f8d431b51259fc": "Auktorisering i webbläsaren",
   "4875506ed308b0d1": "Ansluter din terminal",
   "1bde34f41322fad2": "Omdirigerar för att auktorisera T3 Connect för ditt CLI…",
@@ -11879,14 +11879,14 @@
   "cc1b93a186ef9ecd": "Validerar den körbara filen",
   "3d8d39f959fa89d0": "Aktiverar installationen",
   "3b60fb128c3c1e17": "Installera reläklienten?",
-  "2b404408007af48a": "Q Code förbereder den här miljön för säker åtkomst via T3 Connect.",
-  "b1fa6abe5acfa808": "Q Code behöver reläklienten för att göra den här miljön tillgänglig via T3 Connect.",
+  "724958cd69d5b496": "Q3-lab förbereder den här miljön för säker åtkomst via T3 Connect.",
+  "9c0e573e3a1ffd7c": "Q3-lab behöver reläklienten för att göra den här miljön tillgänglig via T3 Connect.",
   "6ea64dac7a097177": [["step"], " av ", ["total"]],
   "8ad71d41ce8a808e": "Förlopp för installationen av reläklienten",
-  "7a44b5409a3e724d": "Håll Q Code öppet medan reläklienten installeras.",
+  "48f5b6b707c9241a": "Håll Q3-lab öppet medan reläklienten installeras.",
   "0932e0330e2f409d": "Hanterad reläklient",
-  "51adb9560bd4df18": [
-    "Q Code laddar ned och installerar version",
+  "86f08cd3ec7b22c6": [
+    "Q3-lab laddar ned och installerar version",
     " ",
     {
       "i": 1,
@@ -11938,7 +11938,7 @@
   "be40f211fbbc30c2": "SSH-verifieringsfrågan misslyckades.",
   "525b4957642458df": "Den här SSH-verifieringsfrågan har gått ut. Försök ansluta igen.",
   "f76ea65218a25f9f": "SSH-verifiering krävs",
-  "f22a3b8c694cc0ba": [
+  "0332c0ddc62c35f1": [
     "Ange lösenordet eller verifieringskoden som krävs av",
     " ",
     {
@@ -11949,7 +11949,7 @@
         "v": "v"
       }
     },
-    ". Q Code skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. Q Code skriver det inte till disk."
+    ". Q3-lab skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. Q3-lab skriver det inte till disk."
   ],
   "1c26f62937f27d39": "SSH-nycklar kan ersätta ett lösenord, men servern kan fortfarande kräva en verifieringskod.",
   "542ef10ed251b050": "Vikkommandot fick timeout.",
@@ -12888,7 +12888,7 @@
     " den adressen. Varje app behöver fortfarande ditt godkännande."
   ],
   "0433d09e488ada99": ["Anslut till ", ["environment"], " först."],
-  "bfa60054a82f335a": ["Uppdatera Q Code på ", ["environment"]],
+  "d7d4ad075adf1179": ["Uppdatera Q3-lab på ", ["environment"]],
   "77270e69fabec88c": ["Den här enheten behöver behörigheten Visa relä på ", ["environment"], "."],
   "a9698336bd4db2c3": ["Åtgärd: ", ["fix"]],
   "36416b5a3acb3ea3": ["Aktivera T3 Connect för ", ["environment"]],
@@ -12923,8 +12923,8 @@
   "9ec433045537acfc": "Kontrollera igen",
   "88f60e3d23ebcdd8": "Kontrollerar T3 Connect…",
   "5492129175e04f8d": "Ditt T3 Connect-konto har slut på tunnlar.",
-  "28a7172a8e30d93c": [
-    "Starta om Q Code på ",
+  "af0cb551b460ba50": [
+    "Starta om Q3-lab på ",
     {
       "i": 1,
       "v": "v"
@@ -13018,7 +13018,7 @@
   "4c55f95d7bf70897": "Kunde inte läsa inställningarna",
   "a88b5d1676f9a308": "Ansluter fortfarande",
   "a57764994115b134": "Dina sparade inställningar kunde inte läsas in.",
-  "e56263de87d6b693": "Q Code kunde inte bekräfta den här arbetsytan.",
+  "9eb8649658411155": "Q3-lab kunde inte bekräfta den här arbetsytan.",
   "cc423ba542c74378": "Läs in igen",
   "148cf2b3cf1dc68a": "Urklipps-API:t är inte tillgängligt när inloggningskoden kopieras.",
   "462408c0af7ee994": "Det gick inte att kopiera inloggningskoden till urklipp.",
@@ -13168,7 +13168,7 @@
   ],
   "7f07dbeb56cf7789": ["Kunde inte kontrollera projekten igen. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
-  "060b3526061a35f4": "Q Code-appen för iPhone och Android",
+  "13b38e668b181fb2": "Q3-lab-appen för iPhone och Android",
   "d555ef79e7e50037": "Kontrollera T3 Connect",
   "13cf23e550bff7c3": "T3 Connect är på, men appen kan inte nå den här datorn.",
   "2a87380f9cfca8b4": "Inloggad. Dela den här datorn så att appen kan nå den.",
@@ -13218,8 +13218,8 @@
   ],
   "e91952ce5869d80c": "nu",
   "216ab7514aea1d61": "Starta utan agent",
-  "1b5e1b2bbcea9249": [
-    "Q Code samlar in pseudonyma produktanvändningsdata för att förbättra appen. Se",
+  "0f70333953cf5ab5": [
+    "Q3-lab samlar in pseudonyma produktanvändningsdata för att förbättra appen. Se",
     " ",
     {
       "t": "a",
@@ -13252,8 +13252,8 @@
   "41c978af6006ea19": "Fler agenter i ACP Registry",
   "2e2db5059c528f47": "Bläddra",
   "53d6f3510e1d2505": "Ta med dina projekt",
-  "2adacc0cd15839d1": [
-    "Q Code kan läsa din sessionshistorik från ",
+  "eff4c4ce7ccd36d1": [
+    "Q3-lab kan läsa din sessionshistorik från ",
     {
       "i": 1,
       "v": "v"
@@ -13278,7 +13278,7 @@
     },
     "-historik"
   ],
-  "d174cae053ad06d3": "Använd Q Code på telefonen",
+  "c53a62396c4a2013": "Använd Q3-lab på telefonen",
   "37c66042ce1906da": "Skanna med telefonen för att skaffa appen.",
   "1b4364ef89b07f35": "Kunde inte kontrollera T3 Connect.",
   "7b10d40dd15938e5": "Din telefon kan nå den här datorn. Logga in i appen med samma konto.",
@@ -13300,7 +13300,7 @@
     "i den här terminalen."
   ],
   "9d9b9624c7bd95df": "Andra mappar",
-  "ac03064c7b9f50e7": [
+  "3190b6bfae3f9da6": [
     "Tillagd i ",
     {
       "i": 1,
@@ -13311,16 +13311,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "qcode"
+      "c": "q3lab"
     },
     "."
   ],
-  "b815de8341c9e3dc": [
+  "528574bf3ea10c12": [
     "Använd ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode"
+      "c": "q3lab"
     },
     " från valfri terminal. Lägger till en rad i",
     " ",
@@ -13382,7 +13382,7 @@
   ],
   "ea8745cfdf25286d": "Rensa cookies",
   "2f7b5572591cd41e": "Rensa cache",
-  "b94f647ce78573a9": "Förhandsvisning finns bara i skrivbordsappen Q Code.",
+  "7ddba3ea8f8bf63e": "Förhandsvisning finns bara i skrivbordsappen Q3-lab.",
   "4c3c081c81a78125": "Parkoppla den här klienten igen med förhandsvisningsåtkomst för att styra webbläsarförhandsvisningar.",
   "62b5ae473fdf126c": ["Ta bort ", ["url"], " från historiken"],
   "88520f583bd9918c": "Dölj detaljer",
@@ -13451,7 +13451,7 @@
   "b0a1af4e89b4e8f3": "Kunde inte fånga det valda elementet",
   "41ac21fdaa637d6d": "Anteckningen behölls utan skärmbilden.",
   "9549a160004549ab": "Sidan lästes inte in. Välj är inte tillgängligt förrän sidan har renderats",
-  "8421abd734b68944": "Den här fliken är öppen i skrivbordsappen Q Code.",
+  "f47c52694849329d": "Den här fliken är öppen i skrivbordsappen Q3-lab.",
   "f106196e1bc1a00a": "Det gick inte att bryta ut förhandsvisningen",
   "0e3e43dd1a4b9723": "Svävande webbläsarförhandsvisning",
   "8e68e7854bab1b9f": "Stäng utbruten förhandsvisning",
@@ -13482,19 +13482,19 @@
   "38227f5b6b4c543f": "Öppna den här prompten",
   "167cf684e9d85641": "Den öppnas som ett utkast. Ingenting körs förrän du trycker på Skicka.",
   "7c0f0bd5e505a698": "Öppna den här tråden",
-  "815d4467925ee16c": "Den öppnas i Q Code om du är ansluten till datorn den körs på.",
+  "f36db0ae0b94b8e1": "Den öppnas i Q3-lab om du är ansluten till datorn den körs på.",
   "cbc73ea0c2e9b6cb": "Öppnar en av dina trådar.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repo ", ["repository"]],
   "cd186c9e57ca07aa": ["Modell ", ["model"]],
-  "ddea013bbe4e7bfe": [
+  "5eed6037b8ec129d": [
     [
       "count",
       "plural",
       {
-        "one": ["Q Code tog bort ", ["count"], " dolt tecken. Läs prompten innan du skickar den."],
+        "one": ["Q3-lab tog bort ", ["count"], " dolt tecken. Läs prompten innan du skickar den."],
         "other": [
-          "Q Code tog bort ",
+          "Q3-lab tog bort ",
           ["count"],
           " dolda tecken. Läs prompten innan du skickar den."
         ]
@@ -13505,7 +13505,7 @@
   "60abb7032bfcfda5": "Öppna i skrivbordsappen",
   "74da45ffb53c3ab1": "Den här prompten hade dolda tecken och kan vara skadlig",
   "2053d7c11214c657": "Fortsätt här",
-  "2414a12c865bc60c": "Skaffa Q Code",
+  "b5f11fb57d9d8e84": "Skaffa Q3-lab",
   "d2e48075c05360e5": "Kom ihåg mitt val",
   "f3498c9e655a4498": [
     "Länken bad om ",
@@ -13520,7 +13520,7 @@
     " inte erbjuder här, så dess standardmodell används."
   ],
   "4b20f4873b1cf837": "Ingen av dina datorer kan starta en tråd utan projekt just nu.",
-  "143644192852a43b": "Den här datorn kan inte klona från en länk. Uppdatera Q Code på den eller klona repot från kommandopaletten.",
+  "674b571f149f91c9": "Den här datorn kan inte klona från en länk. Uppdatera Q3-lab på den eller klona repot från kommandopaletten.",
   "d15324f768b3e25e": "Kloningen startade, men projektet dök inte upp.",
   "59be9c259fa76f57": ["Klonar ", ["repository"]],
   "1fe57bd1a1dcff23": "Öppna länken igen när kloningen är klar.",
@@ -15209,7 +15209,7 @@
   "a29603c0eaad2794": "Sök pull requests eller label:bug",
   "15ee8bc75c1646fe": "Välj en pull request först",
   "73b5306b70c02abc": "Läser in pull requests…",
-  "d2cc10a884d99713": "Uppdatera dina Q Code-servrar för att bläddra bland pull requests.",
+  "5909adec1397827b": "Uppdatera dina Q3-lab-servrar för att bläddra bland pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Visar de senast inlästa pull requests."],
   "0dbb6316a2cd3f42": "Uppdaterar pull requests",
   "46980a32845968e2": "Läser in fler",
@@ -15627,7 +15627,7 @@
   "20f3cb39c1f669d7": "Kunde inte inaktivera ACP-leverantören",
   "47d6ece51d3ebbb2": "Kunde inte logga ut från ACP-agenten",
   "d625821545e3ae43": "Inbyggda sessioner",
-  "f5aceeac5c0ce30b": "Återuppta agentägda konversationer som Q Code-trådar.",
+  "816e7cece91ba1ff": "Återuppta agentägda konversationer som Q3-lab-trådar.",
   "e516960215bf709e": "Lägg till ett projekt innan du importerar sessioner.",
   "8b3cdd5bc557db66": "Loggar ut",
   "5271f62a8c9e39ef": "Logga ut",
@@ -15676,10 +15676,10 @@
   "5cfe84c84ebab779": ["Anslut till ", ["environment"]],
   "92d06a062c5b5236": "Lägg till miljö",
   "57523972fdd8efe5": "Parkoppla den här datorn igen via en annan adress, till exempel dess Tailscale-namn. Den ansluter till de befintliga rutterna i stället för att lägga till en andra dator.",
-  "0b392d195802a574": [
+  "ec71d32270f7588f": [
     "Skapa en parkopplingskod på ",
     ["environment"],
-    ", i dess Inställningar → Delning och åtkomst eller med `qcode auth pairing create`, och ange den här."
+    ", i dess Inställningar → Delning och åtkomst eller med `q3lab auth pairing create`, och ange den här."
   ],
   "b8202934a70c3f04": "Parkoppla en annan miljö med den här klienten.",
   "6376c778fad07067": "Ange en backend-värd och en parkopplingskod.",
@@ -16011,8 +16011,8 @@
   "cd5e05a529847cb4": "Kunde inte öppna Systeminställningar. Försök med Tillåt igen.",
   "47fc369e9a4a7dd4": "Full skivåtkomst",
   "a7d90441942c4c42": ["Läs cookies från ", ["browser"], " för den här importen."],
-  "0fcd560263b89f26": "Åtkomst krävs fortfarande. Avsluta och öppna Q Code igen om du precis tillät det, och försök sedan importera igen.",
-  "b92a156fb6066d3e": "Om åtkomsten inte uppdateras efter att du har tillåtit den, avsluta och öppna Q Code igen och försök sedan importera igen.",
+  "c7c1856fcd29b742": "Åtkomst krävs fortfarande. Avsluta och öppna Q3-lab igen om du precis tillät det, och försök sedan importera igen.",
+  "35586f18eb2703de": "Om åtkomsten inte uppdateras efter att du har tillåtit den, avsluta och öppna Q3-lab igen och försök sedan importera igen.",
   "e4955b221bd7c8ed": "Du har nått gränsen för profiler. Välj en befintlig profil att importera till.",
   "85ad4f28189b521f": "Från",
   "d61bde17529b8cf1": "Till",
@@ -16089,20 +16089,20 @@
     " är öppen, så dess cookies kan inte läsas än. Avsluta den och fortsätt sedan."
   ],
   "33e46d95a6e43975": "Jag har avslutat den",
-  "28cc717465a0abf7": [
-    "Låt Q Code läsa cookies från ",
+  "a01d71ebd3f1a0c3": [
+    "Låt Q3-lab läsa cookies från ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "b5f60dd372d6723f": [
+  "aac65519305ca94a": [
     "För att importera cookies från ",
     {
       "i": 1,
       "v": "v"
     },
-    " behöver Q Code Full skivåtkomst. Aktivera det i Systeminställningar och kom sedan tillbaka för att slutföra importen. Du kan återkalla det igen när importen är klar."
+    " behöver Q3-lab Full skivåtkomst. Aktivera det i Systeminställningar och kom sedan tillbaka för att slutföra importen. Du kan återkalla det igen när importen är klar."
   ],
   "defcbc970d66a405": [
     "Importera från ",
@@ -16153,7 +16153,7 @@
   "23c1cb8450787fa4": "Förbereder ändringar…",
   "e5303c69b96c06dc": "Granska ändringar",
   "c2ab637b0bf64772": "Ansluter till ditt skrivbord…",
-  "6609e2599069e259": "Starta om Q Code för att slutföra anslutningen av ditt kortkommando.",
+  "9ac383c431c7837b": "Starta om Q3-lab för att slutföra anslutningen av ditt kortkommando.",
   "85474a0da7454f91": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. En anpassad --config eller NIRI_CONFIG kan ändra dess plats.",
   "b62fb1454a000d47": "Använd skrivbordsmiljöns inställningsfil för kortkommandon. På Omarchy använder du din egen bindningsfil, inte dess standardfil.",
   "1fea9b88e86bfcea": ["Säkerhetskopia: ", ["path"]],
@@ -16167,10 +16167,10 @@
   "256a718904049152": "Kortkommando",
   "8e69f303e7e62311": "Tryck på ditt kortkommando. Esc avbryter.",
   "8ab8ef3dc5c9ccbe": "Bara de här ändringarna sparas. Vi behåller en säkerhetskopia.",
-  "1ee067321652c4dc": "Låt Q Code läsa dina skrivbordsinställningar. Du granskar eventuella ändringar här innan de sparas.",
+  "6c194c54681dce12": "Låt Q3-lab läsa dina skrivbordsinställningar. Du granskar eventuella ändringar här innan de sparas.",
   "0f3ce8b38a3b806f": "Felsökning",
   "b472a7b2482b54bf": "Inställningsfil",
-  "7a0313af17dafb38": "Q Code läser också alla filer som den här filen inkluderar.",
+  "454dadc69f3d0bdb": "Q3-lab läser också alla filer som den här filen inkluderar.",
   "527020f2ae8b43af": [
     "Länkad till ",
     {
@@ -16183,8 +16183,8 @@
   "e1fcc4b74faaae02": "Ta bort kortkommando…",
   "efa55bbb1d3aa45e": "Granska ändringar",
   "3e02b74615e20d82": "Manuell konfiguration",
-  "fd53ac453aa9d3ba": [
-    "Stäng av inspelning i Q Code för att stoppa den. Ta bort kortkommandot från ",
+  "84d79ece68b14d65": [
+    "Stäng av inspelning i Q3-lab för att stoppa den. Ta bort kortkommandot från ",
     {
       "i": 1,
       "v": "v"
@@ -16200,7 +16200,7 @@
   "647aa17e2ff223b1": "Ta bort anslutning",
   "182883a609f139c2": "Fortsätt med ChatGPT",
   "6b9b6ebc5d641bc1": "Ditt ChatGPT-abonnemang är anslutet",
-  "b8fbadcd20a832b1": "Kvalificerad användning i Q Code använder ditt ChatGPT-abonnemang. Hantera din delade användning och eventuella kreditinställningar i ChatGPT.",
+  "43ae67b3665f6f20": "Kvalificerad användning i Q3-lab använder ditt ChatGPT-abonnemang. Hantera din delade användning och eventuella kreditinställningar i ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16212,16 +16212,16 @@
       "v": "v"
     }
   ],
-  "4db53d628376aa81": "Kunde inte installera qcode",
-  "6825a6329210ff6b": "Kunde inte ta bort qcode",
-  "14bb969be7aefeb0": "Kunde inte lägga till qcode i PATH",
-  "8d9ad0f316d08790": [
-    "En annan qcode i ",
+  "b7c829ad7ed4d049": "Kunde inte installera q3lab",
+  "dbc8f2bc64b47b83": "Kunde inte ta bort q3lab",
+  "469962c547ce4300": "Kunde inte lägga till q3lab i PATH",
+  "9449a817cf260177": [
+    "En annan q3lab i ",
     ["path"],
-    " körs först i en ny terminal. Ta bort den för att använda Q Codes."
+    " körs först i en ny terminal. Ta bort den för att använda Q3-labs."
   ],
-  "173809a7709e1338": [
-    "Kör Q Codes CLI som `qcode` från valfri terminal i WSL (",
+  "d7439ac8c7880410": [
+    "Kör Q3-labs CLI som `q3lab` från valfri terminal i WSL (",
     ["distro"],
     ")."
   ],
@@ -16232,14 +16232,14 @@
     ["path"],
     ". Öppna en ny WSL-terminal för att använda den."
   ],
-  "0bbc2410c1501fed": [
+  "597953233b9884fd": [
     "Installerad i WSL (",
     ["distro"],
     ") i ",
     ["path"],
-    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `qcode`."
+    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `q3lab`."
   ],
-  "33c7a9de7aa00670": "Kör Q Codes CLI som `qcode` från valfri terminal.",
+  "7fc53d8f8376aacc": "Kör Q3-labs CLI som `q3lab` från valfri terminal.",
   "497204e7b2dfae2d": ["Installerad i ", ["path"], ". Öppna en ny terminal för att använda den."],
   "08a21c563e58a6e1": [
     "Installerad i ",
@@ -16249,10 +16249,10 @@
     ". Öppna en ny terminal för att använda den."
   ],
   "0f4950bf5da43e32": ["Installerad i ", ["path"], ", som inte finns i din PATH än."],
-  "ad5602f46d116dfd": [
+  "bcfe890d69c9fb29": [
     "Installerad i ",
     ["path"],
-    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `qcode`."
+    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `q3lab`."
   ],
   "9fcba6ab75be131d": "Ta bort",
   "5a7141d30e272792": "Installera",
@@ -16348,10 +16348,10 @@
   "73e395d4cb08ad28": "Installerar Codex.",
   "2d911c334e9f2a0d": "Kontrollerar Codex.",
   "cbbe7293960a5d6f": ["Använder ditt installerade Codex · v", ["version"], "."],
-  "7dd07f4b6f1f7dd4": ["Hanteras av Q Code · v", ["version"], "."],
+  "4ebf952f7c0be94f": ["Hanteras av Q3-lab · v", ["version"], "."],
   "ce84e0c74d921247": "Använder ditt installerade Codex.",
-  "ade45a97e6c3df2e": "Hanteras av Q Code.",
-  "2ab7508dd9095b5a": "Q Code laddar ned och hanterar Codex åt dig.",
+  "cddbb81589a44be6": "Hanteras av Q3-lab.",
+  "2c0de47c4c46049b": "Q3-lab laddar ned och hanterar Codex åt dig.",
   "66f98835467ce801": "Slutför inloggningen...",
   "222f13f4adfb81ed": ["Fortsätt som ", ["email"], " hos OpenAI."],
   "ba40572040ee5f0f": "Slutför inloggningen i webbläsaren.",
@@ -16372,7 +16372,7 @@
   "06356117a40f80ea": "Återanslut konto",
   "564d9e9e3de4ea8d": "Kunde inte läsa konfigurationsstatusen för Codex. Återanslut och försök igen.",
   "9a12ec418f919ea5": "Sökväg till binärfil",
-  "8e4a45838b0f2b17": "Vald av Q Code.",
+  "9dca4dd4d273a472": "Vald av Q3-lab.",
   "5154ad8f04662671": "Sökväg till Codex-binärfilen",
   "3dade534f028d632": "Kunde inte läsa sökvägen till körmiljön",
   "9fe8ab688d5a67b8": "CODEX_HOME-sökväg",
@@ -16394,11 +16394,11 @@
     },
     "."
   ],
-  "021238cc5bbc91af": "Om inloggningen inte återvänder till Q Code, klistra in URL:en från den sista localhost-sidan.",
+  "450c2c0928dedc82": "Om inloggningen inte återvänder till Q3-lab, klistra in URL:en från den sista localhost-sidan.",
   "90f46dbf8782cfde": "Anslut",
   "2c2103f711ffceb5": "Prova att logga in i webbläsaren",
   "f2400365e53495c3": "Andra sätt att ansluta",
-  "d491df3464af5979": "Använd T3-skrivbordsappen för automatisk återgång",
+  "200f21d869384f05": "Använd T3-skrivbordsappen för automatisk återgång",
   "ee07cdc25d1562d0": "Uppdatera Codex",
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
@@ -16539,7 +16539,7 @@
   "4b3ae2362abf9fda": "WSL-backend",
   "40054beb65cb31c5": "(standard)",
   "d239ed7c6e542da6": "Endast WSL",
-  "7835811d904931b5": "Kör bara WSL-backenden. Q Code startar om när detta ändras.",
+  "b7bea84b0c47d084": "Kör bara WSL-backenden. Q3-lab startar om när detta ändras.",
   "ba3bf51fa2a6ae22": "Kör endast WSL",
   "6a8d63ab52d247dd": "Använd Tailscale Serve för att exponera den här backenden via en HTTPS-URL i MagicDNS.",
   "98d6a6eacdf5ff2b": "Aktivera Tailscale HTTPS",
@@ -16562,8 +16562,8 @@
   "a353886ba6693ab7": "Auktoriserade klienter",
   "320abbac2c297ca3": "Aktivera nätverksåtkomst?",
   "e3f8e8aa11137a18": "Inaktivera nätverksåtkomst?",
-  "87cc090c392811bf": "Låt dina andra enheter ansluta till Q Code via nätverket. Parkoppla enheter för att ge dem åtkomst. Q Code startas om.",
-  "bdc85d72a4bb0a9b": "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som T3 Connect eller Tailscale HTTPS, fortsätter att fungera. Q Code startas om.",
+  "cb885ad02030ead7": "Låt dina andra enheter ansluta till Q3-lab via nätverket. Parkoppla enheter för att ge dem åtkomst. Q3-lab startas om.",
+  "6eaf885dd35155cf": "Enheter som är anslutna via ditt lokala nätverk kopplas från. Befintliga tunnlar, som T3 Connect eller Tailscale HTTPS, fortsätter att fungera. Q3-lab startas om.",
   "cbe80eca0e698d0a": "Starta om och aktivera",
   "2628614d596fcd69": "Starta om och inaktivera",
   "a2d5eb6f5a1d67ea": "Stänga av WSL och byta tillbaka till Windows?",
@@ -16572,12 +16572,12 @@
   "25514bc3306419ab": "Starta WSL-backenden",
   "05274816cd0b8669": "Köra bara WSL-backenden?",
   "c3e67c8230a47a12": "Aktivera Windows-backenden igen?",
-  "2240a02a87e1fabd": "Q Code startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
-  "7b0ebb0bfc760d08": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Q Code förrän du aktiverar WSL igen.",
-  "abac4bd3c57f8b8f": "Q Code startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
+  "154a0a04d4b323a0": "Q3-lab startar om med Windows-backenden. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen och blir tillgängliga igen när du aktiverar WSL igen.",
+  "dc6e75039040f17c": "WSL-backenden stoppas. Trådar och projekt som öppnats mot WSL finns kvar säkert i distributionen, men de är inte tillgängliga i Q3-lab förrän du aktiverar WSL igen.",
+  "b3ceebe682103f6e": "Q3-lab startar om WSL-backenden på den nya distributionen. Sessioner som fortfarande körs på den nuvarande distributionen avbryts.",
   "bf5ef5a44a36a059": "Köra WSL-backenden parallellt med Windows-backenden, eller stoppa Windows-backenden och bara använda WSL? Du kan ändra det senare i Inställningar.",
-  "9e726b809310a0f3": "Q Code startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
-  "d5b91733c8b7a5b5": "Q Code startar om och startar Windows-backenden igen parallellt med WSL.",
+  "3192ebf0874e0991": "Q3-lab startar om och startar bara WSL-backenden. Dina projekt på Windows-sidan är inte åtkomliga förrän du stänger av det här igen.",
+  "bb978975365e33d5": "Q3-lab startar om och startar Windows-backenden igen parallellt med WSL.",
   "033c5775e5fb5b00": "Använd endast WSL",
   "c920939b5c6dd8af": "Kör båda backendarna",
   "81c78109f4ae0e38": "Byt till Windows",
@@ -16607,10 +16607,10 @@
   "5efa21c55ba2ac54": "Den här anslutningen kan skapa åtkomstlänkar men kan inte visa auktoriserade klienter.",
   "40335d08877bc746": "Tillämpar…",
   "84fc63fcbcce915e": "Inaktivera Tailscale HTTPS?",
-  "6c3059083275ab42": "Q Code startar om den lokala backenden utan Tailscale Serve.",
+  "9d2f4adecc032394": "Q3-lab startar om den lokala backenden utan Tailscale Serve.",
   "336b538d6e55ed78": "Startar om…",
   "cd7ad8d91a063d09": "Konfigurera Tailscale HTTPS?",
-  "6728fd9fd8c0e52b": "Q Code startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
+  "e6461aa09b834046": "Q3-lab startar om den lokala backenden med Tailscale Serve aktiverat och ber Tailscale att vidarebefordra HTTPS-trafik till den här backenden.",
   "2a0148ea9068a814": "HTTPS-port",
   "7f4f2ba57d3d1c76": "Ange en port mellan 1 och 65535.",
   "82af9c66caf2f40c": "HTTPS-slutpunkt",
@@ -16642,9 +16642,9 @@
   "60edca873aeab5aa": "Databaserna håller fortfarande utrymme som frigjorts av historikrensning. Kör kommandot på varje dator för att återta det. Det startar om bakgrundstjänsten. Avsluta skrivbordsappen först om den är värd för miljön.",
   "63e94f9165c2d8be": [["amount"], " på ", ["environment"]],
   "5e566004b35a229c": ["Återtar ", ["amount"], " på ", ["environment"]],
-  "efe5ed2f4563ff2f": ["Q Code där startar om och är tillbaka om cirka ", ["minutes"], " min."],
+  "588e5a1bf1a425d1": ["Q3-lab där startar om och är tillbaka om cirka ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Kunde inte återta utrymme på ", ["environment"]],
-  "8e02642b80080a50": ["Startar om Q Code där. Det är offline i cirka ", ["minutes"], " min."],
+  "9efd024f13db6138": ["Startar om Q3-lab där. Det är offline i cirka ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["Senaste försöket misslyckades: ", ["reason"]],
   "2b083cdcf213ce2f": "Återta",
   "32441d85d8403ba4": "Kopiera kommando",
@@ -16661,8 +16661,8 @@
     },
     "?"
   ],
-  "d8663d6b6442e365": [
-    "Q Code på ",
+  "c2f7bb2894f19e19": [
+    "Q3-lab på ",
     {
       "i": 1,
       "v": "v"
@@ -16784,7 +16784,7 @@
   "e2ac02a6e1c73828": ["Kunde inte skicka ", ["signal"], "."],
   "ce6972cd8f367f64": ["Kunde inte skicka ", ["signal"]],
   "ffdd21efa04271ce": "Processen har redan avslutats",
-  "104e786de923ad82": "Processen är inte en underprocess till Q Code-servern. Den kan redan ha avslutats.",
+  "7e46b5accee7441a": "Processen är inte en underprocess till Q3-lab-servern. Den kan redan ha avslutats.",
   "ed33043f6024489c": "Anslut en miljö för att se diagnostik.",
   "09dcfad3da6317c4": "Kontrollerar åtkomst till diagnostik…",
   "3eb589386105b027": "Aktiva processer",
@@ -16799,7 +16799,7 @@
   "d489f6ab9a0ef0cd": "Resurshistorik",
   "2f19f17367b3ab23": "Uppdatera resurshistorik",
   "cb4cf9fd738f6d4d": "CPU-tid",
-  "7490ab8d91f0a2c7": "Ungefärlig aktiv CPU-tid för Q Code-serverns rotprocess och dess underordnade processer under det valda fönstret. Den växer bara medan de samplade processerna använder CPU, och äldre sampel försvinner när fönstret flyttas.",
+  "243df1aa1c507a5e": "Ungefärlig aktiv CPU-tid för Q3-lab-serverns rotprocess och dess underordnade processer under det valda fönstret. Den växer bara medan de samplade processerna använder CPU, och äldre sampel försvinner när fönstret flyttas.",
   "683c45c1912cd9de": "Sampel",
   "c3b9d0afcb711282": "Processampel som servern håller i minnet. Servern samplar bara medan diagnostiken är öppen, och detta nollställs när servern startar om.",
   "6fc1033f8bf7f4ed": "Intervall",
@@ -17261,9 +17261,9 @@
   "82af8a0e0d14fc69": "Anpassad sök-URL",
   "31d7676b713825e4": "Använd %s där söktermerna ska stå.",
   "a34a786b38317a5a": "Ange en http- eller https-URL som innehåller %s. Sökningar använder DuckDuckGo tills dess.",
-  "d3dabf757b1d3e41": "När du klickar på en länk till en pull request öppnas den i Q Code. Stäng av för att öppna länkar till pull requests som vanliga länkar, hos din Git-värd.",
-  "566c076ee11e5078": "Återställ Öppna pull requests i Q Code till standard",
-  "b3b980a2db91275e": "Öppna pull requests i Q Code",
+  "360dec58938413c5": "När du klickar på en länk till en pull request öppnas den i Q3-lab. Stäng av för att öppna länkar till pull requests som vanliga länkar, hos din Git-värd.",
+  "6f862b875adce8c9": "Återställ Öppna pull requests i Q3-lab till standard",
+  "f1eb1715d8af8bc5": "Öppna pull requests i Q3-lab",
   "62017ef7b25bf4cd": "Enhetsinställningarna sparades inte i alla miljöer",
   "1fa14cc049b3d8bc": ["Kunde inte uppdatera ", ["environments"], "."],
   "b54d5742ca89d371": "Uppdatera",
@@ -17490,7 +17490,7 @@
   "0d1271defa812dae": "Öppna keybindings.json",
   "ba861fd9cbf4595e": "Anslut en miljö för att ändra kortkommandon.",
   "d2579ef5c9a5da83": "Den här anslutningen kan visa kortkommandon men inte ändra dem.",
-  "cc5f22a042d5676e": "Q Code känner inte igen det här villkoret än. Det kan ändå sparas, men det kanske inte matchar om inte körmiljön tillhandahåller det.",
+  "cfc87385eaa63e17": "Q3-lab känner inte igen det här villkoret än. Det kan ändå sparas, men det kanske inte matchar om inte körmiljön tillhandahåller det.",
   "be1f3ea0fa490562": "Den senaste matchande bindningen vinner när båda villkoren kan gälla.",
   "bc73d7a0c9ccc021": "Rätta uttrycket ovan för att fortsätta redigera visuellt.",
   "7189314b73d9fe61": "Ej tilldelat",
@@ -17502,8 +17502,8 @@
   "67b629d0f2dcabdb": "När jag ber om det",
   "7649181bd2173f19": "Automatisk",
   "a0027242afc82925": "Agenter skickar ingen återkoppling till T3-teamet.",
-  "b0871d7056fa8e2d": "När du ber om det visar agenter en kort rapport om Q Code och skickar den till T3-teamet om du godkänner den.",
-  "eafc9afa8a3a3740": "Agenter rapporterar även problem med Q Code som de själva stöter på, till exempel ett T3-verktyg som misslyckats.",
+  "9975a49606d0d89d": "När du ber om det visar agenter en kort rapport om Q3-lab och skickar den till T3-teamet om du godkänner den.",
+  "4a5275bc4f4c0df4": "Agenter rapporterar även problem med Q3-lab som de själva stöter på, till exempel ett T3-verktyg som misslyckats.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Gruppera trådar i sidofältet i projektmappar. Fästa trådar ligger överst, och Snoozade och Klara ligger under mapparna.",
   "36cb362e5532a52c": "Stäng av enkelt sidofält",
@@ -17519,7 +17519,7 @@
   "0fe6e693462795bc": "beta trådgrupp ton färg bakgrund markering sidofält tint colour background",
   "53d1365efb943e75": "Dela en tråd med en gäst som följer den live i en webbläsare och skickar meddelanden som du godkänner. Logga in på T3 Connect för att använda gästlänkar.",
   "8d64869059ad6f90": "Gästlänkar",
-  "0f88693653ee02a0": "Kör arbetsflöden i flera steg från filer i mappen workflows i serverns Q Code-hemkatalog. Öppna dem från kommandopaletten. När det är av körs inget i mappen; körningar väntar tills det slås på igen.",
+  "fb7a870f4cc83664": "Kör arbetsflöden i flera steg från filer i mappen workflows i serverns Q3-lab-hemkatalog. Öppna dem från kommandopaletten. När det är av körs inget i mappen; körningar väntar tills det slås på igen.",
   "1c1929d5704758d3": "Länkade miljöer",
   "b43641ed4dc3539a": "Arbetsflöden",
   "1740c3938dd7faa9": "Hur många överhoppade körningar varje arbetsflöde behåller i sin historik. Äldre överhoppade körningar tas bort; körningar som gjorde något behålls alltid.",
@@ -17529,10 +17529,10 @@
   "8c876bf61f962449": "Visa ett förutsagt nästa meddelande i det tomma inmatningsfältet efter en omgång, för leverantörer som stöder det. Tab använder det på webben och datorn, mellanslag i mobilen. Varje förslag är en extra cachad begäran i ditt abonnemang. Öppna trådar kan behöva startas om för att ta in en ändring.",
   "ab8c13ed56c1c28b": "Föreslå nästa prompt",
   "bfe8496c33b2169d": "Komprimering i bakgrunden",
-  "0ede1eded49e8f4f": "Agenter når HTTP MCP-servrar via Q Code, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
+  "795da54d2990244a": "Agenter når HTTP MCP-servrar via Q3-lab, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "889c35cc22f62748": "MCP-gateway",
   "a9a30551ce8c448f": "Simlock-enhetsvärdar",
-  "0ec56998dc56d874": "På en Mac klonas nya worktrees från en utcheckning som cachas i Q Code-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
+  "1807a515bdfeda82": "På en Mac klonas nya worktrees från en utcheckning som cachas i Q3-lab-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "c883c4e2a030429c": "De valda datorerna använder olika lägen för återkoppling från agenter.",
   "81db114dcfa23e26": "Återkoppling från agenter",
@@ -17546,7 +17546,7 @@
     },
     ". Om du stänger av det stoppas alla gästlänkar."
   ],
-  "418d8114e4b8c092": [
+  "5d072a13bd8a345e": [
     "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
     " ",
     {
@@ -17562,7 +17562,7 @@
       "i": 2,
       "c": "Enheter"
     },
-    ". En alfaversion som kan ändras eller sluta fungera. Q Code installerar aldrig Simlock."
+    ". En alfaversion som kan ändras eller sluta fungera. Q3-lab installerar aldrig Simlock."
   ],
   "3836976622328d61": "Vad agenter här får göra där",
   "b20c269e7ad96f42": "En agent får aldrig mer åtkomst där än sitt eget läge här. Utan full åtkomst kan den bara ändra trådar som den här länken startade, inte den datorns egna trådar, projekt eller inställningar.",
@@ -17650,7 +17650,7 @@
   "03860d65c4052ab5": "Kontrollerar vilka datorer som redan är länkade…",
   "6ae265d3fb660da8": "Kunde inte läsa in länkade miljöer",
   "0b6c86f601844b68": "Inga länkade miljöer",
-  "ae3bf0b2e932e1a5": "Länka en annan dator som kör Q Code, till exempel en VPS, så att agenter här kan starta och styra trådar där.",
+  "54c9d1994c89f58c": "Länka en annan dator som kör Q3-lab, till exempel en VPS, så att agenter här kan starta och styra trådar där.",
   "193ef0f7d070bed2": [["via"], " kunde inte hämta en parkopplingskod från ", ["target"]],
   "bd3cdefd7c725f7f": "Ange dess adress och en parkopplingskod därifrån i stället.",
   "0e731b3862330fb5": "Kunde inte länka miljön",
@@ -17664,7 +17664,7 @@
     ["target"],
     " med full åtkomst och hämtar därför parkopplingskoden. Ingen kod att klistra in."
   ],
-  "ca6dc3b9cc5b4187": "Från Delning och åtkomst där, eller qcode pair",
+  "f98f3d7444fecc84": "Från Delning och åtkomst där, eller q3lab pair",
   "6cb06b0b48367329": ["Länka även ", ["target"], " tillbaka till ", ["source"]],
   "0af6c0790a164197": ["Agenter på ", ["target"], " kan då också arbeta på ", ["source"], "."],
   "390b19792f7b1601": [
@@ -17675,8 +17675,8 @@
     " avslutas också om den svarar."
   ],
   "0c2beb684fd0c722": [["label"], " svarade inte"],
-  "1931b9c5875d12da": [
-    "Återkalla ”Q Code · …” under Delning och åtkomst på ",
+  "8b95b786b510b933": [
+    "Återkalla ”Q3-lab · …” under Delning och åtkomst på ",
     ["label"],
     " för att avsluta sessionen där också."
   ],
@@ -17696,25 +17696,25 @@
   "0437f14dc850d81d": ["Belastningsinställning för ", ["environment"]],
   "a49a651079f9664d": "Nya trådar i delade projekt startar på den dator som har mest ledig CPU och minne, viktat efter varje dators inställning.",
   "eee9cceb562f819c": "Det gick inte att ändra inställningen.",
-  "01e8271518be2eb6": "Kör agenter på den här datorn. Stäng av för att bara använda Q Code med fjärrmiljöer.",
+  "d67c56e3e247e528": "Kör agenter på den här datorn. Stäng av för att bara använda Q3-lab med fjärrmiljöer.",
   "6dae9abc78e31699": "Avstängd. Agenter körs bara i fjärrmiljöer.",
   "c876a52d35e9bda6": "Lokal miljö",
   "98f22d2462790e6b": "Stänga av den lokala miljön?",
   "b0923967c1b81c03": "Aktivera den lokala miljön?",
-  "f5271ab077201896": "Q Code startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte.",
-  "850f4d5d59f11e52": "Q Code startar om och börjar köra en server på den här datorn igen.",
+  "83379436b7af88be": "Q3-lab startar om utan att köra en server på den här datorn. Agenter och terminaler som körs här stoppas, och andra enheter kan inte längre ansluta till den här datorn. Dina projekt, din historik och dina fjärrmiljöer påverkas inte.",
+  "5d552bef6f7fde7b": "Q3-lab startar om och börjar köra en server på den här datorn igen.",
   "ad4c0dc7cb149010": "Starta om och stäng av",
   "6cf55bab5d92fa90": "Starta om och aktivera",
   "46d479d1b152442f": [["server"], " sparades"],
   "d4a54e392cc7b9aa": [["server"], " lades till"],
   "f59c4eab59b5c8dd": "Lägg till en MCP-server",
   "d3262164682ff1f5": ["Redigera ", ["server"]],
-  "56ed11754d2d09c9": ["Lägg till ", ["server"], " i Q Code"],
-  "3e67c0d843e6e36d": "Hur Q Code når den",
+  "bd7b63f6f3ecd5da": ["Lägg till ", ["server"], " i Q3-lab"],
+  "8f4f359811d28693": "Hur Q3-lab når den",
   "b9c4c7d3dfe7987e": "Klientregistrering",
   "e97d4e7821636f8b": "Sparat. Skriv för att ersätta det.",
   "29dd981bf838aad1": "Bara om klienten har en",
-  "d0fd2d1aabd307af": ["Q Code behåller inte de här inställningarna: ", ["settings"], "."],
+  "d9d9566788876e8d": ["Q3-lab behåller inte de här inställningarna: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Rubriknamn",
   "1894118c5ac15892": "Variabelnamn",
   "3bcdb4aa83c99ebf": "Värde",
@@ -17722,7 +17722,7 @@
   "9d81377ebcc1ad8c": ["Värde för ", ["name"]],
   "305dbd9eab931373": "Ta bort rubrik",
   "a8f1086a51ee475d": "Ta bort variabel",
-  "d69a24a969d4003e": "Alla agenter får den från Q Code. Agentens egen konfiguration förblir som den är.",
+  "5c7b4df5e4df5c1b": "Alla agenter får den från Q3-lab. Agentens egen konfiguration förblir som den är.",
   "c6441dec648218e1": "Alla agenter i den här miljön får den.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argument, ett per rad",
@@ -17742,15 +17742,15 @@
   "8bc4b2121710b2ea": "Klientregistrering",
   "5f35cdb6701a255d": "Automatisk",
   "503855211a14e0ae": "Manuell",
-  "24d20a97478f8dd3": "Använd en klient du registrerat hos servern, för servrar som Googles som inte låter Q Code registrera en.",
-  "8d891937b5de2d1a": "Q Code registrerar själv en klient när servern loggar in med OAuth och tillåter det.",
+  "da64fb8ffa98d5be": "Använd en klient du registrerat hos servern, för servrar som Googles som inte låter Q3-lab registrera en.",
+  "dcfdbe1bd817a450": "Q3-lab registrerar själv en klient när servern loggar in med OAuth och tillåter det.",
   "43c1f0f9ff920a00": "Klient-ID",
   "c684ff9c409fc8c0": "Klienthemlighet",
   "2645be659a9140fb": "Utfärdare, om det inte är serverns egen",
   "7cdd2d273988c65d": "Tokenslutpunkt, om den inte finns på utfärdarens adress",
   "ef9d2fa913e924e7": "MCP-servern finns inte längre.",
   "27b44316eab62b46": "Lägg till server",
-  "33e530ae5b24ac5b": "Q Code har redan en server med det här namnet.",
+  "7b0e03b95a8a8e31": "Q3-lab har redan en server med det här namnet.",
   "d5ae1220fef464ca": "Använd gemener, siffror, - och _, och börja med en bokstav.",
   "b8f689eb90bde889": "Ange kommandot som startar servern.",
   "5997d8db800cf069": "Ange serverns URL.",
@@ -18244,7 +18244,7 @@
   "49c842ce00271970": "Sökväg till Kiro CLI-binären.",
   "8c50f508a32ef536": "Sökväg till Muse Code-binären i den här miljön. Logga in med muse login på den värden.",
   "55c5e772a15a272b": "Sökväg till OpenCode-binären.",
-  "a131000fb7be5fec": "Lämna tomt för att låta Q Code starta servern vid behov.",
+  "a7e15a664c19cfad": "Lämna tomt för att låta Q3-lab starta servern vid behov.",
   "85ed7d87f9d82e97": "Lagras separat på värden.",
   "05100e67460b0231": "Sökväg till binären för kodagenten Pi.",
   "0cd1d572e8d4d0de": "Extra CLI-argument som skickas till pi --mode rpc när sessionen startar.",
@@ -18293,7 +18293,7 @@
   "e466d65f3252de93": ["Kunde inte uppdatera ", ["provider"]],
   "f3d22b20bb1626fd": "Leverantörens uppdateringskommando kunde inte startas.",
   "bf8dc75bfb03ff52": "Kunde inte uppdatera leverantörsinstansen",
-  "0fbf9bf34a95357a": "Miljön stöder inte den här inställningen. Uppdatera Q Code där.",
+  "e32db819efa884c9": "Miljön stöder inte den här inställningen. Uppdatera Q3-lab där.",
   "169deb753849aaea": ["Ta bort leverantörsinstansen ", ["provider"], "?"],
   "c7cbf68c5346e288": "Kunde inte ta bort leverantörsinstansen",
   "e2b388715f77b641": "Leverantören togs bort, men hanterade filer finns kvar",
@@ -18361,7 +18361,7 @@
   "5970e844f127f37f": "Ta bort nedladdad körmiljö",
   "b539d9ac22f1d10e": "Försök hämta konfigurationsstatus igen",
   "47707c446d5d4f6b": "Hoppa över nu",
-  "fac654f5ddefde74": "Välkommen till Q Code",
+  "ef8e226fd91f3e4f": "Välkommen till Q3-lab",
   "b745d481a18e6108": "Av",
   "66767f7dc1521327": "Läs PR",
   "37db37a785bc7fb1": "Läs och agera",
@@ -18371,7 +18371,7 @@
   "e91d7f236678f00d": ["Routning av pull requests för ", ["environment"]],
   "ae4761ddc038b102": "Datorer du litar på här kan läsa PR-data via varandras åtkomst till versionshantering. Aktivera på båda datorerna. Läs och agera kan använda bredare behörigheter än den dator som äger dem. Gäller bara den här enheten.",
   "add9fe899cdbb545": "Anslut till den här miljön för att byta namn på den.",
-  "0eac808dbf866e78": "Uppdatera Q Code i den här miljön för att byta namn på den.",
+  "626c3c8275cded06": "Uppdatera Q3-lab i den här miljön för att byta namn på den.",
   "d9b307729a2ddeaf": "Datornamn",
   "7a5b4572ef7aeae7": "Byt namn på miljö",
   "5316e9d9a5da0eb9": [["value"], " s"],
@@ -18396,7 +18396,7 @@
   "400a0f9306c4cf67": "Renderare",
   "c087e1da0dc9378b": "Electrons hjälpprocess",
   "3cbac41eddac50a5": "Övervakare",
-  "00e5df657684f200": "T3-process",
+  "04d37f34626cd0db": "T3-process",
   "addc78bb457301d6": "Lagringsbyte",
   "dbcb24b060cb8669": "Logiska byte",
   "002cdca641ce0cb6": "Alla I/O-byte",
@@ -18526,7 +18526,7 @@
   "cd6fd6913adfa373": "Antal",
   "4d05417a58dd4fc2": "Ingen instrumenterad I/O i applikationen har registrerats än.",
   "ca04162de1fbce83": "Uppdatera telemetriögonblicksbild",
-  "bc92946f55bb71e3": "T3:s systemavtryck",
+  "55eebd4e542ba754": "T3:s systemavtryck",
   "68adbf70a881158a": "Aktiva inbyggda räknare för servern, leverantörer, terminaler, skrivbordsprocesser och själva övervakaren.",
   "d8aa38c63052c605": "Försök starta övervakaren igen",
   "1486685f8451aff4": "Värdens tillstånd",
@@ -18543,7 +18543,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logiska byte per åtgärd",
-  "3180bf6d71799379": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända T3-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
+  "075e5b58e0c182ea": "Inbyggda räknare visar vilken process som läser eller skriver. De här räknarna på applikationsnivå identifierar kända T3-åtgärder så att processtoppar kan kopplas till specifika lagrings- och loggningsvägar.",
   "e3349eb2353ee27c": "Godkännande för nya enheter är avstängt, så en återkallad enhet som är inloggad på ditt T3 Connect-konto kan ansluta igen på egen hand.",
   "080160002915c666": "Kräv godkännande för nya enheter",
   "73dd0f86f5363431": "Enheten måste godkännas här innan den kan ansluta igen.",
@@ -18552,8 +18552,8 @@
   "217b8df0fc8e3f8c": "Urklipps-API:t är inte tillgängligt vid kopiering av MCP-URL:en.",
   "1cd9f4b9279781b9": "Kunde inte kopiera MCP-URL:en till urklipp.",
   "874677ba5dd6e121": "MCP-URL kopierad",
-  "2e89c300ceab98d3": [
-    "Lägg till den i en agent, t.ex. claude mcp add --transport http qcode ",
+  "db03c568385c9c5f": [
+    "Lägg till den i en agent, t.ex. claude mcp add --transport http q3lab ",
     ["url"]
   ],
   "2fb402f2177b704f": "Kunde inte kopiera MCP-URL",
@@ -18572,7 +18572,7 @@
       }
     ]
   ],
-  "b88d45da9ee3a35a": ["Servern ", ["label"]],
+  "35f115a61a28badf": ["Servern ", ["label"]],
   "7c16da895b8f6c2a": "Uppdatera",
   "b0c86b3130480d20": ["Stäng av ", ["label"]],
   "84cc62623bcaa084": ["Slå på ", ["label"]],
@@ -18612,8 +18612,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect är på, men andra enheter kan inte nå den här miljön.",
   "62af7bbbac72b205": "T3 Connect är på. Nåbarheten har inte kontrollerats än.",
   "fecead165d17a845": "T3 Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på T3 Connect för att reparera det.",
-  "7bb516fa4a354495": "Miljön togs bort från T3 Connect. Kör `qcode connect link` på värden för att länka den igen.",
-  "fff5849a67e53ea9": "Kör `qcode connect link` på värden och starta sedan om Q Code där.",
+  "e4b3bb4462af14cd": "Miljön togs bort från T3 Connect. Kör `q3lab connect link` på värden för att länka den igen.",
+  "b964ae182d8c3114": "Kör `q3lab connect link` på värden och starta sedan om Q3-lab där.",
   "6e2e0ba1e1976ebf": "Logga in för att skicka aktivitet till mobilaviseringar och liveaktiviteter.",
   "ca17332d83eb1bd3": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan T3 Connect.",
   "d7034d415686736e": "Publicera agentaktivitet till mobilklienter",
@@ -18741,7 +18741,7 @@
   "4f24fa4f183c947d": "Ogiltigt intervall",
   "20ff7cde5d7004c3": "Ange ett intervall på minst en minut.",
   "5e234c337a1af33b": "En gång är inte tillgängligt här",
-  "eba0bf9f46b66ba2": "Den här miljön kör en äldre version av Q Code. Uppdatera den för att schemalägga en engångsuppgift, eller välj ett annat schema.",
+  "f1ece3c4a0c9d82e": "Den här miljön kör en äldre version av Q3-lab. Uppdatera den för att schemalägga en engångsuppgift, eller välj ett annat schema.",
   "99799e968e7056d2": "Sökväg till utcheckningen krävs",
   "cab08d42617e77cc": "Ange sökvägen till utcheckningen som ska köras i.",
   "e9cb2528597b7ea5": "Kunde inte spara den schemalagda uppgiften",
@@ -18886,8 +18886,8 @@
   "64f4418aeb64d5dc": "Lägg till ett 1Password-konto och välj det sedan som källa för en leverantörsvariabel.",
   "89f807b5e63060fe": "Växla kontots synlighet",
   "c65abbd37077ac5b": ["Leverantör som inte stöds (", ["kind"], ")"],
-  "b774f088ff0bb8df": [
-    "Uppdatera Q Code på ",
+  "e36b59565a044e1a": [
+    "Uppdatera Q3-lab på ",
     {
       "i": 1,
       "v": "v"
@@ -19221,9 +19221,9 @@
   ],
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
-  "148c1eaf8a72b7d9": "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som Q Code samlar in.",
+  "93e4b60eaaf1d7d9": "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som Q3-lab samlar in.",
   "839480a750be0623": ["Hur vi hanterar dina data. ", ["telemetryOff"]],
-  "f330a28e79697577": "Meddelanden för beroenden, resurser och valfria verktyg som Q Code använder.",
+  "731630de0681943b": "Meddelanden för beroenden, resurser och valfria verktyg som Q3-lab använder.",
   "e39a57514be028e9": "Granska",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19586,7 +19586,7 @@
   "7c4ba57761477cff": "Kunde inte tillåta fångst av apptext",
   "f39eb68f8fe1edc6": "Kunde inte kontrollera kortkommandot.",
   "33de3826e1268c6a": "Tryck på ditt kortkommando. Esc avbryter.",
-  "218c4a40d75636f9": ["Q Code använder redan detta för ”", ["command"], "”."],
+  "bc0fb1360df9ef2b": ["Q3-lab använder redan detta för ”", ["command"], "”."],
   "eb34ce091b425e55": "Kontrollerar kortkommandot…",
   "8babdbdd84de9c84": "Redo att spara.",
   "3f6cbae9912730a2": "Prova ett kortkommando som Ctrl+Shift+2.",
@@ -19625,7 +19625,7 @@
   "2d192f49e02b8859": "Åtkomst",
   "17c269657b2c23a1": "Kortkommando",
   "1815b62081d354ef": "Installera tillägget",
-  "d14d6b6600425be3": "Med GNOME-tillägget för Q Code kan du fånga andra fönster och ta in dem i ditt utkast. Logga ut en gång efter installationen.",
+  "4b2dbae1d4cb0796": "Med GNOME-tillägget för Q3-lab kan du fånga andra fönster och ta in dem i ditt utkast. Logga ut en gång efter installationen.",
   "08a52827eb121ee5": "Tillägget är installerat",
   "82803d4b15897dd5": "Spara ditt arbete och logga sedan ut och in igen. Din konfiguration väntar här.",
   "7fa9827113b721e0": "Uppdatera tillägget",
@@ -19633,13 +19633,13 @@
   "c0b46f14d6e28750": "Tillåt GNOME-tillägg",
   "18d968335ebca0e2": "Öppna GNOME Extensions och slå på tillägg, och kontrollera sedan igen.",
   "9f3f07294dea7d56": "Aktivera tillägget",
-  "78bf7ab3c4eda06b": "Aktivera Q Code SnapShots för att börja fånga fönster.",
+  "87be467e0121772a": "Aktivera Q3-lab SnapShots för att börja fånga fönster.",
   "a89203266254bb69": "Skärmfångsten är redo",
   "f9e09253d998c3a3": "Välj sedan ditt kortkommando.",
   "76a265aaea458a65": "Automatisk fångst är inte tillgänglig",
   "a34017c7bb90d72b": "Använd Ta ögonblicksbild i kommandopaletten för att välja ett fönster.",
   "9368ba432b822921": "Kunde inte konfigurera tillägget",
-  "94f81f3a9b993dc2": "Kontrollera Q Code SnapShots i GNOME Extensions och försök sedan igen.",
+  "d93a7cb6d66a4b7e": "Kontrollera Q3-lab SnapShots i GNOME Extensions och försök sedan igen.",
   "b330a212b79494e3": "Vi försöker igen",
   "b2ade4e31e35e148": "Kunde inte kontrollera ögonblicksbilder. Försök igen för att fortsätta.",
   "40ad1b4baf743921": "Kontrollera åtkomst för skärmfångst",
@@ -19648,7 +19648,7 @@
   "0cc7fef8947a1735": "Försök installera om fångsthjälpen och kontrollera sedan igen.",
   "09b4a36d585552d2": "Uppdatera fångsthjälpen",
   "b360e6afc4560223": "Tillåt ögonblicksbilder",
-  "88583492e9f3b292": "Med Q Codes fångsthjälp kan du fånga andra appar och återgå till ditt utkast. Den ingår i Q Code.",
+  "2052eb7f0794786b": "Med Q3-labs fångsthjälp kan du fånga andra appar och återgå till ditt utkast. Den ingår i Q3-lab.",
   "1c17416799e52ded": "Välj ett fönster varje gång",
   "83c414f0c86928ae": "Ditt skrivbord stöder inte automatisk fångst. Du väljer i stället vilket fönster som ska fångas.",
   "f23678ed61f02362": "Ditt skrivbord kan be om behörighet första gången du fångar.",
@@ -19679,7 +19679,7 @@
   "065d4e8c98bf7fd1": "Installera om hjälpen",
   "96f626130ea0ccc5": "Skärmfångsten behöver åtgärdas. Gå tillbaka för att kontrollera åtkomsten.",
   "435b1ca4e061c17d": "Kunde inte slutföra det här steget. Försök igen eller se Avancerat för hjälp.",
-  "c93db09d10ea2195": "Ingår i Q Code. Ingen nedladdning behövs.",
+  "fc901c1d1a710265": "Ingår i Q3-lab. Ingen nedladdning behövs.",
   "e67452f247cc5272": "Inaktivera tillägget",
   "199401965e68b97b": "Ta bort fångsthjälpen",
   "1da20f6040c60f86": [
@@ -20112,7 +20112,7 @@
   "4d6851557ad60082": "Ej committade ändringar",
   "768b9a26068535b1": "Redigerade spårade filer",
   "80efb3b748eec039": [["counts"], " på alla datorer"],
-  "0a85d4030d238843": "Mapp där nya worktrees skapas, på valfri enhet, till exempel D:\\worktrees eller ~/worktrees. Befintliga worktrees ligger kvar där de är. Lämna tomt för att använda Q Code-hemmappen.",
+  "fad493c0346e11e7": "Mapp där nya worktrees skapas, på valfri enhet, till exempel D:\\worktrees eller ~/worktrees. Befintliga worktrees ligger kvar där de är. Lämna tomt för att använda Q3-lab-hemmappen.",
   "d8db23c37e3b4683": "Återställ plats för worktrees till standard",
   "06488e13efb35ebc": "Plats för worktrees",
   "95e2dbc011342486": ["Minska ", ["label"]],
@@ -20504,7 +20504,7 @@
   "2d5c2ae988aab0e2": "Temafilen är ogiltig.",
   "e0dba26c06830eb7": "Välj filer",
   "7a0519cb192a9918": "Läser…",
-  "affe61764dd83061": "Släpp .json-filer från Q Code eller VS Code",
+  "bfb5372b9c5fb01f": "Släpp .json-filer från Q3-lab eller VS Code",
   "d9b33fc9ec6e71e5": "Lägg till ett tema",
   "bd980445dcea2bc1": "eller importera en fil",
   "00980f2deaad3a4c": "Tema-JSON",
@@ -20656,10 +20656,10 @@
   "7f29049c25857579": ["Utloggad från ", ["server"]],
   "50c4ca8304c74866": ["Det gick inte att ta bort ", ["server"]],
   "e63d54d19bfab6c5": [["server"], " togs bort"],
-  "ab1069ca84f6e4a0": ["Ta bort ", ["server"], " från Q Code"],
+  "b324e56ac8bada61": ["Ta bort ", ["server"], " från Q3-lab"],
   "3945df5ce3096fc9": ["Logga ut från ", ["server"]],
   "ca1bdac0c5379462": ["Kontrollera ", ["server"], " igen"],
-  "9422d7806d3fb7b3": ["Slå på ", ["server"], " igen för agenter i Q Code"],
+  "217e3b05343351d9": ["Slå på ", ["server"], " igen för agenter i Q3-lab"],
   "68175de4e6df4d1d": ["Ta bort ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -20675,14 +20675,14 @@
   "30a9a76e5bc07697": ["Kunde inte starta i ", ["provider"]],
   "ed16b7112186fcee": "Hittade i dina agenter",
   "ac0e43322ffe0fa7": "Visa servrar från",
-  "7558b9643cd9267f": "Redan i Q Code.",
-  "3d9078e4579a3b8c": "Använder SSE, som Q Code inte stöder.",
+  "0b7be3e13f94f8be": "Redan i Q3-lab.",
+  "791bcd755310a052": "Använder SSE, som Q3-lab inte stöder.",
   "62f675cebd956a18": "Avstängd",
-  "8718f8901000807a": "Avstängd i inställningarna. Q Code har kvar inloggningen.",
+  "4fff65de5fde5d5c": "Avstängd i inställningarna. Q3-lab har kvar inloggningen.",
   "0462bb0803bc46c8": "Lokal",
-  "705a7eb805b0adc0": "Körs på den här datorn. Q Code har kvar inloggningen.",
+  "3288dd49c1a3190d": "Körs på den här datorn. Q3-lab har kvar inloggningen.",
   "4fb23f60717d69d3": "Okrypterad HTTP",
-  "fc0f7c67784536b5": "Okrypterad HTTP till en annan dator; Q Code skickar ingen inloggning dit. Q Code har kvar inloggningen.",
+  "36471b54efecb8ca": "Okrypterad HTTP till en annan dator; Q3-lab skickar ingen inloggning dit. Q3-lab har kvar inloggningen.",
   "eb18941d08cbd941": "Nåddes inte",
   "56f2dbd498ad43c7": "Kunde inte nå den för att kontrollera inloggning.",
   "6e26e63dc5feafca": "Använder rubriker",
@@ -20692,7 +20692,7 @@
   "9eac33b5dfe37339": "Behöver ingen inloggning. Alla agenter får den.",
   "c81395b5770debd2": "Behöver ingen inloggning. Alla agenter i det här projektet får den.",
   "df44fd2648fe2216": "Körs på den här datorn; agenter startar den själva.",
-  "bb78ca89df3ceea3": "Okrypterad HTTP till en annan dator; Q Code skickar ingen inloggning dit.",
+  "d702f57ac52fb592": "Okrypterad HTTP till en annan dator; Q3-lab skickar ingen inloggning dit.",
   "87f474254f5564fe": "Avstängd i inställningarna.",
   "d7bf7c4fdd617190": "Kontrollerar dina MCP-servrar …",
   "0b5843cf39b250c2": "Kunde inte kontrollera dina MCP-servrar",
@@ -20708,9 +20708,9 @@
   "1513719fec2eab1c": "Inloggad",
   "09699211838572a5": "Kräver inloggning",
   "4cfc9c05b5b568d7": "Andra servrar",
-  "6c4df173ff8cf2be": "Agenter i Q Code slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
-  "28eaa79356a5dab8": "Q Code loggar ut dig om ingen annan konfiguration använder inloggningen.",
-  "4567d633939dd01b": "Agenterna slutar få den från Q Code.",
+  "6ab3fb5c947dd296": "Agenter i Q3-lab slutar läsa in den här servern. Den ursprungliga konfigurationen finns kvar. Du kan aktivera servern igen under Hittade i dina agenter.",
+  "9e66ebee63890d09": "Q3-lab loggar ut dig om ingen annan konfiguration använder inloggningen.",
+  "f9bd5f5215ff399c": "Agenterna slutar få den från Q3-lab.",
   "ce3e67b64d87bb9c": "Loggar ut …",
   "7d15dc75ec276b91": "Läser dina agenters konfigurationer …",
   "14f96c8b70800339": "Det gick inte att läsa dina agenters konfigurationer",
@@ -20719,9 +20719,9 @@
   "3a47c1420ef44a91": "Alla agenter",
   "e9f4c03a60bb16e0": "Från",
   "1c5d25b5c3efcf91": "SSE-transport",
-  "24950e725dfb1e5d": "Tillagd",
+  "63b0c6712c4c36e8": "Tillagd",
   "3b7f35692d960ae2": "Stöds inte",
-  "9fc7b60991193c5d": "Lägg till",
+  "858f84710fa8f024": "Lägg till",
   "885c3f0f158e54e3": "Systemets teckensnitt med fast bredd",
   "fcb3d30a4941a9ff": "Återställ gränssnittets typsnitt till standard",
   "cd06083d34011f56": "Allt utanför kodblock och terminalen.",
@@ -20764,7 +20764,7 @@
   ],
   "203b0c7de6b8a59b": ["Byta till ", ["label"], "?"],
   "b12bea69716ccd10": "Appens uppdateringar är avstängda här, så installera om den själv för att byta.",
-  "76eb14c3f901d839": "Om Q Code inte öppnas igen efter omstarten öppnar du det igen.",
+  "d8f935e9765336e1": "Om Q3-lab inte öppnas igen efter omstarten öppnar du det igen.",
   "af1ffbe630449b72": ["Byt till ", ["label"]],
   "3f2a49a89d19f97d": [
     "Byt till ",
@@ -20946,13 +20946,13 @@
   "111dbc8f88feacff": "Inga språk matchar.",
   "003aa9115365f752": "Sortera efter",
   "736406a96ddadcd8": "Endast nedladdade",
-  "03f031e5ca388943": [
+  "3cb2269b434704e4": [
     "Vi rekommenderar inte att du hanterar flera ",
     {
       "i": 1,
       "v": "v"
     },
-    "-konton i Q Code.",
+    "-konton i Q3-lab.",
     " ",
     {
       "t": "a",
@@ -20960,7 +20960,7 @@
       "c": "Mer info"
     }
   ],
-  "6ba202213e6229cd": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Q Code är öppen.",
+  "deb4865e1f04fb2a": "Systemaviseringar när en tråd blir klar, misslyckas eller behöver indata eller godkännande. Gäller den här enheten medan Q3-lab är öppen.",
   "0b5ab0399461fdbd": "Använd befintlig",
   "790951b4fc82052f": "Testa modell",
   "a3eda37e8d337ebb": "Säg en mening. Rensningen hoppas över, så du ser exakt vad modellen hörde.",
@@ -21039,7 +21039,7 @@
   "d0e96f3fe761fab8": "Anpassad API-slutpunkt",
   "8666717172688da8": "Kontrollerar leverantörsstatus",
   "e855a298a345f695": "Väntar på att servern rapporterar detaljer om installation och autentisering.",
-  "5bb445243c7d5483": "Leverantören är installerad men inaktiverad för nya sessioner i Q Code.",
+  "0dd08b69546d164c": "Leverantören är installerad men inaktiverad för nya sessioner i Q3-lab.",
   "0e32cc7d63961210": "Hittades inte",
   "f07b905ec4f8c3cb": "CLI:t hittades inte i PATH.",
   "08edaeb8f59af541": ["Inte autentiserad · ", ["method"]],
@@ -21092,7 +21092,7 @@
   "12036a935185b94f": "Anslut en miljö för att spara inställningen.",
   "a13bf104e9658b64": "Anslut de valda utcheckningarna, eller uppdatera deras miljöer, för att återställa åsidosättningen.",
   "ccbf9b85953438d9": "Anslut miljöerna för att återställa åsidosättningarna.",
-  "5786b99ad64ee8fe": "Den här inställningen finns inte längre i den Q Code-version som den här miljön kör.",
+  "0b1ad30432cb58c1": "Den här inställningen finns inte längre i den Q3-lab-version som den här miljön kör.",
   "bb07d11abf370eed": "Detaljer om bakgrundspolicy",
   "0a8e9faa011e7f80": ["Återställ ", ["title"], " till standard"],
   "c0b6755ebd063022": "Återställ åsidosättning till standard",
@@ -21247,7 +21247,7 @@
   "d503b7b5c884e329": "genererade trådtitlar prompt anpassad stil namngivning byt namn generera om",
   "4a586e2689f2d497": "om sök efter uppdateringar ladda ner installera uppgradera version",
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
-  "c225e17221eba207": "Kommandot qcode",
+  "37ab12a49d62d792": "Kommandot q3lab",
   "53950e7deed2d40e": "cli terminal skal sökväg installera kommandorad",
   "91b2507cf21becbe": "Mobilapp",
   "9fd00997254ee3c0": "telefon surfplatta iPhone iPad iOS Android App Store Google Play QR",
@@ -21401,7 +21401,7 @@
   "5d79960ab601b701": "Välj kortkommando",
   "2fbd421139ce3c29": "Gå tillbaka",
   "c4828c33d09ed09c": "Gå framåt",
-  "7ee6ca6cdcc08642": "Q Code start",
+  "86e0dd1e290ea68d": "Q3-lab start",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21419,7 +21419,7 @@
   "559c03ba240f117f": "Datorns server är inte ansluten än",
   "4f9941ad8ed5c541": "Försök igen när den har anslutit.",
   "9a31dcf7a4717ebd": ["Kunde inte lägga till ”", ["name"], "”"],
-  "351aa73f300539af": "Q Code kunde inte läsa mappens sökväg.",
+  "75f2d90188788102": "Q3-lab kunde inte läsa mappens sökväg.",
   "975137f883225ea8": "Endast mappar kan läggas till som projekt",
   "b1334089f58d4000": "Släpp filer på en tråd för att bifoga dem.",
   "ba96aa0a018ba351": "Släpp mappar för att lägga till projekt",
@@ -21439,17 +21439,17 @@
   "20de429f218cecde": [["name"], " är överbelastad"],
   "cc68f10e6c5a1150": "Agenterna väntar hela tiden medan systemet frigör minne och kan sluta svara. Att stoppa den största agenten hjälper resten.",
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
-  "8763045cb4a0e407": [
+  "07195af35e1ebed3": [
     ["free"],
-    " kvar där Q Code sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
+    " kvar där Q3-lab sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "a2ef71d438eccb33": "Vissa uppgifter väntar på en ledig processor.",
   "17fa2f20e4ca5c3f": "Vissa uppgifter väntar på att läsning eller skrivning till disken ska bli klar.",
-  "fe564d31968b417e": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för Q Code.",
-  "f4171bf4960363ab": [
+  "5e011b5f595b1c44": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för Q3-lab.",
+  "e053cbf083faf16e": [
     "Lokala agenter och deras verktyg använder cirka ",
     ["usage"],
-    ". macOS kan räkna in detta i minnesanvändningen för Q Code."
+    ". macOS kan räkna in detta i minnesanvändningen för Q3-lab."
   ],
   "3bcac46e6636e88c": [
     [
@@ -21628,7 +21628,7 @@
   "f2b9f0ec0a0cdd88": "Kunde inte starta nedladdningen av uppdateringen",
   "090e7070ddac5217": "Söker efter uppdateringar…",
   "8c7ca771b5379228": "Kunde inte uppdatera allt",
-  "654d15c5dd0bd435": ["Uppdatera Q Code till ", ["version"], " manuellt på den här datorn."],
+  "ca67cbdbd472399b": ["Uppdatera Q3-lab till ", ["version"], " manuellt på den här datorn."],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Versionsinformation för uppdateringen",
   "9dd53d8800e2c835": "Intel-version på Apple Silicon",
@@ -21742,7 +21742,7 @@
   "3d9a2f6b9c114039": "Leverantörer",
   "f4baf8deafbb227d": "Överhoppad",
   "f938bb483eb3d189": "startar om sist",
-  "9bbeddb82038a459": "uppdatera Q Code på den datorn",
+  "d091414a4187a8ef": "uppdatera Q3-lab på den datorn",
   "4a537961b4c9ed6d": "inte ansluten",
   "b65827a0bb2842d9": "behöver uppdateras manuellt",
   "034c3b83bc55849a": ["på kanalen ", ["channel"]],
@@ -22013,8 +22013,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Inte tillbaka efter ", ["minutes"], " minuter"],
   "2d7f09fb99b5c4a9": "Uppdateringen tillämpades inte",
-  "06036cfa38aa7cc6": [
-    "Q Code har fortfarande ",
+  "1bc26a9330848733": [
+    "Q3-lab har fortfarande ",
     ["current"],
     ". Installera ",
     ["version"],
@@ -22046,13 +22046,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", steg ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", steg ", ["number"]],
   "8d802467f2a7f93b": "Visa agenternas användning?",
-  "4475cf39aa5157e4": "Q Code läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
+  "bc08e39f234412c2": "Q3-lab läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
   "d0eb90f0a42166b7": "Tillåt inte",
   "c23c1f8ee3808edb": "Tillåt",
   "bdce0ad68690fdc1": "Läser sessionshistoriken och inloggningen för att koppla gränserna till ditt konto och fråga Anthropic om dina återställningskrediter.",
   "693a46777fff9c2c": "Läser användningsdatabasen och Go-nyckeln för att fråga OpenCode om dina Go-gränser.",
   "642b2fc0473884a4": "Läser konversationshistoriken och inloggningen för att fråga Google om dina gränser.",
-  "d003b1ae2bd8eb0e": "Frågar Grok Build om kontots användning med API-nyckeln du gav Q Code.",
+  "452cdd0ac4b0ac34": "Frågar Grok Build om kontots användning med API-nyckeln du gav Q3-lab.",
   "dd05e52097323d6a": "Läser sessionshistoriken.",
   "7c9ec5cf59c9dbda": "Före takten: förbrukar snabbare än fönstret löper",
   "5c8b7faca2aff2b3": "I takt med fönstret",
@@ -22123,7 +22123,7 @@
       "v": "v"
     }
   ],
-  "8d32d3baeaacd347": "Q Code kan inte visa gränser för ChatGPT-anslutningar. Visa din användning i ChatGPT eller använd en prenumerationsinloggning i Codex CLI för att se gränserna här.",
+  "2442cf6da9fd5549": "Q3-lab kan inte visa gränser för ChatGPT-anslutningar. Visa din användning i ChatGPT eller använd en prenumerationsinloggning i Codex CLI för att se gränserna här.",
   "8bd6f07136317c8f": "Ingen leverantör i de valda miljöerna rapporterar abonnemangsgränser.",
   "d57eef71f53204b9": "Kostnad",
   "794c799ae95f95cd": "Utan pris",
@@ -22745,7 +22745,7 @@
   "16f1a3f1b6ae2035": "Den här tråden finns inte längre.",
   "4963c6955bddfb92": "Läser in tråden…",
   "11dd359b78813cb2": "Brödsmulor för arbetsflöden",
-  "600c84671e18d8f3": "Miljö",
+  "8b5ad081ac33b211": "Miljö",
   "1cc2901cea59419c": "Visning av arbetsflöden",
   "5a91caa9e89d9378": "Definitioner",
   "97c2f81dfd3f97c7": "Arbetsflöden är avstängda",
@@ -22950,7 +22950,7 @@
   "8b883c038d6b98a6": "Det gick inte att avvisa datorn",
   "d87189f4efe88d9a": "Försök igen om en stund.",
   "cd54512f1e4f9f95": "Datorer som väntar på att ansluta",
-  "2d60213013561b4f": [
+  "f2befbd26a1e2efa": [
     "Rapporterat: ",
     {
       "i": 1,
@@ -22961,7 +22961,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Q Code ",
+    ", Q3-lab ",
     {
       "i": 3,
       "v": "v"
@@ -23000,20 +23000,20 @@
   "b71568956ab7ff02": ["Fäst ", ["label"]],
   "4b3c32488aeb6888": ["Den här enhetens session på ", ["host"], " har gått ut"],
   "4f999b756625e3c9": ["Den här enhetens åtkomst till ", ["host"], " har återkallats"],
-  "ed836bc6b1dd6646": ["Q Code på ", ["host"], " tog inte emot den här enhetens inloggning"],
+  "ce07c0e057931ad8": ["Q3-lab på ", ["host"], " tog inte emot den här enhetens inloggning"],
   "96b19540d3b0d48b": "T3 Connect avvisade den här enhetens inloggningsbevis",
-  "fb09e84de7893476": ["Q Code på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
+  "626db428c7d36398": ["Q3-lab på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
   "99764ff16fb386f2": ["Den här enheten har inte behörighet att komma åt ", ["host"]],
-  "aa00cd4faf6eadeb": ["Q Code på ", ["host"], " godtog inte den här enheten"],
-  "7439d416c038bf58": ["Q Code på ", ["host"], " svarade inte"],
-  "9686d94507d8b9b6": [
+  "2a502aea28f02079": ["Q3-lab på ", ["host"], " godtog inte den här enheten"],
+  "140baf2ddd4e6aa3": ["Q3-lab på ", ["host"], " svarade inte"],
+  "0a2db33cb0391445": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `qcode connect status`."
+    " eller kör `q3lab connect status`."
   ],
-  "d38f073e19baca52": "Anslut den här enheten till internet. Q Code återansluter av sig själv.",
-  "e6108b30d9be677e": "Vänta en stund. Q Code försöker igen av sig själv.",
-  "6f0c6d76b0e41106": "Om den fortsätter att vänta, läs in igen eller starta om Q Code på den här enheten.",
+  "ab97ad7d72cdac32": "Anslut den här enheten till internet. Q3-lab återansluter av sig själv.",
+  "53c95dded597be4c": "Vänta en stund. Q3-lab försöker igen av sig själv.",
+  "a0f5d0a9fb2f6cdc": "Om den fortsätter att vänta, läs in igen eller starta om Q3-lab på den här enheten.",
   "f121312ffb55e385": [
     "Den här enhetens session på ",
     ["host"],
@@ -23065,8 +23065,8 @@
     ["host"],
     " som ger de behörigheter som behövs."
   ],
-  "4dfa7071542e696d": [
-    "Q Code på ",
+  "a5a5808bce57640e": [
+    "Q3-lab på ",
     ["host"],
     " godtog inte den här enhetens inloggning. Försök igen, eller logga ut från T3 Connect och logga in igen."
   ],
@@ -23075,7 +23075,7 @@
   "3db2fe8775c0c11c": "Miljösessionen har återkallats.",
   "dfed99393c514126": "Den här miljösessionen har gått ut. Uppdatera sidan eller parkoppla den här enheten igen.",
   "e86e515f1ecc08b7": "Den här miljösessionen har återkallats. Parkoppla den här enheten igen för att återställa åtkomsten.",
-  "9cb8592b32ff4041": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Q Code igen.",
+  "2b553d13b1f0eb4f": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Q3-lab igen.",
   "34bb5bc6948a02bf": [
     "Kunde inte läsa in aktivitet för ",
     [
@@ -23225,7 +23225,7 @@
   "a7ed9f047a895afc": "Hoppa över kodblock vid uppläsning",
   "c4bc14284dfb850e": "Förhandsvisning",
   "327315889483ee44": "Spelar upp ett kort exempel med den valda talleverantören.",
-  "e175d35baaba6c63": "Det här är Q Code. Agentens svar är redo att läsas upp.",
+  "7251ebe132e20f2a": "Det här är Q3-lab. Agentens svar är redo att läsas upp.",
   "95be9183d2878d55": "Stoppa förhandsvisningen",
   "92d17671e6a4dff8": "Spela upp förhandsvisning",
   "3b7e02db063aee0c": [
@@ -23263,7 +23263,7 @@
   "1ed563e1ec14a8ef": "Parkoppla adressen så att den fortsätter fungera utan T3 Connect. Värden listar enheten under Delning och åtkomst.",
   "621b9cb6cfa5b290": "Parkoppla direkt",
   "4d46008614db6682": "Anslut till den här miljön via T3 Connect innan du parkopplar direkt.",
-  "839689e65656c3b9": "Uppdatera Q Code i den här miljön för att parkoppla direkt.",
+  "ca024a678c7e4c56": "Uppdatera Q3-lab i den här miljön för att parkoppla direkt.",
   "392aee0f679754d8": "Du loggade ut från T3 Connect under parkopplingen.",
   "7277ba8fdbec9bf4": "parkopplad direkt",
   "cae9a2562d292fb2": "Tas bort när du loggar ut från T3 Connect eller byter konto.",
@@ -23391,8 +23391,8 @@
   "36f90da0385c22bf": ["Ansluter till ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " har inte godkänt den här enheten än."],
   "9a0dec0467a9d35e": ["Kunde inte ansluta till ", ["target"], "."],
-  "f5947ef859659ef9": [["target"], " är inte online i Q Code."],
-  "10a4d7fd6c84c819": "Starta Q Code där och återanslut sedan för att länka utan parkopplingskod.",
+  "391800c96a58ef96": [["target"], " är inte online i Q3-lab."],
+  "8fc09c2a6af9a721": "Starta Q3-lab där och återanslut sedan för att länka utan parkopplingskod.",
   "fa895ba7c209a3e5": [
     "Din session på ",
     {
@@ -23608,7 +23608,7 @@
     ]
   ],
   "c9dfe145a351c5d0": "Hemskärmswidget",
-  "c701515cc677b31e": "Hemskärmswidgetar stöds inte på den här plattformen. Nästa version av Q Code-appen för telefonen kan lägga till den här widgeten.",
+  "3db260846ca9aaf9": "Hemskärmswidgetar stöds inte på den här plattformen. Nästa version av Q3-lab-appen för telefonen kan lägga till den här widgeten.",
   "a0a40e4f3b7652dd": ["Poster i ", ["label"]],
   "6bfbb7478e35f0f6": "ordlistan",
   "08af79b31299d04c": [

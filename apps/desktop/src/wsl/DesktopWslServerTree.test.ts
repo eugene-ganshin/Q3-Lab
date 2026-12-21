@@ -32,8 +32,8 @@ const layerEnvironment = (input: {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          QCODE_HOME: input.baseDir,
-          QCODE_MODE: "desktop",
+          Q3LAB_HOME: input.baseDir,
+          Q3LAB_MODE: "desktop",
         }),
       ),
     ),
@@ -96,7 +96,7 @@ describe("DesktopWslServerTree", () => {
         const dep = yield* fileSystem.exists(path.join(root, "node_modules/effect/package.json"));
         assert.isTrue(dep);
         const marker = yield* fileSystem.readFileString(
-          path.join(root, "qcode-wsl-server-tree.json"),
+          path.join(root, "q3lab-wsl-server-tree.json"),
         );
         assert.include(marker, '"version":"1.2.3"');
       }),

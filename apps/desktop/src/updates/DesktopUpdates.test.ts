@@ -970,7 +970,7 @@ describe("describeUpdateErrorCause", () => {
 });
 
 describe("DesktopUpdates under a managed policy", () => {
-  const message = "Example Corp manages Q Code updates.";
+  const message = "Example Corp manages Q3-lab updates.";
   const managed = (
     policy: Partial<DesktopUpdatePolicy.UpdatePolicy>,
   ): DesktopUpdatePolicy.UpdatePolicy => ({
@@ -1002,7 +1002,7 @@ describe("DesktopUpdates under a managed policy", () => {
   it.effect("updates from the administrator's feed", () => {
     const harness = makeHarness({
       // Any user can set the mock flag; it must not redirect a managed feed.
-      env: { QCODE_DESKTOP_MOCK_UPDATES: "true", QCODE_DISABLE_AUTO_UPDATE: "false" },
+      env: { Q3LAB_DESKTOP_MOCK_UPDATES: "true", Q3LAB_DISABLE_AUTO_UPDATE: "false" },
       policy: managed({ feedUrl: "https://updates.example.com/t3code" }),
     });
 
@@ -1035,7 +1035,7 @@ describe("DesktopUpdates under a managed policy", () => {
   it.effect("holds a nightly install until its user switches to stable", () => {
     const harness = makeHarness({
       appVersion: "1.2.3-nightly.20261028.1",
-      env: { QCODE_DISABLE_AUTO_UPDATE: "false" },
+      env: { Q3LAB_DISABLE_AUTO_UPDATE: "false" },
       // A managed app ignores the mock feed, so give it a real one.
       policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/t3code" }),
     });

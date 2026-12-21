@@ -1047,7 +1047,7 @@ describe("AcpRegistryAdapter", () => {
       );
       assert.deepEqual(copilot.loadActivation?.mcpServers, stdio("Bearer rotated-token", false));
       assert.equal(
-        copilot.initial.processEnvironment?.QCODE_THREAD_ID,
+        copilot.initial.processEnvironment?.Q3LAB_THREAD_ID,
         "thread-acp-registry-mcp-transport",
       );
       assert.equal(copilot.initial.processEnvironment?.T3_ACP_MCP_ENDPOINT, endpoint);

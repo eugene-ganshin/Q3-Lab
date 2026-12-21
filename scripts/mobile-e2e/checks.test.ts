@@ -2,7 +2,7 @@ import { describe, expect, it } from "@effect/vitest";
 
 import { layoutChecks, type Snapshot, type SnapshotNode } from "./checks.ts";
 
-const APP = "com.quantron.qcode.dev";
+const APP = "com.quantron.q3lab.dev";
 const node = (index: number, fields: Omit<SnapshotNode, "index">): SnapshotNode => ({
   index,
   hittable: true,

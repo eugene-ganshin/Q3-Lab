@@ -20,10 +20,10 @@ import {
   readBuildTimeValue,
 } from "./hasCloudPublicConfig.ts";
 
-declare const __QCODE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
-declare const __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
-declare const __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
-declare const __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
+declare const __Q3LAB_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
+declare const __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
+declare const __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
 
 const CLOUD_CLI_OAUTH_LOOPBACK_PORT = 34338;
 const CLOUD_CLI_OAUTH_SCOPES = CONNECT_OAUTH_SCOPES;
@@ -54,19 +54,19 @@ function normalizeSecureUrl(value: string): string | null {
 
 const buildTimeRelayClientTracing = {
   tracesUrl: readBuildTimeValue(
-    typeof __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
+    typeof __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
       ? undefined
-      : __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
+      : __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
   ),
   tracesDataset: readBuildTimeValue(
-    typeof __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
+    typeof __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
       ? undefined
-      : __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
+      : __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
   ),
   tracesToken: readBuildTimeValue(
-    typeof __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
+    typeof __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
       ? undefined
-      : __QCODE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
+      : __Q3LAB_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
   ),
 } as const;
 
@@ -78,10 +78,10 @@ export function resolveRelayClientTracingConfig(
     return null;
   }
 
-  const tracesUrl = env.QCODE_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
+  const tracesUrl = env.Q3LAB_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
   const tracesDataset =
-    env.QCODE_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
-  const tracesToken = env.QCODE_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
+    env.Q3LAB_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
+  const tracesToken = env.Q3LAB_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
   const normalizedTracesUrl = normalizeSecureUrl(tracesUrl);
   return normalizedTracesUrl && tracesDataset && tracesToken
     ? { tracesUrl: normalizedTracesUrl, tracesDataset, tracesToken }
@@ -89,7 +89,7 @@ export function resolveRelayClientTracingConfig(
 }
 
 function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
-  const runtimeConfig = Config.NonEmptyString("QCODE_RELAY_URL");
+  const runtimeConfig = Config.NonEmptyString("Q3LAB_RELAY_URL");
   return (fallback ? runtimeConfig.pipe(Config.withDefault(fallback)) : runtimeConfig).pipe(
     Config.mapEffect(validateRelayUrl),
   );
@@ -98,7 +98,7 @@ function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
 export const relayUrlConfig = makeRelayUrlConfig();
 
 export const hostedAppUrlConfig = makePublicValueConfig(
-  "QCODE_HOSTED_APP_URL",
+  "Q3LAB_HOSTED_APP_URL",
   DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
 
@@ -109,8 +109,8 @@ const NIGHTLY_HOSTED_APP_URL = "https://nightly.app.t3.codes";
  * nightly hosted app, which ships the same approval page; app.t3.codes serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(
-  "QCODE_HOSTED_APP_URL",
-  typeof __QCODE_BUILD_CHANNEL__ !== "undefined" && __QCODE_BUILD_CHANNEL__ === "nightly"
+  "Q3LAB_HOSTED_APP_URL",
+  typeof __Q3LAB_BUILD_CHANNEL__ !== "undefined" && __Q3LAB_BUILD_CHANNEL__ === "nightly"
     ? NIGHTLY_HOSTED_APP_URL
     : DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
@@ -168,11 +168,11 @@ export function makeCloudCliOAuthConfig({
 } = {}) {
   return Config.all({
     clerkPublishableKey: makePublicValueConfig(
-      "QCODE_CLERK_PUBLISHABLE_KEY",
+      "Q3LAB_CLERK_PUBLISHABLE_KEY",
       clerkPublishableKeyFallback,
     ),
     clientId: makePublicValueConfig(
-      "QCODE_CLERK_CLI_OAUTH_CLIENT_ID",
+      "Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID",
       clerkCliOAuthClientIdFallback,
     ),
   }).pipe(

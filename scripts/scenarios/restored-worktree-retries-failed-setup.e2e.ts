@@ -69,7 +69,7 @@ test(
                   {
                     id: "prepare",
                     name: "Prepare",
-                    command: 'test -f "$QCODE_PROJECT_ROOT/allow-setup" && touch setup-ready',
+                    command: 'test -f "$Q3LAB_PROJECT_ROOT/allow-setup" && touch setup-ready',
                     icon: "play",
                     runOnWorktreeCreate: true,
                     async: false,

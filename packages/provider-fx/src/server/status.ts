@@ -159,7 +159,7 @@ export const buildInitialFxProviderSnapshot = (
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking fx CLI availability..."
-        : "fx is disabled in Q Code settings.",
+        : "fx is disabled in Q3-lab settings.",
     }),
   );
 
@@ -369,7 +369,7 @@ export const checkFxProviderStatus = Effect.fn("checkFxProviderStatus")(function
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "fx is disabled in Q Code settings.",
+      message: "fx is disabled in Q3-lab settings.",
     });
   }
 

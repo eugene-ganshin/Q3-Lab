@@ -61,8 +61,8 @@ const SERVICE = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/qcode.service",
-  logPath: "/home/me/.qcode/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/q3lab.service",
+  logPath: "/home/me/.q3lab/userdata/logs/boot-service.log",
 } as const;
 
 it.each([
@@ -139,7 +139,7 @@ const answering = (text: string) =>
 
 it.layer(
   Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer, FetchHttpClient.layer),
-)("qcode up", (it) => {
+)("q3lab up", (it) => {
   it.effect.each<{
     readonly label: string;
     readonly installed: boolean;
@@ -163,21 +163,21 @@ it.layer(
     {
       label: "nothing changed",
       installed: true,
-      env: "QCODE_LAN=false\n",
+      env: "Q3LAB_LAN=false\n",
       args: ["--no-lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "QCODE_LAN=false\n",
+      envAfter: "Q3LAB_LAN=false\n",
     },
     {
       label: "the local network opens",
-      prints: ["Run `qcode pair --base-dir <baseDir>`."],
+      prints: ["Run `q3lab pair --base-dir <baseDir>`."],
       installed: true,
-      env: "QCODE_LAN=false\n",
+      env: "Q3LAB_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 1,
-      envAfter: "QCODE_LAN=true\n",
+      envAfter: "Q3LAB_LAN=true\n",
     },
     {
       label: "a new service starts with its settings",
@@ -186,22 +186,22 @@ it.layer(
       args: ["--lan"],
       installs: 1,
       restarts: 0,
-      envAfter: "QCODE_LAN=true\n",
+      envAfter: "Q3LAB_LAN=true\n",
     },
     {
       label: "preserves multiline values under keys with punctuation",
       installed: false,
-      env: 'build.profile="local\nQCODE_LAN=false\n"\napp:mode="dev\nQCODE_LAN=false\n"\n',
+      env: 'build.profile="local\nQ3LAB_LAN=false\n"\napp:mode="dev\nQ3LAB_LAN=false\n"\n',
       args: ["--lan"],
       installs: 1,
       restarts: 0,
       envAfter:
-        'build.profile="local\nQCODE_LAN=false\n"\napp:mode="dev\nQCODE_LAN=false\n"\nQCODE_LAN=true\n',
+        'build.profile="local\nQ3LAB_LAN=false\n"\napp:mode="dev\nQ3LAB_LAN=false\n"\nQ3LAB_LAN=true\n',
     },
     {
       label: "a failed update keeps service.env matching the old service",
       // The old service still runs, so no foreground server is offered.
-      prints: ["Fix that, then run `qcode up --base-dir <baseDir>` again."],
+      prints: ["Fix that, then run `q3lab up --base-dir <baseDir>` again."],
       installed: true,
       status: { current: false },
       installFails: true,
@@ -215,22 +215,22 @@ it.layer(
       label: "a failed restart puts service.env back and restarts on it",
       installed: true,
       restartFails: true,
-      env: "QCODE_LAN=false\n",
+      env: "Q3LAB_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 2,
-      envAfter: "QCODE_LAN=false\n",
+      envAfter: "Q3LAB_LAN=false\n",
     },
     {
       label: "declining an update changes nothing",
       installed: true,
       status: { current: false },
       answer: "n",
-      env: "QCODE_LAN=false\n",
+      env: "Q3LAB_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "QCODE_LAN=false\n",
+      envAfter: "Q3LAB_LAN=false\n",
     },
     {
       label: "no service manager still records the choice",
@@ -240,7 +240,7 @@ it.layer(
       args: ["--lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "QCODE_LAN=true\n",
+      envAfter: "Q3LAB_LAN=true\n",
     },
     {
       label: "the old default is kept",
@@ -249,7 +249,7 @@ it.layer(
       args: ["--yes"],
       installs: 0,
       restarts: 0,
-      envAfter: "QCODE_LAN=true\n",
+      envAfter: "Q3LAB_LAN=true\n",
     },
   ])("keeps service changes and access settings consistent: $label", (input) =>
     Effect.gen(function* () {
@@ -289,7 +289,7 @@ it.layer(
               : Effect.sync(() => {
                   installs++;
                   return {
-                    program: ["qcode"],
+                    program: ["q3lab"],
                     baseDir,
                     unitPath: status.unitPath,
                     logPath: status.logPath,
@@ -342,23 +342,23 @@ it.layer(
 });
 
 it("rewrites only the named service.env keys and keeps the user's lines", () => {
-  const before = ["# my settings", "QCODE_PORT=4000", "export QCODE_LAN=0", "QCODE_LAN=1", ""];
-  expect(upsertServiceEnv(before.join("\n"), { QCODE_LAN: "true", QCODE_HOST: undefined })).toBe(
-    ["# my settings", "QCODE_PORT=4000", "QCODE_LAN=true", ""].join("\n"),
+  const before = ["# my settings", "Q3LAB_PORT=4000", "export Q3LAB_LAN=0", "Q3LAB_LAN=1", ""];
+  expect(upsertServiceEnv(before.join("\n"), { Q3LAB_LAN: "true", Q3LAB_HOST: undefined })).toBe(
+    ["# my settings", "Q3LAB_PORT=4000", "Q3LAB_LAN=true", ""].join("\n"),
   );
-  expect(upsertServiceEnv("", { QCODE_LAN: "false" })).toBe("QCODE_LAN=false\n");
+  expect(upsertServiceEnv("", { Q3LAB_LAN: "false" })).toBe("Q3LAB_LAN=false\n");
   expect(
-    upsertServiceEnv('QCODE_LAN="a\nb"\nCUSTOM="x\nQCODE_LAN=y"\nQCODE_LAN=true\n', {
-      QCODE_LAN: "false",
+    upsertServiceEnv('Q3LAB_LAN="a\nb"\nCUSTOM="x\nQ3LAB_LAN=y"\nQ3LAB_LAN=true\n', {
+      Q3LAB_LAN: "false",
     }),
-  ).toBe('QCODE_LAN=false\nCUSTOM="x\nQCODE_LAN=y"\n');
+  ).toBe('Q3LAB_LAN=false\nCUSTOM="x\nQ3LAB_LAN=y"\n');
   expect(
-    upsertServiceEnv('QCODE_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nQCODE_LAN=true\n', {
-      QCODE_LAN: "false",
+    upsertServiceEnv('Q3LAB_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nQ3LAB_LAN=true\n', {
+      Q3LAB_LAN: "false",
     }),
-  ).toBe('QCODE_LAN=false\nCUSTOM=keep\nEND="\n');
+  ).toBe('Q3LAB_LAN=false\nCUSTOM=keep\nEND="\n');
   const long = `CUSTOM="${"\n".repeat(130_000)}"\n`;
-  expect(upsertServiceEnv(`${long}QCODE_LAN=true\n`, { QCODE_LAN: "false" })).toBe(
-    `${long}QCODE_LAN=false\n`,
+  expect(upsertServiceEnv(`${long}Q3LAB_LAN=true\n`, { Q3LAB_LAN: "false" })).toBe(
+    `${long}Q3LAB_LAN=false\n`,
   );
 });

@@ -3,7 +3,7 @@ import { Argument, Flag } from "effect/cli";
 
 import type { RuntimeMode } from "../config.ts";
 
-// Copied rather than imported so `qcode --help` and subcommand dispatch skip contracts and server config.
+// Copied rather than imported so `q3lab --help` and subcommand dispatch skip contracts and server config.
 const PortFlagSchema = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }));
 
 const modeFlag = Flag.Literals("mode", [
@@ -24,7 +24,7 @@ const hostFlag = Flag.String("host").pipe(
 );
 export const baseDirFlag = Flag.String("base-dir").pipe(
   Flag.withDescription(
-    "Explicit Q Code data directory; runtime state is stored under userdata (equivalent to QCODE_HOME).",
+    "Explicit Q3-lab data directory; runtime state is stored under userdata (equivalent to Q3LAB_HOME).",
   ),
   Flag.optional,
 );
@@ -50,7 +50,7 @@ const autoBootstrapProjectFromCwdFlag = Flag.Boolean("auto-bootstrap-project-fro
 );
 const logWebSocketEventsFlag = Flag.Boolean("log-websocket-events").pipe(
   Flag.withDescription(
-    "Emit server-side logs for outbound WebSocket push traffic (equivalent to QCODE_LOG_WS_EVENTS).",
+    "Emit server-side logs for outbound WebSocket push traffic (equivalent to Q3LAB_LOG_WS_EVENTS).",
   ),
   Flag.withAlias("log-ws-events"),
   Flag.optional,
@@ -68,7 +68,7 @@ const tailscaleServePortFlag = Flag.Int("tailscale-serve-port").pipe(
 );
 const lanFlag = Flag.Boolean("lan").pipe(
   Flag.withDescription(
-    "Accept connections from your local network and tailnet, not only this machine (equivalent to QCODE_LAN).",
+    "Accept connections from your local network and tailnet, not only this machine (equivalent to Q3LAB_LAN).",
   ),
   Flag.optional,
 );

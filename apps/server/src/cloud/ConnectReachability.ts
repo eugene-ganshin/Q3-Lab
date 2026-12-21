@@ -95,21 +95,21 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart Q Code. If it stays, run `qcode connect` again.";
+  const restart = "Restart Q3-lab. If it stays, run `q3lab connect` again.";
 
   if (!facts.managedTunnelConfigured) {
-    // A running server reads the link `qcode connect` stores only at startup.
+    // A running server reads the link `q3lab connect` stores only at startup.
     return fail(
       "not_linked",
       "The server has not set up a T3 Connect tunnel.",
-      "Run `qcode connect`, then restart Q Code so it applies the link.",
+      "Run `q3lab connect`, then restart Q3-lab so it applies the link.",
     );
   }
   if (connector === null) {
     return fail(
       "connector_not_running",
       "The tunnel client (cloudflared) is not running.",
-      "Restart Q Code. If it stays down, check the server log for relay client errors.",
+      "Restart Q3-lab. If it stays down, check the server log for relay client errors.",
     );
   }
   const status = endpoint?.kind === "status" ? endpoint.status : null;
@@ -148,8 +148,8 @@ export function classifyReachability(
   if (status === 502) {
     return fail(
       "origin_unreachable",
-      "The tunnel is up, but it cannot reach the Q Code server on this machine.",
-      "Restart Q Code so the tunnel uses the port the server listens on.",
+      "The tunnel is up, but it cannot reach the Q3-lab server on this machine.",
+      "Restart Q3-lab so the tunnel uses the port the server listens on.",
     );
   }
   if (endpoint === null || connector.readyConnections === 0) {
@@ -173,7 +173,7 @@ export function classifyReachability(
     return fail(
       "dns_failed",
       "The T3 Connect address no longer points to this machine's tunnel (Cloudflare error 1016). T3 Connect may have removed this environment.",
-      "Link this environment again. Turn T3 Connect off and on in Settings > Sharing & access, or run `qcode connect link` and then restart Q Code.",
+      "Link this environment again. Turn T3 Connect off and on in Settings > Sharing & access, or run `q3lab connect link` and then restart Q3-lab.",
     );
   }
   if (status !== null) {

@@ -24,7 +24,7 @@ describe("Spec: Agent Activity, Mobile Devices, APNs, FCM, and Pruning", () => {
       const iphone = Story.Device.ios("ios-1", {
         label: "Julius iPhone",
         appVersion: "2.4.0",
-        bundleId: "com.quantron.qcode",
+        bundleId: "com.quantron.q3lab",
         apsEnvironment: "production",
         pushToken: "apns-push-1",
         pushToStartToken: "apns-pts-1",
@@ -97,14 +97,14 @@ describe("Spec: Agent Activity, Mobile Devices, APNs, FCM, and Pruning", () => {
       const box = Story.Host.ref("env-apns-1");
       const prodPhone = Story.Device.ios("ios-prod", {
         label: "Prod iPhone",
-        bundleId: "com.quantron.qcode",
+        bundleId: "com.quantron.q3lab",
         apsEnvironment: "production",
         pushToken: "push-prod-1",
         pushToStartToken: "pts-prod-1",
       });
       const pushOnlyPad = Story.Device.ios("ios-push-only", {
         label: "Push-only iPad",
-        bundleId: "com.quantron.qcode.dev",
+        bundleId: "com.quantron.q3lab.dev",
         apsEnvironment: "sandbox",
         pushToken: "push-only-1",
         preferences: { liveActivitiesEnabled: false },
@@ -172,7 +172,7 @@ describe("Spec: Agent Activity, Mobile Devices, APNs, FCM, and Pruning", () => {
               req.url.includes("api.push.apple.com/3/device/la-prod-token-1"),
             );
             expect(prodUpdate?.headers["apns-topic"]).toBe(
-              "com.quantron.qcode.push-type.liveactivity",
+              "com.quantron.q3lab.push-type.liveactivity",
             );
             expect(
               state.ctx.http.apnsRequests.filter((req) => req.url.includes("push-quiet-1")),

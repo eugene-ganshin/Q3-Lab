@@ -81,7 +81,7 @@ export class DesktopDevelopmentBackendPortRequiredError extends Schema.TaggedErr
   {},
 ) {
   override get message(): string {
-    return "QCODE_PORT is required in desktop development.";
+    return "Q3LAB_PORT is required in desktop development.";
   }
 }
 
@@ -153,7 +153,7 @@ const handleFatalStartupError = Effect.fn("desktop.startup.handleFatalStartupErr
   const wasQuitting = yield* Ref.getAndSet(state.quitting, true);
   if (!wasQuitting) {
     yield* electronDialog.showErrorBox(
-      m(msg("Q Code failed to start")),
+      m(msg("Q3-lab failed to start")),
       `Stage: ${stage}\n${message}${detail}`,
     );
   }
@@ -178,7 +178,7 @@ const stopAllPoolInstances = Effect.fn("desktop.app.stopAllPoolInstances")(
 
 // Spawns the local backend as soon as the protocol, IPC, and legacy storage that every window needs exist.
 /**
- * The server reads QCODE_FEATURE_FLAGS once at start, from the value cached at the last
+ * The server reads Q3LAB_FEATURE_FLAGS once at start, from the value cached at the last
  * discovery. When the login shell now sets different flags, restart it so they apply.
  */
 const restartOnFeatureFlagChange = Effect.fn("desktop.restartOnFeatureFlagChange")(function* (
@@ -186,15 +186,15 @@ const restartOnFeatureFlagChange = Effect.fn("desktop.restartOnFeatureFlagChange
 ) {
   const state = yield* DesktopState.DesktopState;
   const shellEnvironment = yield* DesktopShellEnvironment.DesktopShellEnvironment;
-  let startedWith = (yield* HostProcess.Environment).QCODE_FEATURE_FLAGS;
+  let startedWith = (yield* HostProcess.Environment).Q3LAB_FEATURE_FLAGS;
   yield* shellEnvironment.updates.pipe(
     Stream.filter((snapshot) => snapshot.discovered),
     Stream.runForEach(
       Effect.fnUntraced(function* (snapshot) {
-        const flags = snapshot.environment.QCODE_FEATURE_FLAGS ?? undefined;
+        const flags = snapshot.environment.Q3LAB_FEATURE_FLAGS ?? undefined;
         if (flags === startedWith || (yield* Ref.get(state.quitting))) return;
         startedWith = flags;
-        yield* logBootstrapInfo("restarting backend for changed QCODE_FEATURE_FLAGS");
+        yield* logBootstrapInfo("restarting backend for changed Q3LAB_FEATURE_FLAGS");
         yield* backend.stop();
         yield* backend.start;
       }),
@@ -246,11 +246,11 @@ const startLocalBackend = Effect.gen(function* () {
     !(yield* DesktopHomeOwner.awaitHomeAvailable())
   ) {
     const owner = yield* DesktopHomeOwner.readLiveHomeOwner();
-    yield* logBootstrapWarning("bootstrap found another server owning the Q Code home", {
+    yield* logBootstrapWarning("bootstrap found another server owning the Q3-lab home", {
       owner: Option.getOrNull(owner),
     });
     yield* (yield* ElectronDialog.ElectronDialog).showErrorBox(
-      m(msg("This Q Code home is unavailable")),
+      m(msg("This Q3-lab home is unavailable")),
       DesktopHomeOwner.homeOwnedMessage(owner, environment.baseDir),
     );
     yield* (yield* ElectronApp.ElectronApp).quit;
@@ -339,7 +339,7 @@ const bootstrap = Effect.fn("desktop.bootstrap")(function* (backendStarted: bool
       Effect.flatMap((found) =>
         found || environment.platform === "win32"
           ? installCli
-          : logBootstrapInfo("skipped installing the qcode command without the shell PATH"),
+          : logBootstrapInfo("skipped installing the q3lab command without the shell PATH"),
       ),
     ),
   );

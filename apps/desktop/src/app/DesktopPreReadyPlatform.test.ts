@@ -84,12 +84,12 @@ describe("DesktopPreReadyPlatform", () => {
   ])("prepares a $label Linux desktop entry before startup yields", ({ previousEntry }) => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
-    let desktopName = "qcode.desktop";
+    let desktopName = "q3lab.desktop";
     let desktopEntry = previousEntry;
     let iconInstalled = false;
     let handler: string | undefined;
     const iconSource = "/tmp/.mount_T3/resources/app.asar/apps/desktop/prod-resources/icon.png";
-    const iconPath = "/xdg/icons/com.quantron.QCode.desktop.png";
+    const iconPath = "/xdg/icons/com.quantron.Q3Lab.desktop.png";
     const iconBytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
     readFileSyncMock.mockImplementation((path: string) => {
       if (path === iconSource) return iconBytes;
@@ -99,8 +99,8 @@ describe("DesktopPreReadyPlatform", () => {
       desktopName = name;
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
-      if (path === "/xdg/applications/com.quantron.QCode.desktop") desktopEntry = String(contents);
-      if (path === "/xdg/com.quantron.QCode/open-url") handler = String(contents);
+      if (path === "/xdg/applications/com.quantron.Q3Lab.desktop") desktopEntry = String(contents);
+      if (path === "/xdg/com.quantron.Q3Lab/open-url") handler = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
 
@@ -119,21 +119,21 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                QCODE_HOME: " /home/alice/.qcode-desktop ",
+                Q3LAB_HOME: " /home/alice/.q3lab-desktop ",
               }),
             ),
           ),
         );
         const identity = yield* Effect.promise(() => portalIdentity);
-        assert.equal(identity.desktopName, "com.quantron.QCode.desktop");
-        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.quantron.QCode/open-url %U");
+        assert.equal(identity.desktopName, "com.quantron.Q3Lab.desktop");
+        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.quantron.Q3Lab/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
-        assert.include(identity.handler ?? "", "QCODE_HOME='/home/alice/.qcode-desktop'");
-        assert.include(identity.desktopEntry ?? "", "Name=Q Code (Beta)");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/qcode;");
+        assert.include(identity.handler ?? "", "Q3LAB_HOME='/home/alice/.q3lab-desktop'");
+        assert.include(identity.desktopEntry ?? "", "Name=Q3-lab (Beta)");
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/q3lab;");
         assert.include(
           identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/com.quantron.QCode.desktop.png",
+          "Icon=/xdg/icons/com.quantron.Q3Lab.desktop.png",
         );
         assert.equal(
           copyFileSyncMock.mock.calls.length,
@@ -150,7 +150,7 @@ describe("DesktopPreReadyPlatform", () => {
     ({ relaunchedByUpdater, restored }) => {
       vi.stubEnv("VITE_DEV_SERVER_URL", "");
       getSwitchValueMock.mockReturnValue("");
-      const entryPath = "/xdg/applications/com.quantron.QCode.desktop";
+      const entryPath = "/xdg/applications/com.quantron.Q3Lab.desktop";
       const files = new Map([[entryPath, "Exec=/Applications/T3-Code-0.1.8-x86_64.AppImage %U\n"]]);
       readFileSyncMock.mockImplementation((path: string) => files.get(path) ?? "{}");
       writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
@@ -178,7 +178,7 @@ describe("DesktopPreReadyPlatform", () => {
               : [],
           );
           assert.include(
-            files.get("/xdg/com.quantron.QCode/open-url"),
+            files.get("/xdg/com.quantron.Q3Lab/open-url"),
             "app='/Applications/T3-Code-x86_64.AppImage'",
           );
         }),

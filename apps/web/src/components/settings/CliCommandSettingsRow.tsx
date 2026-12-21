@@ -15,12 +15,12 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install qcode"),
-  uninstall: msg("Could not remove qcode"),
-  addToPath: msg("Could not add qcode to PATH"),
+  install: msg("Could not install q3lab"),
+  uninstall: msg("Could not remove q3lab"),
+  addToPath: msg("Could not add q3lab to PATH"),
 } as const;
 
-/** The desktop `qcode` command's state, and its actions with a toast on failure. */
+/** The desktop `q3lab` command's state, and its actions with a toast on failure. */
 export function useDesktopCliCommand() {
   const m = useMessages();
   const bridge = getDesktopCliCommandBridge();
@@ -63,22 +63,22 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another qcode at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Q Code's.`,
+        msg`Another q3lab at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Q3-lab's.`,
       )
     : state.wslDistro !== undefined
       ? !installed
         ? resolve(
-            msg`Run Q Code's CLI as \`qcode\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
+            msg`Run Q3-lab's CLI as \`q3lab\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
           )
         : state.onPath
           ? resolve(
               msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}. Open a new WSL terminal to use it.`,
             )
           : resolve(
-              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`qcode\`.`,
+              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`q3lab\`.`,
             )
       : !installed
-        ? resolve(msg("Run Q Code's CLI as `qcode` from any terminal."))
+        ? resolve(msg("Run Q3-lab's CLI as `q3lab` from any terminal."))
         : state.onPath
           ? resolve(
               msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
@@ -92,7 +92,7 @@ export function CliCommandSettingsRow() {
                   msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet.`,
                 )
               : resolve(
-                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`qcode\`.`,
+                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`q3lab\`.`,
                 );
 
   return (

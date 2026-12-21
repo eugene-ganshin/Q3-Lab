@@ -61,9 +61,9 @@ const diagnose = (input: {
     version: input.version ?? LOADER_ERROR,
   });
   return PreviewBrowserHost.diagnoseLaunchFailure({
-    executable: "/home/me/.qcode/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
+    executable: "/home/me/.q3lab/tools/chrome-headless-shell/linux64/154/chrome-headless-shell",
     output: input.output,
-    setupCommand: "sudo qcode browser setup",
+    setupCommand: "sudo q3lab browser setup",
   }).pipe(
     Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
     Effect.provideService(HostProcess.Platform, input.platform),
@@ -81,7 +81,7 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserSandboxError);
-      expect(error?.message).toContain("Run `sudo qcode browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo q3lab browser setup` on the host");
     }),
   );
 
@@ -96,7 +96,7 @@ describe("diagnoseLaunchFailure", () => {
         _tag: "PreviewBrowserLibrariesError",
         libraries: ["libglib-2.0.so.0", "libnss3.so", "libX11.so.6"],
       });
-      expect(error?.message).toContain("Run `sudo qcode browser setup` on the host");
+      expect(error?.message).toContain("Run `sudo q3lab browser setup` on the host");
     }),
   );
 });

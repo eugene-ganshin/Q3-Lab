@@ -319,7 +319,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
 
   get i18nMessage(): MarkedText {
     return [
-      msg`Could not confirm that the server resumed on qcode@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
+      msg`Could not confirm that the server resumed on q3lab@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
     ];
   }
 }
@@ -336,7 +336,7 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
 
   get i18nMessage(): MarkedText {
     return [
-      msg`The qcode@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
+      msg`The q3lab@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
     ];
   }
 }
@@ -369,11 +369,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg`The qcode@${{ version }} update committed.`];
+        return [msg`The q3lab@${{ version }} update committed.`];
       case "rolled-back":
-        return [msg`The qcode@${{ version }} update rolled-back.`];
+        return [msg`The q3lab@${{ version }} update rolled-back.`];
       case "failed":
-        return [msg`The qcode@${{ version }} update failed.`];
+        return [msg`The q3lab@${{ version }} update failed.`];
     }
   }
 }

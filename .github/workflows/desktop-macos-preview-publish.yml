@@ -226,7 +226,7 @@ jobs:
           echo "version=${base_version}-pr.${PR_NUMBER}.${BUILD_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
 
           head_file .env.example > "$RUNNER_TEMP/head.env.example"
-          for key in clerk_publishable_key:QCODE_CLERK_PUBLISHABLE_KEY clerk_jwt_template:QCODE_CLERK_JWT_TEMPLATE clerk_cli_oauth_client_id:QCODE_CLERK_CLI_OAUTH_CLIENT_ID relay_url:QCODE_RELAY_URL; do
+          for key in clerk_publishable_key:Q3LAB_CLERK_PUBLISHABLE_KEY clerk_jwt_template:Q3LAB_CLERK_JWT_TEMPLATE clerk_cli_oauth_client_id:Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID relay_url:Q3LAB_RELAY_URL; do
             output="${key%%:*}"
             name="${key##*:}"
             value="$(sed -n "s/^${name}=//p" "$RUNNER_TEMP/head.env.example" | head -n 1)"

@@ -656,7 +656,7 @@ const layerTelemetry = Layer.unwrap(
       serviceName: "t3code-desktop",
       serviceVersion,
       attributes: {
-        "service.namespace": "qcode",
+        "service.namespace": "q3lab",
         "service.runtime": "desktop",
         "t3code.desktop.mode": environment.isDevelopment ? "development" : "packaged",
         "service.instance.id": processServiceInstanceId(endpoints.resourceAttributes),

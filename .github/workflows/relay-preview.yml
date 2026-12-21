@@ -86,7 +86,7 @@ jobs:
       - name: Deploy preview stage
         run: vp run --filter t3code-relay deploy --stage "$STAGE" --yes --no-input
         env:
-          QCODE_RELAY_CLIENT_CONFIG_ENV: ${{ runner.temp }}/relay-client-config.env
+          Q3LAB_RELAY_CLIENT_CONFIG_ENV: ${{ runner.temp }}/relay-client-config.env
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PLANETSCALE_API_TOKEN_ID: ${{ secrets.PLANETSCALE_API_TOKEN_ID }}
           PLANETSCALE_API_TOKEN: ${{ secrets.PLANETSCALE_API_TOKEN }}
@@ -101,8 +101,8 @@ jobs:
         run: |
           set -euo pipefail
           relay_url=""
-          if [ -f "$QCODE_RELAY_CLIENT_CONFIG_ENV" ]; then
-            relay_url=$(sed -n 's/^QCODE_RELAY_URL=//p' "$QCODE_RELAY_CLIENT_CONFIG_ENV" | tail -n 1)
+          if [ -f "$Q3LAB_RELAY_CLIENT_CONFIG_ENV" ]; then
+            relay_url=$(sed -n 's/^Q3LAB_RELAY_URL=//p' "$Q3LAB_RELAY_CLIENT_CONFIG_ENV" | tail -n 1)
           fi
           if [ -z "$relay_url" ]; then
             zone="${RELAY_API_ZONE_NAME%.}"
@@ -112,7 +112,7 @@ jobs:
           echo "Running live E2E against $relay_url"
           RELAY_LIVE_URL="$relay_url" vp run --filter t3code-relay test:live
         env:
-          QCODE_RELAY_CLIENT_CONFIG_ENV: ${{ runner.temp }}/relay-client-config.env
+          Q3LAB_RELAY_CLIENT_CONFIG_ENV: ${{ runner.temp }}/relay-client-config.env
           ALCHEMY_STAGE: ${{ env.STAGE }}
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
           CLERK_JWT_TEMPLATE: ${{ vars.CLERK_JWT_TEMPLATE }}

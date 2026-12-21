@@ -419,7 +419,7 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
         Effect.gen(function* () {
           seenUrls.push(url);
           if (url.endsWith("/link")) {
-            // Simulate CLI `qcode connect unlink` removing the request while `/link` is in flight.
+            // Simulate CLI `q3lab connect unlink` removing the request while `/link` is in flight.
             yield* secrets.remove(CLOUD_HOST_REQUEST_SECRET);
             return Response.json({
               ok: true,

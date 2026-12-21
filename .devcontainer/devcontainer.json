@@ -21,9 +21,9 @@
     "storage": "32gb"
   },
   "containerEnv": {
-    // Keep all runtime state inside the (gitignored) workspace .qcode, matching
+    // Keep all runtime state inside the (gitignored) workspace .q3lab, matching
     // the worktree default. An explicit --home-dir still wins.
-    "QCODE_HOME": "${containerWorkspaceFolder}/.qcode"
+    "Q3LAB_HOME": "${containerWorkspaceFolder}/.q3lab"
   },
   "mounts": [
     // vp keeps the pnpm content-addressable store and metadata cache under
@@ -46,7 +46,7 @@
       "onAutoForward": "notify"
     },
     "14773": {
-      "label": "qcode server",
+      "label": "q3lab server",
       "onAutoForward": "silent"
     }
   },
@@ -61,7 +61,7 @@
         // burns CPU and file handles.
         "files.watcherExclude": {
           "**/.repos/**": true,
-          "**/.qcode/**": true
+          "**/.q3lab/**": true
         },
         "search.exclude": {
           "**/.repos": true

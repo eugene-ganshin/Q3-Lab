@@ -47,8 +47,8 @@ describe("web runtime relay telemetry policy", () => {
   ])("applies $surface before the first relay span", async (surface) => {
     const { desktopBridge, exports } = surface;
     vi.resetModules();
-    vi.stubEnv("QCODE_TELEMETRY_ENABLED", "false");
-    vi.stubEnv("QCODE_OTEL_SDK_DISABLED", "true");
+    vi.stubEnv("Q3LAB_TELEMETRY_ENABLED", "false");
+    vi.stubEnv("Q3LAB_OTEL_SDK_DISABLED", "true");
     vi.stubEnv("OTEL_SDK_DISABLED", "true");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_URL", "https://telemetry.example.test/v1/traces");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_DATASET", "relay-test");

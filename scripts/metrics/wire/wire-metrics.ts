@@ -131,8 +131,8 @@ const runCommand = Command.make(
             label: "server wire benchmark",
             testFile: SERVER_BENCHMARK_TEST,
             extraEnv: {
-              QCODE_WIRE_BENCHMARK_RESULT_PATH: serverJsonPath,
-              QCODE_WIRE_BENCHMARK_REPORT_PATH: serverMdPath,
+              Q3LAB_WIRE_BENCHMARK_RESULT_PATH: serverJsonPath,
+              Q3LAB_WIRE_BENCHMARK_REPORT_PATH: serverMdPath,
             },
           });
           if (code !== 0) failed = true;
@@ -155,8 +155,8 @@ const runCommand = Command.make(
             label: "client wire efficiency benchmark",
             testFile: CLIENT_BENCHMARK_TEST,
             extraEnv: {
-              QCODE_CLIENT_WIRE_BENCHMARK_RESULT_PATH: clientJsonPath,
-              QCODE_CLIENT_WIRE_BENCHMARK_REPORT_PATH: clientMdPath,
+              Q3LAB_CLIENT_WIRE_BENCHMARK_RESULT_PATH: clientJsonPath,
+              Q3LAB_CLIENT_WIRE_BENCHMARK_REPORT_PATH: clientMdPath,
             },
           });
           if (code !== 0) failed = true;

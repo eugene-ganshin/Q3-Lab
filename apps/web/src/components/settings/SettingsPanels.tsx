@@ -2679,7 +2679,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data Q Code collects.`
+              ? gt`How we handle your data, including the pseudonymous product usage data Q3-lab collects.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
@@ -2694,7 +2694,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by Q Code.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by Q3-lab.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

@@ -28,7 +28,7 @@ config.resolver = {
       : config.resolver?.blockList
         ? [config.resolver.blockList]
         : []),
-    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.qcode[/\\\\].*`),
+    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.q3lab[/\\\\].*`),
   ],
   extraNodeModules: {
     ...config.resolver?.extraNodeModules,

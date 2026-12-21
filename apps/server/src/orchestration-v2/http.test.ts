@@ -783,7 +783,7 @@ it.effect(
               parentCheckpointId: null,
               ordinalWithinScope: 1,
               appRunOrdinal: 1,
-              ref: CheckpointRef.make("refs/qcode/checkpoints/new"),
+              ref: CheckpointRef.make("refs/q3lab/checkpoints/new"),
               status: "ready" as const,
               files: checkpointFiles,
               capturedAt: now,

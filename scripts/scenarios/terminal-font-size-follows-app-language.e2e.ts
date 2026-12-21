@@ -14,7 +14,7 @@ test(
     await screen.getByText("Terminal work", { exact: false }).first().waitFor({ timeout: 120_000 });
 
     const openSettings = async (page: string) => {
-      await device.openLink(`qcode-dev://settings/${page}`, { app: "com.quantron.qcode.dev" });
+      await device.openLink(`q3lab-dev://settings/${page}`, { app: "com.quantron.q3lab.dev" });
       await device.alert("accept").catch(() => {});
     };
     await openSettings("language");

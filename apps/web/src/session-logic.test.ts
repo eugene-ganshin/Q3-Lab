@@ -400,7 +400,7 @@ describe("V2 session presentation", () => {
         parentCheckpointId: null,
         ordinalWithinScope: ordinal,
         appRunOrdinal,
-        ref: CheckpointRef.make(`refs/qcode/${id}`),
+        ref: CheckpointRef.make(`refs/q3lab/${id}`),
         status: "ready" as const,
         files: [],
         capturedAt: now,

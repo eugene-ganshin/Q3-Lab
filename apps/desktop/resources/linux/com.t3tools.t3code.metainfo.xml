@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.quantron.qcode</id>
+  <id>com.quantron.q3lab</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>Q Code</name>
+  <name>Q3-lab</name>
   <summary>Desktop GUI for coding agents</summary>
   <developer id="com.quantron">
-    <name>Q Code contributors</name>
+    <name>Q3-lab contributors</name>
   </developer>
   <description>
     <p>
-      Q Code is an open-source desktop app for coding agents. Work with your
+      Q3-lab is an open-source desktop app for coding agents. Work with your
       existing agent subscriptions, review code changes, and run commands in
       your projects.
     </p>
@@ -18,15 +18,15 @@
       Connect from desktop, web, or mobile to continue working remotely.
     </p>
   </description>
-  <launchable type="desktop-id">qcode.desktop</launchable>
-  <icon type="stock">qcode</icon>
+  <launchable type="desktop-id">q3lab.desktop</launchable>
+  <icon type="stock">q3lab</icon>
   <provides>
-    <binary>qcode</binary>
+    <binary>q3lab</binary>
   </provides>
   <categories>
     <category>Development</category>
   </categories>
-  <url type="homepage">https://github.com/eugene-ganshin/q-code</url>
-  <url type="bugtracker">https://github.com/eugene-ganshin/q-code/issues</url>
-  <url type="vcs-browser">https://github.com/eugene-ganshin/q-code</url>
+  <url type="homepage">https://github.com/eugene-ganshin/q3-lab</url>
+  <url type="bugtracker">https://github.com/eugene-ganshin/q3-lab/issues</url>
+  <url type="vcs-browser">https://github.com/eugene-ganshin/q3-lab</url>
 </component>

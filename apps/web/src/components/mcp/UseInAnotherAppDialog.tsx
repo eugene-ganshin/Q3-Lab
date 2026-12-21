@@ -66,7 +66,7 @@ import { closeUseInAnotherApp } from "./useInAnotherAppDialogStore";
 export function UseInAnotherAppDialog({ requested }: { readonly requested: EnvironmentId | null }) {
   const { environment, label } = useAccessEnvironment(requested);
   const gt = useGT();
-  const title = `${gt`Use Q Code in another app (MCP)`} · ${label ?? "Q Code"}`;
+  const title = `${gt`Use Q3-lab in another app (MCP)`} · ${label ?? "Q3-lab"}`;
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : closeUseInAnotherApp())}>
       <WizardPopup>
@@ -423,7 +423,7 @@ function GateScreen({
         </GateMessage>
       );
     case "update":
-      return <GateMessage title={gt`Update Q Code on ${{ environment: name }}`} />;
+      return <GateMessage title={gt`Update Q3-lab on ${{ environment: name }}`} />;
     case "no-relay-read":
       return (
         <GateMessage
@@ -479,10 +479,10 @@ function GateScreen({
             <p className="text-sm text-muted-foreground">{turnOnHere.reason}</p>
           ) : (
             <div className="space-y-2 text-sm">
-              <CommandBlock command="qcode connect link" />
+              <CommandBlock command="q3lab connect link" />
               <p>
                 <T>
-                  Restart Q Code on <Var>{name}</Var>.
+                  Restart Q3-lab on <Var>{name}</Var>.
                 </T>
               </p>
               {checkAgain}

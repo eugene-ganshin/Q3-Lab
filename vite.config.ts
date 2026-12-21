@@ -8,7 +8,7 @@ import legacyMockSoupAllowlist from "./oxlint-plugin-t3code/legacy-mock-soup-all
 
 const TEST_EXCLUDE = [
   "**/.repos/**",
-  "**/.qcode/**",
+  "**/.q3lab/**",
   "**/node_modules/**",
   "**/dist/**",
   "**/dist-electron/**",
@@ -664,7 +664,7 @@ export default defineConfig({
         rules: { "t3code/no-global-process-runtime": "off" },
       },
       {
-        // The `qcode` npm launcher is published as plain, dependency-free Node.
+        // The `q3lab` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
           "t3code/no-global-process-runtime": "off",

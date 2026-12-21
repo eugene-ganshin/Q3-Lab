@@ -79,7 +79,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Q Code" />
+    <meta property="og:site_name" content="Q3-lab" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -109,7 +109,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <aside style="padding: 0.75rem; text-align: center; font-size: 0.875rem">
-      <a href="https://github.com/eugene-ganshin/q-code">Q Code</a> is an independent fork. Downloads, hosted services, testimonials and policies on this site refer to the upstream T3 Code project.
+      <a href="https://github.com/eugene-ganshin/q3-lab">Q3-lab</a> is an independent fork. Downloads, hosted services, testimonials and policies on this site refer to the upstream T3 Code project.
     </aside>
     <div class:list={["page", pageClass]}>
       <nav class="nav">
@@ -123,7 +123,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
             >
               <path d="M62 23A39 39 0 1 1 62 101A39 39 0 1 1 62 23ZM62 40A22 22 0 1 0 62 84A22 22 0 1 0 62 40ZM58 65H80L108 103H86Z" />
             </svg>
-            <span class="nav-brand-name">Code</span>
+            <span class="nav-brand-name">Q3-lab</span>
           </a>
           <div class="nav-right">
             {localizedPath && (
@@ -193,7 +193,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
               loading="lazy"
               decoding="async"
             />
-            <span>Q Code · Unofficial fork of T3 Code · {t.mitLicensed}</span>
+            <span>Q3-lab · Unofficial fork of T3 Code · {t.mitLicensed}</span>
           </div>
           <div class="footer-links">
             <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -17,8 +17,8 @@ export class CaptureSetupRequiredError extends Schema.TaggedError<CaptureSetupRe
     return `${this.state} Open Settings → SnapShots to continue setup.`;
   }
 }
-export const NIRI_CAPTURE_PATH = "/com/quantron/QCode/SnapShot";
-export const NIRI_CAPTURE_INTERFACE = "com.quantron.QCode.SnapShot";
+export const NIRI_CAPTURE_PATH = "/com/quantron/Q3Lab/SnapShot";
+export const NIRI_CAPTURE_INTERFACE = "com.quantron.Q3Lab.SnapShot";
 
 function isDesktopSession(env: NodeJS.ProcessEnv, desktop: string): boolean {
   return (

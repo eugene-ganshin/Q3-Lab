@@ -266,8 +266,8 @@ describe("HostResources.layer", () => {
           },
         },
         realPaths: {
-          [config.baseDir]: "/work/.qcode",
-          [config.worktreesDir]: "/work/.qcode/worktrees",
+          [config.baseDir]: "/work/.q3lab",
+          [config.worktreesDir]: "/work/.q3lab/worktrees",
         },
       });
       const mountInfo = [
@@ -564,7 +564,7 @@ describe("host mount parsers", () => {
       "60 48 7:0 / /snap/core/1 ro,nodev - squashfs /dev/loop0 ro",
       "62 48 8:16 / /mnt/readonly ro,relatime - ext4 /dev/sdb1 ro",
       "67 48 252:4 / /work rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
-      "395 48 252:4 /.qcode /home/theo/.qcode rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
+      "395 48 252:4 /.q3lab /home/theo/.q3lab rw,noatime - xfs /dev/mapper/ubuntu--vg-work rw",
       "410 48 0:45 / /run/media/theo/My\\040Drive rw,relatime - exfat /dev/sdc1 rw",
       "420 48 0:51 /@ /mnt/btrfs rw,relatime - btrfs /dev/nvme1n1p1 rw",
       "421 48 0:52 /@home /mnt/btrfs/home rw,relatime - btrfs /dev/nvme1n1p1 rw",
@@ -575,8 +575,8 @@ describe("host mount parsers", () => {
 
     expect(
       HostResources.parseLinuxMounts(mountInfo, [
-        "/home/theo/.qcode",
-        "/home/theo/.qcode/worktrees",
+        "/home/theo/.q3lab",
+        "/home/theo/.q3lab/worktrees",
       ]),
     ).toEqual([
       { mount: "/", isT3Storage: false },
@@ -600,7 +600,7 @@ describe("host mount parsers", () => {
 
     expect(
       HostResources.parseDarwinMounts(mountOutput, [
-        "/System/Volumes/Data/Users/theo/.qcode",
+        "/System/Volumes/Data/Users/theo/.q3lab",
         "/Volumes/Samsung T7/worktrees",
       ]),
     ).toEqual([

@@ -43,7 +43,7 @@ const identityEnv = (home) => {
   const { label, machine } = JSON.parse(
     NodeFS.readFileSync(NodePath.join(home, "identity.json"), "utf8"),
   );
-  return { QCODE_ENVIRONMENT_LABEL: label, QCODE_ENVIRONMENT_MACHINE_KIND: machine };
+  return { Q3LAB_ENVIRONMENT_LABEL: label, Q3LAB_ENVIRONMENT_MACHINE_KIND: machine };
 };
 
 /**
@@ -142,8 +142,8 @@ export async function startEnvironment(
           FAKE_CLAUDE_LOG: NodePath.join(home, "fake-claude.log"),
         }
       : {}),
-    QCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
-    QCODE_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
+    Q3LAB_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    Q3LAB_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
     ...env,
   };
   const runner = (mode, extra) => [
@@ -163,8 +163,8 @@ export async function startEnvironment(
     runner("dev:server", ["--host", host]),
     {
       ...baseEnv,
-      QCODE_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
-      QCODE_DEV_AUTH_TOKEN: token,
+      Q3LAB_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
+      Q3LAB_DEV_AUTH_TOKEN: token,
     },
     log,
   );
@@ -303,7 +303,7 @@ export async function openBrowser({ width = 1440, height = 720, args = [] } = {}
 }
 
 /**
- * Writes link rows straight into a stopped server's database, as if `qcode environment link` had
+ * Writes link rows straight into a stopped server's database, as if `q3lab environment link` had
  * made them. The server must have started once (migrations). The map probes each row's URLs
  * live: a row is "reachable" only while something there answers as that environment.
  * Rows: { environmentId, label, urls, access = "full-access", lastError = null }.

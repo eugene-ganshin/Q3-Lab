@@ -78,33 +78,33 @@ const emptyBackendObservabilitySettings: BackendObservabilitySettings = {
 };
 
 const DESKTOP_BACKEND_ENV_NAMES = [
-  "QCODE_PORT",
-  "QCODE_MODE",
-  "QCODE_NO_BROWSER",
-  "QCODE_HOST",
-  "QCODE_DESKTOP_WS_URL",
-  "QCODE_DESKTOP_LAN_HOST",
-  "QCODE_DESKTOP_HTTPS_ENDPOINTS",
-  "QCODE_TAILSCALE_SERVE",
-  "QCODE_TAILSCALE_SERVE_PORT",
+  "Q3LAB_PORT",
+  "Q3LAB_MODE",
+  "Q3LAB_NO_BROWSER",
+  "Q3LAB_HOST",
+  "Q3LAB_DESKTOP_WS_URL",
+  "Q3LAB_DESKTOP_LAN_HOST",
+  "Q3LAB_DESKTOP_HTTPS_ENDPOINTS",
+  "Q3LAB_TAILSCALE_SERVE",
+  "Q3LAB_TAILSCALE_SERVE_PORT",
 ] as const;
 
 // Windows forwards these variables into WSL only through WSLENV.
 const WSL_FORWARDED_ENV_NAMES = [
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
-  "QCODE_TELEMETRY_ENABLED",
+  "Q3LAB_TELEMETRY_ENABLED",
   "DO_NOT_TRACK",
-  "QCODE_FEATURE_FLAGS",
+  "Q3LAB_FEATURE_FLAGS",
   // Otherwise the WSL server keeps exporting to endpoints from the bootstrap.
-  "QCODE_OTEL_SDK_DISABLED",
+  "Q3LAB_OTEL_SDK_DISABLED",
   "OTEL_SDK_DISABLED",
-  "QCODE_OTLP_HEADERS",
-  "QCODE_OTLP_PROTOCOL",
+  "Q3LAB_OTLP_HEADERS",
+  "Q3LAB_OTLP_PROTOCOL",
   // Untranslated T3 URLs must override bootstrap endpoints inside WSL, as they do on Windows.
-  "QCODE_OTLP_TRACES_URL",
-  "QCODE_OTLP_METRICS_URL",
-  "QCODE_OTLP_LOGS_URL",
+  "Q3LAB_OTLP_TRACES_URL",
+  "Q3LAB_OTLP_METRICS_URL",
+  "Q3LAB_OTLP_LOGS_URL",
   "OTEL_EXPORTER_OTLP_ENDPOINT",
   "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
@@ -253,7 +253,7 @@ interface SharedBootstrapInput {
 }
 
 // Matches the server's DESKTOP_HOST_SCOPE_ENV.
-const DESKTOP_HOST_SCOPE_ENV = "QCODE_DESKTOP_HOST_SCOPE";
+const DESKTOP_HOST_SCOPE_ENV = "Q3LAB_DESKTOP_HOST_SCOPE";
 const HOST_SCOPE_FILE_NAME = "desktop-host-scope";
 const HOST_SCOPE_PATTERN = /^[0-9a-f]{32}$/;
 
@@ -420,7 +420,7 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
 
   if (input.runtimeArchive !== null) {
     // Staged runtimes bundle Node and node-pty; provider PATH discovery must not require them.
-    // Probe first: the runtime cache lives under the login shell's QCODE_HOME.
+    // Probe first: the runtime cache lives under the login shell's Q3LAB_HOME.
     const stagedProbe = yield* wslEnv.probeRuntime(runningDistro);
     if (stagedProbe.ok) {
       const runtime = yield* wslEnv.prepareRuntime(
@@ -569,8 +569,8 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       env: {
         ...backendChildEnvPatch(),
         ELECTRON_RUN_AS_NODE: "1",
-        QCODE_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
-        QCODE_CLI_PATH: Option.getOrUndefined(input.cliPath),
+        Q3LAB_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
+        Q3LAB_CLI_PATH: Option.getOrUndefined(input.cliPath),
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
       },
       extendEnv: true,
@@ -698,7 +698,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
 
   const parentEnvWithoutT3Home: Record<string, string | undefined> = {};
   for (const [key, value] of Object.entries(env)) {
-    if (key === "QCODE_HOME") continue;
+    if (key === "Q3LAB_HOME") continue;
     parentEnvWithoutT3Home[key] = value;
   }
   const wslEnv = mergeWslEnv(parentEnvWithoutT3Home.WSLENV, forwardedEnvNames);
@@ -714,7 +714,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       ...forwardedEnv,
       ...(wslEnv !== undefined ? { WSLENV: wslEnv } : {}),
     },
-    // env already excludes QCODE_HOME; merging the host env would restore it.
+    // env already excludes Q3LAB_HOME; merging the host env would restore it.
     extendEnv: false,
     bootstrap,
     bootstrapDelivery: "stdin" as const,
@@ -769,7 +769,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       "--exec",
       "env",
       `PATH=${launchPath}`,
-      ...(preflight.t3Home === null ? [] : [`QCODE_HOME=${preflight.t3Home}`]),
+      ...(preflight.t3Home === null ? [] : [`Q3LAB_HOME=${preflight.t3Home}`]),
       ...command,
       "--bootstrap-fd",
       "0",

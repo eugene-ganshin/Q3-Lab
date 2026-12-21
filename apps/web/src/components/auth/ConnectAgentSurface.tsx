@@ -354,8 +354,8 @@ export function McpConsent({
             />
             <p className="text-xs text-muted-foreground">
               <T>
-                Get one from Use Q Code in another app (MCP), Settings → Sharing & access, or{" "}
-                <code>qcode auth pairing create</code> on this machine.
+                Get one from Use Q3-lab in another app (MCP), Settings → Sharing & access, or{" "}
+                <code>q3lab auth pairing create</code> on this machine.
               </T>
             </p>
           </div>

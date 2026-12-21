@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Q Code",
-  "short_name": "Q Code",
+  "name": "Q3-lab",
+  "short_name": "Q3-lab",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

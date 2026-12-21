@@ -19,9 +19,9 @@ describe("resolveT3McpToolPresentation", () => {
         "t3-code-direct.",
         "mcp__t3_code_direct__",
         "t3_code/",
-        "qcode:",
+        "q3lab:",
         "mcp_t3-code_",
-        "Q Code ",
+        "Q3-lab ",
         "t3-code · ",
       ]) {
         expect(resolveT3McpToolPresentation(`${prefix}${tool} completed`), tool).toEqual(

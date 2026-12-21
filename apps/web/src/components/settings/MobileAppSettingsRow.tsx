@@ -17,7 +17,7 @@ const stores = [
   {
     label: "Android",
     store: "Google Play",
-    url: "https://play.google.com/store/apps/details?id=com.quantron.qcode",
+    url: "https://play.google.com/store/apps/details?id=com.quantron.q3lab",
     Icon: AndroidIcon,
   },
 ];

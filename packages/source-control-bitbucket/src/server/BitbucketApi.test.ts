@@ -143,9 +143,9 @@ function makeLayer(input: {
       ConfigProvider.layer(
         ConfigProvider.fromEnv({
           env: input.env ?? {
-            QCODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
-            QCODE_BITBUCKET_EMAIL: "user@example.com",
-            QCODE_BITBUCKET_API_TOKEN: "token",
+            Q3LAB_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
+            Q3LAB_BITBUCKET_EMAIL: "user@example.com",
+            Q3LAB_BITBUCKET_API_TOKEN: "token",
           },
         }),
       ),
@@ -462,8 +462,8 @@ it.effect("sends a self-hosted Bitbucket remote nowhere unless an API base url i
       remoteUrl,
     };
     const cloudEnv = {
-      QCODE_BITBUCKET_EMAIL: "user@example.com",
-      QCODE_BITBUCKET_API_TOKEN: "t",
+      Q3LAB_BITBUCKET_EMAIL: "user@example.com",
+      Q3LAB_BITBUCKET_API_TOKEN: "t",
     };
     const response = (request: HttpClientRequest.HttpClientRequest) =>
       Response.json(request.url.endsWith("/branching-model") ? {} : repositoryJson);
@@ -801,17 +801,17 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
       cwd: "/repo",
       remoteName: "octocat",
       remoteBranch: "main",
-      localBranch: "qcode/pr-42/main",
+      localBranch: "q3lab/pr-42/main",
     });
     assert.deepStrictEqual(git.setBranchUpstream.mock.calls[0]?.[0], {
       cwd: "/repo",
-      branch: "qcode/pr-42/main",
+      branch: "q3lab/pr-42/main",
       remoteName: "octocat",
       remoteBranch: "main",
     });
     assert.deepStrictEqual(git.switchRef.mock.calls[0]?.[0], {
       cwd: "/repo",
-      refName: "qcode/pr-42/main",
+      refName: "q3lab/pr-42/main",
     });
   }).pipe(Effect.provide(layer));
 });
@@ -901,7 +901,7 @@ it.effect.each([401, 403] as const)(
   "reports anonymous HTTP %s as authentication required without pausing public reads",
   (status) => {
     const { execute, layer } = makeLayer({
-      env: { QCODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { Q3LAB_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -951,7 +951,7 @@ it.effect(
   "pauses background reads after an anonymous 429 and keeps the authentication error",
   () => {
     const { execute, layer } = makeLayer({
-      env: { QCODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { Q3LAB_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -1003,7 +1003,7 @@ it.effect.each([false, true])(
   "uses the saved token during an anonymous pause (credentialed rate limit: %s)",
   (credentialedRateLimit) => {
     const { execute, layer } = makeLayer({
-      env: { QCODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { Q3LAB_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.headers.authorization === undefined
           ? new Response(null, { status: 429, headers: { "retry-after": "60" } })

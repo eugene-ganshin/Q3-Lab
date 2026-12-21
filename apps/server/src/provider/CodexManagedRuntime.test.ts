@@ -130,10 +130,10 @@ it.live.each([
         const ambient = {
           CODEX_HOME: "/user/.codex",
           ACCESS_TOKEN: "ambient-bearer",
-          QCODE_HOME: path.join(sharedHome, "wrong-server-home"),
+          Q3LAB_HOME: path.join(sharedHome, "wrong-server-home"),
           OPENAI_API_KEY: "dummy-global-key",
           OPENAI_BASE_URL: "https://user-proxy.test",
-          QCODE_CODEX_LAUNCH_ARGS: "--config model_provider=global-proxy",
+          Q3LAB_CODEX_LAUNCH_ARGS: "--config model_provider=global-proxy",
           PATH: hostEnv.PATH,
           SystemRoot: hostEnv.SystemRoot,
         };
@@ -169,7 +169,7 @@ it.live.each([
           assert.isUndefined(effective.environment.ACCESS_TOKEN);
           assert.isUndefined(effective.environment.OPENAI_API_KEY);
           assert.isUndefined(effective.environment.OPENAI_BASE_URL);
-          assert.isUndefined(effective.environment.QCODE_CODEX_LAUNCH_ARGS);
+          assert.isUndefined(effective.environment.Q3LAB_CODEX_LAUNCH_ARGS);
           const args = codexAppServerArgs(effective.config.launchArgs);
           assert.include(args, 'model_provider="openai_token_sharing"');
           const provider = args.find((arg) =>
@@ -235,7 +235,7 @@ it.live.each([
             const refused = yield* runHelper;
             assert.equal(refused.code, 1);
             assert.equal(refused.stdout, "");
-            assert.isFalse(yield* fs.exists(ambient.QCODE_HOME));
+            assert.isFalse(yield* fs.exists(ambient.Q3LAB_HOME));
           }
           assert.include(args, "features.api_key_model_discovery=true");
           assert.include(args, "features.multi_agent=false");

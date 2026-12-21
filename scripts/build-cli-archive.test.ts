@@ -12,7 +12,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { awaitCliNotarization, signMacArchiveContents } from "./build-cli-archive.ts";
 
 const signedEnv = {
-  QCODE_CLI_MAC_SIGN_IDENTITY: "Developer ID Application: Test (TEAM)",
+  Q3LAB_CLI_MAC_SIGN_IDENTITY: "Developer ID Application: Test (TEAM)",
   APPLE_API_KEY: "/tmp/AuthKey_TEST.p8",
   APPLE_API_KEY_ID: "TEST",
   APPLE_API_ISSUER: "issuer",
@@ -68,8 +68,8 @@ const makeContent = Effect.fn("test.makeContent")(function* () {
   const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-cli-notary-" });
   const contentDir = path.join(root, "content");
   yield* fs.makeDirectory(contentDir);
-  const executablePath = path.join(contentDir, "qcode");
-  yield* fs.writeFileString(executablePath, "qcode");
+  const executablePath = path.join(contentDir, "q3lab");
+  yield* fs.writeFileString(executablePath, "q3lab");
   return { root, contentDir, executablePath, submissionFile: path.join(root, "submission") };
 });
 
@@ -82,7 +82,7 @@ it.layer(NodeServices.layer)("build-cli-archive notarization", (it) => {
       const fs = yield* FileSystem.FileSystem;
       // Apple documents id and path for an unwaited submit; a pending status must not fail it.
       for (const submitted of [
-        '{"id":"new-id","message":"Successfully uploaded file","path":"qcode.zip"}',
+        '{"id":"new-id","message":"Successfully uploaded file","path":"q3lab.zip"}',
         '{"id":"new-id","status":"In Progress"}',
       ]) {
         const content = yield* makeContent();
@@ -170,7 +170,7 @@ it.layer(NodeServices.layer)("build-cli-archive notarization", (it) => {
         {
           name: "submission without credentials",
           wait: { exitCode: 0, stdout: '{"id":"sub","status":"Accepted"}' },
-          env: { QCODE_CLI_MAC_SIGN_IDENTITY: signedEnv.QCODE_CLI_MAC_SIGN_IDENTITY },
+          env: { Q3LAB_CLI_MAC_SIGN_IDENTITY: signedEnv.Q3LAB_CLI_MAC_SIGN_IDENTITY },
           error: "CliArchiveInputMissingError",
         },
         {

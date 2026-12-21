@@ -13,9 +13,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/Q Code.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Q3-lab.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/Q Code.app/Contents/Resources",
+  resourcesPath: "/Applications/Q3-lab.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -68,8 +68,8 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.qcode/dev");
-      assert.equal(production.stateDir, "/Users/alice/.qcode/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.q3lab/dev");
+      assert.equal(production.stateDir, "/Users/alice/.q3lab/userdata");
     }),
   );
 });

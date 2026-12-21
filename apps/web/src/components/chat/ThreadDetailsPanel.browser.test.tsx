@@ -18,7 +18,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
 const decodeIssueLink = Schema.decodeUnknownSync(ThreadIssueLink);
-const SCRATCH_ROOT = "/home/user/.qcode/scratch";
+const SCRATCH_ROOT = "/home/user/.q3lab/scratch";
 
 const state = vi.hoisted(() => ({
   workspaceRoot: "",
@@ -139,7 +139,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "qcode_session",
+        sessionCookieName: "q3lab_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -375,7 +375,7 @@ function Panel({
 }
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.qcode/worktrees/prev";
+  const worktreePath = "/work/repo/.q3lab/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",

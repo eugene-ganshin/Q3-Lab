@@ -23,10 +23,10 @@
   "ece7c59acc26a52f": "Résolution des deltas",
   "72ff7998c0bc5796": "Extraction des fichiers",
   "f999afca00c8768e": "Bloqué",
-  "47ccefec45028141": [["organization"], " gère les mises à jour de Q Code."],
-  "9d1485ce0e38de1b": [
+  "096520fde6e5a0c5": [["organization"], " gère les mises à jour de Q3-lab."],
+  "66db4bf7c6c92ff2": [
     ["organization"],
-    " gère les mises à jour de Q Code. Seules les versions stables peuvent être installées."
+    " gère les mises à jour de Q3-lab. Seules les versions stables peuvent être installées."
   ],
   "78f24f0bffc911e5": [["organization"], " limite les fils au mode Supervisé."],
   "3d01047596ba4f86": [
@@ -61,12 +61,12 @@
     ["organization"],
     " n’autorise pas les commandes de disposition des worktrees des projets."
   ],
-  "29a457336ff59625": [
+  "22688d1578dc29b9": [
     "Prépare le contexte pendant que l’agent travaille avec ",
     ["providers"],
     ". Pour ",
     ["openCode"],
-    ", les changements prennent effet au prochain démarrage du serveur par Q Code. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
+    ", les changements prennent effet au prochain démarrage du serveur par Q3-lab. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
   ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
@@ -75,7 +75,7 @@
   "173fdc5b4643db9d": "Non installé sur cette machine.",
   "844111bf06abda7b": "Nécessite l’accès au Trousseau pour lire ses cookies.",
   "5200d1e06ba2b6af": "Aucune clé de chiffrement dans votre Trousseau. Connectez-vous une fois à ce navigateur, puis réessayez.",
-  "c012b67d6f658622": "Accordez à Q Code l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
+  "49976a7d3cad9e5d": "Accordez à Q3-lab l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
   "0014fd338f658c7e": "Quittez d’abord le navigateur pour que sa base de cookies puisse être lue.",
   "a9c9b92f663fa340": "L’import depuis ce navigateur n’est pas possible sur cette plateforme.",
   "d8429a8868b599d8": "Impossible d’accéder au trousseau du système. Vérifiez que le trousseau de votre bureau est lancé et déverrouillé, puis réessayez.",
@@ -2740,23 +2740,23 @@
     ["host"],
     "."
   ],
-  "abddca9066b3487e": [
-    "Ce client nécessite un serveur plus récent. Mettez à jour Q Code sur ",
+  "baf796ca2acb31eb": [
+    "Ce client nécessite un serveur plus récent. Mettez à jour Q3-lab sur ",
     ["host"],
     " pour vous connecter."
   ],
   "061db4286660c980": "Cet appareil est hors ligne",
   "7ada273df5553bca": "Cet appareil charge encore sa connexion T3 Connect",
   "bc1e9f13486ec3a5": [["host"], " attend que quelqu’un approuve cet appareil"],
-  "d015b011977d275a": [["host"], " utilise une ancienne version de Q Code"],
+  "65b0aab924e449e6": [["host"], " utilise une ancienne version de Q3-lab"],
   "1264a8595d7f54c0": "L’horloge de cet appareil est décalée",
   "7f1fbbeca06af652": [["host"], " n’est pas associé à votre compte T3 Connect"],
   "a74cb03733de05dd": "T3 Connect a renvoyé une erreur",
   "9cb566bb725d2984": ["Le tunnel de ", ["host"], " est encore en cours de configuration"],
   "57dea97fc7fb406f": ["T3 Connect n’est pas activé sur ", ["host"]],
   "ec84381209552a7a": ["Le tunnel de ", ["host"], " est hors ligne"],
-  "8751e7ee35a3f1e5": ["Le tunnel fonctionne, mais Q Code sur ", ["host"], " n’a pas répondu"],
-  "abfb9912ae50853d": ["Q Code sur ", ["host"], " a envoyé une réponse inattendue"],
+  "1f22f12b2384f6a9": ["Le tunnel fonctionne, mais Q3-lab sur ", ["host"], " n’a pas répondu"],
+  "8fe34519840a4cca": ["Q3-lab sur ", ["host"], " a envoyé une réponse inattendue"],
   "1eaee247ae41504e": ["L’adresse du tunnel de ", ["host"], " n’a pas pu être résolue"],
   "e10f24b8aaffb6cc": ["La connexion sécurisée au tunnel de ", ["host"], " a échoué"],
   "89afd6fd3f7e1da0": ["Le tunnel de ", ["host"], " a refusé la connexion"],
@@ -2778,14 +2778,14 @@
     ["host"],
     ", ouvrez Paramètres > Partage et accès et approuvez cet appareil."
   ],
-  "32cc86d189d8bce5": [
-    "Ou exécutez `qcode auth connect-device approve ",
+  "7808e45766c60a5f": [
+    "Ou exécutez `q3lab auth connect-device approve ",
     ["code"],
     "` sur ",
     ["host"],
     "."
   ],
-  "3f5fc70e214c12f5": ["Mettez à jour Q Code sur ", ["host"], "."],
+  "8c237cceb778f30c": ["Mettez à jour Q3-lab sur ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Activez la date et l’heure automatiques sur cet appareil et sur ",
     ["host"],
@@ -2797,18 +2797,18 @@
     ["host"],
     ", ouvrez Paramètres > Partage et accès et activez T3 Connect."
   ],
-  "04c305dc7dbddfef": "Patientez une minute. Q Code réessaie tout seul.",
-  "48ed60d9336301ae": "Patientez quelques minutes. Q Code réessaie tout seul.",
+  "d20f774ca04fdd3d": "Patientez une minute. Q3-lab réessaie tout seul.",
+  "8b53e4cb11451606": "Patientez quelques minutes. Q3-lab réessaie tout seul.",
   "e3f82d69d5f4af68": "Si l’échec persiste, copiez les diagnostics et signalez-le.",
-  "401a23aef70bfec6": ["Vérifiez que ", ["host"], " est allumé et que Q Code y est lancé."],
+  "f21a77ecef9b5c89": ["Vérifiez que ", ["host"], " est allumé et que Q3-lab y est lancé."],
   "39eb7a38b5f05efa": [
     "Un VPN ou un nœud de sortie Tailscale sur ",
     ["host"],
     " peut bloquer le tunnel (port 7844). Désactivez-le ou autorisez le tunnel."
   ],
-  "f690f1e5da988460": ["Ouvrez ou redémarrez Q Code sur ", ["host"], "."],
+  "fa5d5d9fa3821118": ["Ouvrez ou redémarrez Q3-lab sur ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Vérifiez que ", ["host"], " est allumé et en ligne."],
-  "3606d19d81ddc394": "Redémarrez Q Code sur cet appareil.",
+  "1b9754fa47babc6d": "Redémarrez Q3-lab sur cet appareil.",
   "a06bdd94d9a766d7": [
     "Si l’échec persiste, retirez ",
     ["host"],
@@ -2826,11 +2826,11 @@
     ["host"],
     "."
   ],
-  "ad65336b5a5721ec": ["Vérifiez que Q Code est lancé sur ", ["host"], "."],
+  "63c862f1bae9ca74": ["Vérifiez que Q3-lab est lancé sur ", ["host"], "."],
   "908211dc25baaa25": "Réessayez. Si l’échec persiste, copiez les diagnostics.",
   "d794ec1b0592d85a": "Cet appareil",
   "febd60fc49e52e52": ["Tunnel de ", ["host"]],
-  "8646e2ba5ef774b9": ["Q Code sur ", ["host"]],
+  "2f8e5e87da2b798f": ["Q3-lab sur ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "Statut HTTP",
   "5097e97ca9105f0b": "Tentatives",
@@ -2848,8 +2848,8 @@
     ["connectionId"],
     " ne sont pas disponibles."
   ],
-  "073d41f6b4e6873d": [
-    "Cette adresse exécute désormais une autre installation de Q Code (",
+  "8c8dbd427868ac21": [
+    "Cette adresse exécute désormais une autre installation de Q3-lab (",
     ["actual"],
     ", et non ",
     ["expected"],
@@ -2876,7 +2876,7 @@
     ],
     ")."
   ],
-  "14a7cc7072ab71f1": ["Q Code sur ", ["host"], " était trop occupé pour répondre."],
+  "18262073cff3e3ab": ["Q3-lab sur ", ["host"], " était trop occupé pour répondre."],
   "8abbb805af80b2a5": "Les informations d’appairage ne sont pas valides.",
   "f0d1a3ad1f6a872f": [
     "Cette adresse mène à ",
@@ -2886,12 +2886,12 @@
   "9e0bfb0117e752dd": "L’URL de l’environnement n’est pas valide.",
   "78b74c9039fcde9a": "Seuls les environnements bearer enregistrés peuvent être modifiés.",
   "3aebd53b885b54da": "Les identifiants bearer enregistrés ne sont pas disponibles.",
-  "f68acb4d6f3fc6f3": [
-    "Mettez à jour Q Code sur ",
+  "64aba5cdcae43cea": [
+    "Mettez à jour Q3-lab sur ",
     ["host"],
     " manuellement ; il ne peut pas se mettre à jour seul."
   ],
-  "dae72fbe652c3599": [["host"], " n’est pas revenu sur une version compatible de Q Code."],
+  "dc0daff862f9f024": [["host"], " n’est pas revenu sur une version compatible de Q3-lab."],
   "967e098b5f1cd486": "Disponible",
   "7ca97056e5a14fad": "Hors ligne",
   "e5178e2feb17b236": "Connexion...",
@@ -3053,7 +3053,7 @@
   "95690dfe04bff138": ["Le relais a rencontré une erreur interne (", ["reason"], ")."],
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
-  "7e40eea5fe89726a": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez Q Code sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
+  "28fe34f5e5366650": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez Q3-lab sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
   "1860144bdea16f13": "Délai dépassé pour la liste des environnements du relais.",
@@ -3186,7 +3186,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "c7ba730f36f3c3f8": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "616942a291b44514": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
@@ -3442,8 +3442,8 @@
   "94e485621988ab44": ["Chemin : ", ["path"]],
   "ff56417bdb195448": ["Environnement : ", ["environment"]],
   "d4c2ae84e841347e": ["Cela retire ", ["count"], " entrées de projet regroupées."],
-  "78c03b78948d4186": "Ces fils et tous les fils archivés sont supprimés de Q Code. Les sessions du fournisseur sont conservées.",
-  "8788af0af2a80caf": "Tous les fils archivés sont supprimés de Q Code. Les sessions du fournisseur sont conservées.",
+  "7b1acff4df441234": "Ces fils et tous les fils archivés sont supprimés de Q3-lab. Les sessions du fournisseur sont conservées.",
+  "21c069ab7395baf9": "Tous les fils archivés sont supprimés de Q3-lab. Les sessions du fournisseur sont conservées.",
   "bebcd316dae945d9": "Cela retire uniquement les entrées de projet, pas les fichiers sur le disque.",
   "35dbd4fa0d95b57e": "Les autres entrées de ce projet regroupé ne sont pas affectées.",
   "0e54bead1984a4c7": "Cette action est irréversible.",
@@ -3453,20 +3453,20 @@
   "bc5b3e98befaf0e5": ["L’environnement ", ["environmentId"], " est hors ligne."],
   "a73d2c3ed489108b": ["L’environnement ", ["environmentId"], " est bloqué."],
   "c1600e511e771dce": ["L’environnement ", ["environmentId"], " n’est pas connecté."],
-  "057b657f52e69baf": [
-    "Impossible de confirmer que le serveur a redémarré sur qcode@",
+  "95c5e3e73b95e05d": [
+    "Impossible de confirmer que le serveur a redémarré sur q3lab@",
     ["version"],
     ". Reconnectez-vous pour vérifier le résultat de la mise à jour."
   ],
-  "67b578fa4657f925": [
-    "La mise à jour qcode@",
+  "7a099c583a51d9a3": [
+    "La mise à jour q3lab@",
     ["version"],
     " s’est arrêtée avant que le serveur n’accepte le redémarrage."
   ],
   "a21dc78925a16ea3": "L’app de bureau a repris sans installer la mise à jour préparée.",
-  "ec772baa7cdfb78b": ["La mise à jour qcode@", ["version"], " a été validée."],
-  "6ffb698aa8e7b2e7": ["La mise à jour qcode@", ["version"], " a été annulée."],
-  "c59b3c6599bab30d": ["La mise à jour qcode@", ["version"], " a échoué."],
+  "27333c0e972e22d0": ["La mise à jour q3lab@", ["version"], " a été validée."],
+  "aafbc9ed80746d7b": ["La mise à jour q3lab@", ["version"], " a été annulée."],
+  "343ae262638f16ac": ["La mise à jour q3lab@", ["version"], " a échoué."],
   "271334d88b8554f9": "Échec de la mise à jour du serveur.",
   "65a0c52354e19a48": [
     "Cette version ",
@@ -3508,7 +3508,7 @@
     "."
   ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
-  "ff6669551a091ca1": "Outils Q Code",
+  "f6ac915ff012b825": "Outils Q3-lab",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
   "7d58eea9b7b3617b": "Impossible de synchroniser les données de l’environnement.",
   "1f18ce565b54190e": [
@@ -3704,7 +3704,7 @@
   "86fd5e56fce46f08": "Hook configuré",
   "983f531acc51c3c2": "Pourquoi cette question ?",
   "2f74dfe54d8347e3": "L’accès complet ignore les approbations, mais une règle « ask » dans les paramètres de l’agent correspond à cette action ; il demande donc quand même. Supprimez ou restreignez cette règle pour ne plus voir ces demandes.",
-  "f1b885e6466f72f2": "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. Q Code ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez.",
+  "2451bf5b4fdd821b": "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. Q3-lab ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4500,7 +4500,7 @@
       }
     ]
   ],
-  "b6323a543a83f515": [
+  "3ff2151522e4b176": [
     [
       "status",
       "select",
@@ -4514,7 +4514,7 @@
       }
     ]
   ],
-  "28ac01f02761e3a5": [
+  "09d682968de0da9c": [
     [
       "status",
       "select",
@@ -4528,7 +4528,7 @@
       }
     ]
   ],
-  "c52f6aa66a355346": [
+  "81854f87acabc548": [
     [
       "status",
       "select",
@@ -4542,7 +4542,7 @@
       }
     ]
   ],
-  "46a236ca9757859f": [
+  "144c42bc4ae94118": [
     [
       "status",
       "select",
@@ -4556,7 +4556,7 @@
       }
     ]
   ],
-  "19dd8249ec71d4fe": [
+  "c8080956ab62e016": [
     [
       "status",
       "select",
@@ -4570,7 +4570,7 @@
       }
     ]
   ],
-  "fb83ea2edc4c7995": [
+  "9d4d7015a58f278e": [
     [
       "status",
       "select",
@@ -4612,7 +4612,7 @@
       }
     ]
   ],
-  "60f172100ad592dc": [
+  "fd1bf5cdec2d0420": [
     [
       "status",
       "select",
@@ -5270,7 +5270,7 @@
       }
     ]
   ],
-  "4bbf578a12e66fd9": [
+  "a831b537d93ab6f0": [
     [
       "status",
       "select",
@@ -5773,16 +5773,16 @@
   "b6696b946a92478c": [["name"], " (configuration, à la clôture)"],
   "28876a1af0f91aaf": [["name"], " (configuration)"],
   "88cabe9d3d76aa3c": [["name"], " (à la clôture)"],
-  "2df5a262681bb379": [
+  "5931d44aaeb8f092": [
     "Ce prompt dépasse ",
     ["maxLength"],
-    " caractères, Q Code ne l’a donc pas ouvert."
+    " caractères, Q3-lab ne l’a donc pas ouvert."
   ],
-  "0ab3aa0222e501f0": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. Q Code ne l’a pas ouvert.",
-  "8130c2f253703073": "Ce lien désigne une pull request que Q Code ne peut pas lire.",
+  "3fa71c096a2cb025": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. Q3-lab ne l’a pas ouvert.",
+  "64af232e151642c9": "Ce lien désigne une pull request que Q3-lab ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
-  "f2d570cdab540990": "Ce lien désigne un dépôt que Q Code ne peut pas lire.",
-  "ebad3aa769905ae7": [
+  "2f16777b8c908794": "Ce lien désigne un dépôt que Q3-lab ne peut pas lire.",
+  "bfb3cec1c550772e": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
     " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
@@ -5830,15 +5830,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "a38a713fb792b252": "Créer des fils T3",
-  "ac4a44154c8d3fbe": "Démarrer un fil T3",
-  "0f233933ec1a05c7": "Lister les fils T3",
-  "4976a266f1d470ff": "Lire un fil T3",
-  "23157b8d7104c898": "Envoyer vers un fil T3",
-  "034d73fc363a26f0": "Attendre un fil T3",
+  "d7aa0cb7754f8dc8": "Créer des fils T3",
+  "9352bbf192a7cec3": "Démarrer un fil T3",
+  "ff7a744080474117": "Lister les fils T3",
+  "d733be95397cb451": "Lire un fil T3",
+  "5e46f502e5630026": "Envoyer vers un fil T3",
+  "081d15788927661b": "Attendre un fil T3",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "cc8478148453d456": "Interrompre un fil T3",
+  "6bf6b89bcaf9ec11": "Interrompre un fil T3",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -5885,7 +5885,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "b4ec2a4eba7c0fc6": "Mettre à jour les métadonnées d’un fil T3",
+  "b7c1c89174231273": "Mettre à jour les métadonnées d’un fil T3",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -6268,7 +6268,7 @@
   "6d29eb163aa86dc7": ["Expire dans ", ["duration"]],
   "33097b99f6ffff3b": "Le fichier n’est pas disponible sur cet ordinateur.",
   "5e082ee6394012c0": "Impossible de faire glisser le fichier",
-  "9122e38c4e4482cd": "Versions incompatibles. Essayez d’aligner le client et le serveur sur la même version de Q Code.",
+  "c61ee513941594aa": "Versions incompatibles. Essayez d’aligner le client et le serveur sur la même version de Q3-lab.",
   "5a9071da109c45cb": "Ce fichier de thème n’est pas un JSON valide.",
   "891e0ec4c7b45484": "Thème VS Code",
   "a7bcc4ed3e4e3383": "Ce thème VS Code n’a pas de couleur « editor.background » ; impossible d’en dériver une palette.",
@@ -6343,8 +6343,8 @@
   "71ef516a6e88d519": "Impossible de charger la clé de preuve DPoP.",
   "3f9563182b529c14": "Impossible de signer la preuve DPoP.",
   "ff1dd4ea3170126c": "Impossible de vérifier la disponibilité du client relais.",
-  "36db243928e9083b": [
-    "Q Code ne peut pas installer automatiquement le client relais sur ",
+  "60830c56a9daeaf1": [
+    "Q3-lab ne peut pas installer automatiquement le client relais sur ",
     ["platform"],
     "-",
     ["arch"],
@@ -6669,7 +6669,7 @@
   "a3bf0c85c10be78d": "Les discussions annexes ne peuvent pas lancer de discussions annexes.",
   "809d0e3585ae77f9": "Les fils de sous-agents ne peuvent pas lancer de discussions annexes.",
   "2bf8fbd744403f7e": "Les discussions annexes ne sont pas encore prêtes. Réessayez dans un instant.",
-  "c281e904296a22f5": "Mettez à jour le serveur Q Code de cet environnement pour utiliser les discussions annexes.",
+  "d574976d8131a798": "Mettez à jour le serveur Q3-lab de cet environnement pour utiliser les discussions annexes.",
   "7ce4baaec52762dd": "Revenez à la fenêtre principale pour lancer une discussion annexe.",
   "04c97ae61f290b83": "Les discussions annexes sont disponibles après le premier message.",
   "48b6684ebd5e0190": "Disponible une fois le worktree du fil configuré.",
@@ -6736,7 +6736,7 @@
   "7ad1ff3a368cfe88": "Nouveau fil dans...",
   "571ffaa4bc0b1432": "Nouveau fil sans projet",
   "9a9813c9ac981d18": "Trier un ticket",
-  "f43c363fa9c3a8dd": "Un agent examine un problème de Q Code et vous aide à ouvrir un ticket",
+  "b67fdc0e3728eeab": "Un agent examine un problème de Q3-lab et vous aide à ouvrir un ticket",
   "f6386ab1adfc0f0a": "Rechercher dans le fil actuel",
   "0a11016604287688": "Rechercher dans la page du navigateur",
   "1e4799a24780496c": "Copier le lien du prompt",
@@ -6753,7 +6753,7 @@
   "5e80a98bcdfca4b7": "Ouvrir un dossier WSL",
   "62b66356b58cb841": "Ouvrir les pull requests",
   "6e63446be265174c": "Ouvrir les tickets",
-  "856ac166b2341367": "Utiliser Q Code dans une autre app (MCP)",
+  "f9db47125b8ed518": "Utiliser Q3-lab dans une autre app (MCP)",
   "c4a57796810f295b": "Ouvrir les workflows",
   "cb786d50180baabf": "Ouvrir l’utilisation",
   "43bf8f748f083289": "Activer la zone de travail suivante",
@@ -7067,7 +7067,7 @@
   "2c7dd1701c1e4878": "Le fournisseur a enregistré le contenu du fichier sans diff.",
   "7af7238975f15a8f": "Chargement du code...",
   "0b9f7b7a24d4faf3": ["Machine, ", ["label"]],
-  "179aa8915e34f5fc": "Environnement Q Code",
+  "235fd127591d5ccd": "Environnement Q3-lab",
   "6f06b922ea9c03e7": "Machine absente de cette app",
   "ad68fc61081a248e": "VM cloud",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7400,9 +7400,9 @@
   "809d74fd98dd8b0f": "Basculer sur une branche de fonctionnalité et continuer",
   "cfb1a85746fe42a4": "Ajout de l’étoile…",
   "567b7f461cf778d0": "Merci pour l’étoile !",
-  "1d6b67cb9d44c5bd": "Ça aide vraiment Q Code à grandir.",
+  "3df6f3370ed76337": "Ça aide vraiment Q3-lab à grandir.",
   "3c5be802ccc64b05": "Ouvrir GitHub",
-  "d431a5a7b2fd307b": "Vous aimez Q Code ?",
+  "b6af68fe6401d6c2": "Vous aimez Q3-lab ?",
   "99020a2649fd8ba8": "Donnez-nous une étoile sur GitHub pour nous le faire savoir !",
   "0bd1b8f50cb4b363": "Mettre une étoile sur GitHub",
   "a9c009ddc444e832": "Ignorer",
@@ -7410,7 +7410,7 @@
   "ae659281075cedc6": "Aucun ordinateur connecté",
   "3ad17519c118edf8": "Rallumez-le ou connectez un autre ordinateur.",
   "1fa714c0c7855545": "Vos agents tournent sur votre ordinateur.",
-  "475a013cb2f843b4": "Vos agents tournent sur votre ordinateur. Lancez d’abord Q Code dessus.",
+  "489eb945000c4156": "Vos agents tournent sur votre ordinateur. Lancez d’abord Q3-lab dessus.",
   "0e2f68b7c6915c72": "Ouvrir Environnements",
   "6b4bbecf3df324fa": "Réessayer la connexion",
   "83be7aade7ff6360": "Connecté",
@@ -7420,19 +7420,19 @@
   "bc8ab792af1d656f": "Exécutez sur votre ordinateur :",
   "0ba14e4e920cfa00": "Ou téléchargez l’app desktop",
   "0e79b7a6508a6286": "Puis",
-  "cb2f23b92d55eea7": [
+  "74549969456854e9": [
     "Ignorez l’installation si vous avez déjà ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode"
+      "c": "q3lab"
     },
     ". Si",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "qcode"
+      "c": "q3lab"
     },
     " est introuvable après l’installation, ajoutez à votre PATH le dossier indiqué par l’installateur."
   ],
@@ -7758,7 +7758,7 @@
   "d71dae2d1974f886": ["Appuyez à nouveau sur ", ["shortcut"], " pour quitter"],
   "95edd468c7119d8f": "Impossible de rouvrir la vue",
   "158a785cabe10dda": "Panneau de l’espace de travail",
-  "f177fb73b63126fe": "Les aperçus du navigateur ne sont disponibles que dans l’app desktop Q Code.",
+  "59f86fee71946559": "Les aperçus du navigateur ne sont disponibles que dans l’app desktop Q3-lab.",
   "0391227db64b87f9": "Les terminaux ne sont disponibles que depuis un fil de projet.",
   "102c7f0fb471514a": "Les fichiers ne sont disponibles que lorsqu’un projet est ouvert.",
   "f50dec606ae09c8d": "Le diff n’est disponible que pour les fils de serveur dans des dépôts Git.",
@@ -7870,36 +7870,36 @@
   "ec8df24926ead85a": ["Échec de la mise à jour de ", ["serverLabel"]],
   "29a18fcd5f9d57b0": [["serverLabel"], " mis à jour"],
   "4b827101f8a6eebf": ["App desktop relancée en version ", ["version"], "."],
-  "cace4e1698e4ee8f": ["Reconnecté sur qcode@", ["version"], "."],
+  "ffda897aa9d402ed": ["Reconnecté sur q3lab@", ["version"], "."],
   "90d7f42565532a9d": "L’API Presse-papiers n’est pas disponible pour copier la commande de mise à jour.",
   "a44c52a5872e5f6a": "Impossible de copier la commande de mise à jour dans le presse-papiers.",
   "d301890d58e8e79d": "L’API Presse-papiers n’est pas disponible pour copier la commande de relance.",
   "2bf4d5fc40e2f0fa": "Impossible de copier la commande de relance dans le presse-papiers.",
-  "b44d72ae3fdbf5aa": [
-    "Mettre à jour les apps desktop Q Code sur ",
+  "dcba97da5a539275": [
+    "Mettre à jour les apps desktop Q3-lab sur ",
     ["servers"],
     " ? Elles vont se fermer et se relancer sur ces machines."
   ],
   "4b615738deb70c94": "Tout mettre à jour",
   "fcd997c4fbc229c5": "Commande de mise à jour copiée",
   "8b21f11b7c0996f8": "Commande de relance copiée",
-  "00ce7929f4d25b67": [
+  "02195ed3e72a971c": [
     "Exécutez `",
     ["command"],
     "` sur ",
     ["serverLabel"],
-    ", puis redémarrez qcode avec vos options habituelles."
+    ", puis redémarrez q3lab avec vos options habituelles."
   ],
-  "94a162592eab4262": [
-    "Arrêtez qcode sur ",
+  "1e32608ba61009ab": [
+    "Arrêtez q3lab sur ",
     ["serverLabel"],
     ", puis relancez-le avec `",
     ["command"],
-    "` en utilisant la même sous-commande et les mêmes options. Cela ne met pas à jour une commande qcode installée."
+    "` en utilisant la même sous-commande et les mêmes options. Cela ne met pas à jour une commande q3lab installée."
   ],
   "bb3c0629dd10fa7b": "Impossible de copier la commande de mise à jour",
-  "f9d8699ca9be2694": [
-    "Mettre à jour l’app desktop Q Code qui fait tourner ",
+  "7a9444a1068e83b5": [
+    "Mettre à jour l’app desktop Q3-lab qui fait tourner ",
     ["serverLabel"],
     " ? Elle va se fermer et se relancer sur cette machine."
   ],
@@ -8587,9 +8587,9 @@
   "d8b012879dd4aea8": ["Image jointe, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Contexte indisponible, ", ["label"]],
   "37f1cbba3275d771": "Cette installation utilise la bonne architecture.",
-  "f7705f364420996a": "Ce Mac est équipé d’Apple Silicon, mais Q Code exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon.",
-  "b20e54632ed99537": "Ce Mac est équipé d’Apple Silicon, mais Q Code exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée.",
-  "6185b5fb14dc00ce": "Ce Mac est équipé d’Apple Silicon, mais Q Code exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon.",
+  "e614144226630342": "Ce Mac est équipé d’Apple Silicon, mais Q3-lab exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon.",
+  "cfb969d9bdc5485a": "Ce Mac est équipé d’Apple Silicon, mais Q3-lab exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée.",
+  "984a86639c15b367": "Ce Mac est équipé d’Apple Silicon, mais Q3-lab exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon.",
   "58403ab5a809153d": [
     "La mise à jour ",
     ["version"],
@@ -8618,12 +8618,12 @@
   "da7dbb06eb0521bc": "À jour",
   "1d45e88138b4a837": "Mise à jour prête à être téléchargée",
   "f44a122983fb1952": "Mise à jour prête à être installée",
-  "84003cd396498d2e": [
+  "75f2f2c3dbdaa051": [
     "Installer la mise à jour ",
     ["version"],
-    " et redémarrer Q Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
+    " et redémarrer Q3-lab ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
   ],
-  "d83dbb5421379a61": "Installer la mise à jour et redémarrer Q Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer.",
+  "6462be7ac2148764": "Installer la mise à jour et redémarrer Q3-lab ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer.",
   "592fa6b64e637926": "Les mises à jour automatiques ne sont pas disponibles dans cette version.",
   "21f3082feec7a4a3": "Mises à jour indisponibles",
   "785d723afe13e35d": "Rechercher des mises à jour",
@@ -8750,9 +8750,9 @@
     ["label"],
     ", une autre machine. Ajoutez-la plutôt comme environnement à part entière."
   ],
-  "d518b85c04fa764e": [
+  "37502d66e862a8a4": [
     ["label"],
-    " exécute Q Code ",
+    " exécute Q3-lab ",
     ["serverVersion"],
     ", mais cette app desktop est en ",
     ["appVersion"],
@@ -8933,7 +8933,7 @@
     ["error"],
     " Il apparaîtra dans la barre latérale une fois ce client synchronisé."
   ],
-  "937a24ad6b8bc0d7": "Q Code n’a pas pu ajouter le projet.",
+  "60fc5467d9e9e789": "Q3-lab n’a pas pu ajouter le projet.",
   "fb68ae7ea4686b5e": "Connectez l’environnement sélectionné et réessayez.",
   "12c17fc60b42a941": ["Connectez ", ["environment"], " et réessayez."],
   "03a98c96b3759e56": [["title"], " sur l’environnement actuel"],
@@ -8975,7 +8975,7 @@
     ["command"],
     " dans un terminal sur cette machine."
   ],
-  "52b4c593bab57e8b": "Q Code n’a pas pu ouvrir de nouveau fil.",
+  "bce35c2110c8ed00": "Q3-lab n’a pas pu ouvrir de nouveau fil.",
   "6e01e12de3f3f856": "Cette machine ne peut pas démarrer de fils sans projet.",
   "2154e532c4f5d9e7": "Lancement du tri…",
   "73a5d7d37a9886ae": "Actions sur le fil indisponibles",
@@ -9209,7 +9209,7 @@
     " pour modifier ses paramètres."
   ],
   "886648d451e3a22e": "L’aperçu est réservé à l’app desktop",
-  "9265dec86fb1605c": "Ouvrez Q Code dans l’app desktop pour utiliser l’aperçu intégré.",
+  "94fc1b67e58c70a8": "Ouvrez Q3-lab dans l’app desktop pour utiliser l’aperçu intégré.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9242,8 +9242,8 @@
   "1b97c33e42a717f1": "L’environnement du brouillon n’est pas disponible pour nettoyer la transcription.",
   "1db011556ef33d67": "La transcription d’origine a été ajoutée.",
   "6efe47ed9a984825": "Échec du nettoyage de la transcription",
-  "45c07f93aeea35e5": "La commande qcode n’est pas disponible.",
-  "cfc3a9bfef966a24": "Échec du chargement de l’état de la commande qcode.",
+  "f24ea888b3921344": "La commande q3lab n’est pas disponible.",
+  "2a3562e47eca1c43": "Échec du chargement de l’état de la commande q3lab.",
   "9b0bc9933df21dd0": "L’accès réseau de l’app desktop n’est pas disponible.",
   "cd762e21e23327b2": "Échec du chargement de l’état d’exposition du serveur desktop.",
   "fdc822182cb2f080": "Échec du chargement des points de terminaison desktop annoncés.",
@@ -9380,13 +9380,13 @@
   ],
   "c54cc9c75db9dc58": "N’approuvez qu’une connexion que vous venez de lancer.",
   "e9f4b93c4ec30453": "Code de connexion",
-  "3f432b4167c77129": [
-    "Obtenez-en un via Utiliser Q Code dans une autre app (MCP), Paramètres → Partage et accès, ou",
+  "973ec849f2c38961": [
+    "Obtenez-en un via Utiliser Q3-lab dans une autre app (MCP), Paramètres → Partage et accès, ou",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode auth pairing create"
+      "c": "q3lab auth pairing create"
     },
     " sur cette machine."
   ],
@@ -10149,16 +10149,16 @@
       "v": "v"
     }
   ],
-  "a0776b09934f0104": ["Désactiver ", ["server"], " pour les agents dans Q Code"],
+  "b14fd939770624e9": ["Désactiver ", ["server"], " pour les agents dans Q3-lab"],
   "247271111f0b1553": ["Se connecter à ", ["server"]],
   "44217ed844aab32e": ["Ne plus demander de se connecter à ", ["server"]],
   "7833bb766b06f6d4": "Ne plus demander",
   "34866ffe6c166212": "Désactiver",
   "f43fa890850a3e27": "Désactivé",
   "6e033e6754f40bdd": "Activer",
-  "34f9336f0d2d0bba": "Serveurs issus des propres configurations de vos agents. En ajouter un le copie dans Q Code sans modifier leurs fichiers.",
+  "9f004decf8205f0a": "Serveurs issus des propres configurations de vos agents. En ajouter un le copie dans Q3-lab sans modifier leurs fichiers.",
   "03266c0790a8be16": ["Connecté à ", ["server"]],
-  "e939dbfb336caf03": [["server"], " nécessite une connexion dans Q Code"],
+  "337d1ed5a92be278": [["server"], " nécessite une connexion dans Q3-lab"],
   "40444c5493b45927": "L'agent a besoin de cette connexion pour utiliser le serveur. Vous la terminerez dans votre navigateur.",
   "8aecbd38f1facf71": "Autorisez l’accès dans votre navigateur. Il ouvre ensuite une page qui peut ne pas se charger : copiez l’adresse de cette page et collez-la ici.",
   "2281dc87b05d4a4c": "Démarrage de la connexion…",
@@ -10463,13 +10463,13 @@
   "0a390286be34ef82": "Enregistrement",
   "aa48b4d278b7fae5": "Modification dans la zone de saisie",
   "49414ffb9aed57ab": "Retirer de la file d’attente",
-  "558d21b98f8203af": "Envoyé par Q Code",
+  "f7e8dc33b399405a": "Envoyé par Q3-lab",
   "ded43a280aed9f20": "Ouvrir le fil",
   "7635dd64bbbe10ec": "Ouvrir l’automatisation",
   "6f0e108a57a89d78": "Pull requests indisponibles",
-  "f37aa3f64d2731dd": "Mettez à jour le serveur Q Code de cet environnement pour parcourir les pull requests.",
+  "a8340a5437432f1e": "Mettez à jour le serveur Q3-lab de cet environnement pour parcourir les pull requests.",
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
-  "a8118f66732cf8ad": "Mettez à jour le serveur Q Code de cet environnement pour parcourir les tickets.",
+  "211cd861626a5832": "Mettez à jour le serveur Q3-lab de cet environnement pour parcourir les tickets.",
   "d11234c744676a1e": ["Afficher ", ["label"]],
   "fe7cbb7c366db384": "La clé complète apparaîtra dans le brouillon puis dans l’historique du chat si vous l’envoyez.",
   "993dcd04611f9571": "Enregistrer de façon sécurisée",
@@ -11206,7 +11206,7 @@
   "75cdbffdefbbae3a": "Mode Ultrafast activé",
   "79c3a186139f8c86": "Mode Fast activé",
   "a772b49a38a3db40": "Qu’est-ce qui n’a pas marché ?",
-  "cbd75805fee7e92d": "L’agent lit ici les journaux et le code source de Q Code, et demande avant d’appliquer un correctif ou de publier quoi que ce soit.",
+  "4b64a20dc189de0e": "L’agent lit ici les journaux et le code source de Q3-lab, et demande avant d’appliquer un correctif ou de publier quoi que ce soit.",
   "b29e1856c4aab31f": "Cette machine",
   "275a97b4af3c6482": "Copier la commande, pour un terminal",
   "e7588632064e0364": "Copié",
@@ -11771,7 +11771,7 @@
   "491887c4084c9d9a": "Impossible de déconnecter le serveur",
   "edf6969e56e3b571": "Échec de la déconnexion.",
   "bc57fdef2cf44507": ["Serveur ", ["environment"]],
-  "795ad15811258306": "serveur",
+  "b5f81555e4f1dfc5": "serveur",
   "d64269d2c1506700": "Masquer les fils de ce serveur. Réactivez-le dans Environnements.",
   "b06850d51cab5711": [["environment"], " attend d’approuver cet appareil"],
   "a6528cf818473317": [["environment"], " se reconnecte"],
@@ -11824,7 +11824,7 @@
   "5f22769ea6e0ca23": "Clients mobiles",
   "e3fdf96d0915cc82": "Appareils mobiles qui reçoivent les notifications de vos environnements.",
   "fe4e834cd36123fe": "Aucun client mobile",
-  "0f6b96a0af6017c4": "Installez Q Code sur votre téléphone et connectez-vous à T3 Connect pour recevoir les notifications push et les Activités en direct.",
+  "865422a561926d34": "Installez Q3-lab sur votre téléphone et connectez-vous à T3 Connect pour recevoir les notifications push et les Activités en direct.",
   "de111af2fe5653a6": "Impossible de charger les clients mobiles",
   "789f6d23627d33da": "Paramètres T3 Connect",
   "095fd3460c161958": "Il ne figure plus sur votre compte T3 Connect.",
@@ -11977,7 +11977,7 @@
   "c246e33dafd359cc": "Ajouter",
   "6e9c8c936d00accd": "Demande d’autorisation",
   "574d77de110f6229": "Ce lien de connexion est incomplet",
-  "582f04c64a9764a3": "Il manque la demande d’autorisation dans le lien. Relancez `qcode connect` dans votre terminal et ouvrez l’URL qui vient d’être affichée.",
+  "4afb731fed3ea086": "Il manque la demande d’autorisation dans le lien. Relancez `q3lab connect` dans votre terminal et ouvrez l’URL qui vient d’être affichée.",
   "07f8d431b51259fc": "Autorisation dans le navigateur",
   "4875506ed308b0d1": "Connexion de votre terminal",
   "1bde34f41322fad2": "Redirection pour autoriser T3 Connect pour votre CLI…",
@@ -12007,14 +12007,14 @@
   "cc1b93a186ef9ecd": "Validation de l’exécutable",
   "3d8d39f959fa89d0": "Activation de l’installation",
   "3b60fb128c3c1e17": "Installer le client relais ?",
-  "2b404408007af48a": "Q Code prépare cet environnement pour un accès sécurisé via T3 Connect.",
-  "b1fa6abe5acfa808": "Q Code a besoin du client relais pour rendre cet environnement disponible via T3 Connect.",
+  "724958cd69d5b496": "Q3-lab prépare cet environnement pour un accès sécurisé via T3 Connect.",
+  "9c0e573e3a1ffd7c": "Q3-lab a besoin du client relais pour rendre cet environnement disponible via T3 Connect.",
   "6ea64dac7a097177": [["step"], " sur ", ["total"]],
   "8ad71d41ce8a808e": "Progression de l’installation du client relais",
-  "7a44b5409a3e724d": "Gardez Q Code ouvert pendant l’installation du client relais.",
+  "48f5b6b707c9241a": "Gardez Q3-lab ouvert pendant l’installation du client relais.",
   "0932e0330e2f409d": "Client relais géré",
-  "51adb9560bd4df18": [
-    "Q Code va télécharger et installer la version",
+  "86f08cd3ec7b22c6": [
+    "Q3-lab va télécharger et installer la version",
     " ",
     {
       "i": 1,
@@ -12066,7 +12066,7 @@
   "be40f211fbbc30c2": "Échec de la demande de vérification SSH.",
   "525b4957642458df": "Cette demande de vérification SSH a expiré. Essayez de vous reconnecter.",
   "f76ea65218a25f9f": "Vérification SSH requise",
-  "f22a3b8c694cc0ba": [
+  "0332c0ddc62c35f1": [
     "Saisissez le mot de passe ou le code de vérification demandé par",
     " ",
     {
@@ -12077,7 +12077,7 @@
         "v": "v"
       }
     },
-    ". Q Code transmet votre réponse au processus SSH local et la garde en mémoire pour la réutiliser avec cet hôte. Q Code ne l’écrit pas sur le disque."
+    ". Q3-lab transmet votre réponse au processus SSH local et la garde en mémoire pour la réutiliser avec cet hôte. Q3-lab ne l’écrit pas sur le disque."
   ],
   "1c26f62937f27d39": "Des clés SSH peuvent remplacer un mot de passe, mais votre serveur peut toujours exiger un code de vérification.",
   "542ef10ed251b050": "Délai dépassé pour la commande de pliage.",
@@ -13014,7 +13014,7 @@
     ". Chaque app nécessite toujours votre approbation."
   ],
   "0433d09e488ada99": ["Connectez-vous d’abord à ", ["environment"], "."],
-  "bfa60054a82f335a": ["Mettez à jour Q Code sur ", ["environment"]],
+  "d7d4ad075adf1179": ["Mettez à jour Q3-lab sur ", ["environment"]],
   "77270e69fabec88c": [
     "Cet appareil a besoin de l’autorisation Voir le relais sur ",
     ["environment"],
@@ -13056,8 +13056,8 @@
   "9ec433045537acfc": "Vérifier à nouveau",
   "88f60e3d23ebcdd8": "Vérification de T3 Connect…",
   "5492129175e04f8d": "Votre compte T3 Connect n’a plus de tunnels.",
-  "28a7172a8e30d93c": [
-    "Redémarrez Q Code sur ",
+  "af0cb551b460ba50": [
+    "Redémarrez Q3-lab sur ",
     {
       "i": 1,
       "v": "v"
@@ -13151,7 +13151,7 @@
   "4c55f95d7bf70897": "Impossible de lire les paramètres",
   "a88b5d1676f9a308": "Connexion en cours",
   "a57764994115b134": "Impossible de charger vos paramètres enregistrés.",
-  "e56263de87d6b693": "Q Code n’a pas pu confirmer cet espace de travail.",
+  "9eb8649658411155": "Q3-lab n’a pas pu confirmer cet espace de travail.",
   "cc423ba542c74378": "Recharger",
   "148cf2b3cf1dc68a": "L’API du presse-papiers est indisponible lors de la copie du code de connexion.",
   "462408c0af7ee994": "Impossible de copier le code de connexion dans le presse-papiers.",
@@ -13305,7 +13305,7 @@
   ],
   "7f07dbeb56cf7789": ["Impossible de vérifier à nouveau les projets. ", ["error"]],
   "37594e7aadec2c39": "Téléphone",
-  "060b3526061a35f4": "App Q Code pour iPhone et Android",
+  "13b38e668b181fb2": "App Q3-lab pour iPhone et Android",
   "d555ef79e7e50037": "Vérifier T3 Connect",
   "13cf23e550bff7c3": "T3 Connect est activé, mais l’app ne parvient pas à joindre cet ordinateur.",
   "2a87380f9cfca8b4": "Connecté. Partagez cet ordinateur pour que l’app puisse le joindre.",
@@ -13355,8 +13355,8 @@
   ],
   "e91952ce5869d80c": "maintenant",
   "216ab7514aea1d61": "Commencer sans agent",
-  "1b5e1b2bbcea9249": [
-    "Q Code collecte des données d’utilisation du produit pseudonymisées pour améliorer l’app. Pour vous désinscrire, consultez la",
+  "0f70333953cf5ab5": [
+    "Q3-lab collecte des données d’utilisation du produit pseudonymisées pour améliorer l’app. Pour vous désinscrire, consultez la",
     " ",
     {
       "t": "a",
@@ -13389,8 +13389,8 @@
   "41c978af6006ea19": "Plus d’agents dans l’ACP Registry",
   "2e2db5059c528f47": "Parcourir",
   "53d6f3510e1d2505": "Importez vos projets",
-  "2adacc0cd15839d1": [
-    "Q Code peut lire votre historique de sessions ",
+  "eff4c4ce7ccd36d1": [
+    "Q3-lab peut lire votre historique de sessions ",
     {
       "i": 1,
       "v": "v"
@@ -13414,7 +13414,7 @@
       "v": "v"
     }
   ],
-  "d174cae053ad06d3": "Utilisez Q Code sur votre téléphone",
+  "c53a62396c4a2013": "Utilisez Q3-lab sur votre téléphone",
   "37c66042ce1906da": "Scannez avec votre téléphone pour obtenir l’app.",
   "1b4364ef89b07f35": "Impossible de vérifier T3 Connect.",
   "7b10d40dd15938e5": "Votre téléphone peut joindre cet ordinateur. Connectez-vous à l’app avec le même compte.",
@@ -13436,7 +13436,7 @@
     "dans ce terminal."
   ],
   "9d9b9624c7bd95df": "Autres dossiers",
-  "ac03064c7b9f50e7": [
+  "3190b6bfae3f9da6": [
     "Ajouté à ",
     {
       "i": 1,
@@ -13447,16 +13447,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "qcode"
+      "c": "q3lab"
     },
     "."
   ],
-  "b815de8341c9e3dc": [
+  "528574bf3ea10c12": [
     "Utilisez ",
     {
       "t": "code",
       "i": 1,
-      "c": "qcode"
+      "c": "q3lab"
     },
     " depuis n’importe quel terminal. Ajoute une ligne à",
     " ",
@@ -13518,7 +13518,7 @@
   ],
   "ea8745cfdf25286d": "Effacer les cookies",
   "2f7b5572591cd41e": "Vider le cache",
-  "b94f647ce78573a9": "L’aperçu n’est disponible que dans l’app desktop Q Code.",
+  "7ddba3ea8f8bf63e": "L’aperçu n’est disponible que dans l’app desktop Q3-lab.",
   "4c3c081c81a78125": "Appairez à nouveau ce client avec l’accès à l’aperçu pour contrôler les aperçus du navigateur.",
   "62b5ae473fdf126c": ["Retirer ", ["url"], " de l’historique"],
   "88520f583bd9918c": "Masquer les détails",
@@ -13587,7 +13587,7 @@
   "b0a1af4e89b4e8f3": "Impossible de capturer l’élément sélectionné",
   "41ac21fdaa637d6d": "L’annotation a été conservée sans la capture d’écran.",
   "9549a160004549ab": "La page ne s’est pas chargée. La sélection est indisponible tant que la page n’est pas affichée",
-  "8421abd734b68944": "Cet onglet est ouvert dans l’app desktop Q Code.",
+  "f47c52694849329d": "Cet onglet est ouvert dans l’app desktop Q3-lab.",
   "f106196e1bc1a00a": "Impossible de détacher l’aperçu",
   "0e3e43dd1a4b9723": "Aperçu flottant du navigateur",
   "8e68e7854bab1b9f": "Fermer l’aperçu détaché",
@@ -13618,23 +13618,23 @@
   "38227f5b6b4c543f": "Ouvrir ce prompt",
   "167cf684e9d85641": "Il s’ouvre en brouillon. Rien ne s’exécute tant que vous n’appuyez pas sur Envoyer.",
   "7c0f0bd5e505a698": "Ouvrir ce fil",
-  "815d4467925ee16c": "Il s’ouvre dans Q Code si vous êtes connecté à la machine sur laquelle il tourne.",
+  "f36db0ae0b94b8e1": "Il s’ouvre dans Q3-lab si vous êtes connecté à la machine sur laquelle il tourne.",
   "cbc73ea0c2e9b6cb": "Ouvre l’un de vos fils.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Dépôt ", ["repository"]],
   "cd186c9e57ca07aa": ["Modèle ", ["model"]],
-  "ddea013bbe4e7bfe": [
+  "5eed6037b8ec129d": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Q Code a supprimé ",
+          "Q3-lab a supprimé ",
           ["count"],
           " caractère caché. Lisez le prompt avant de l’envoyer."
         ],
         "other": [
-          "Q Code a supprimé ",
+          "Q3-lab a supprimé ",
           ["count"],
           " caractères cachés. Lisez le prompt avant de l’envoyer."
         ]
@@ -13645,7 +13645,7 @@
   "60abb7032bfcfda5": "Ouvrir dans l’app desktop",
   "74da45ffb53c3ab1": "Ce prompt contenait des caractères cachés, il est peut-être malveillant",
   "2053d7c11214c657": "Continuer ici",
-  "2414a12c865bc60c": "Obtenir Q Code",
+  "b5f11fb57d9d8e84": "Obtenir Q3-lab",
   "d2e48075c05360e5": "Mémoriser mon choix",
   "f3498c9e655a4498": [
     "Le lien demandait ",
@@ -13660,7 +13660,7 @@
     " ne propose pas ici ; son modèle par défaut est donc utilisé."
   ],
   "4b20f4873b1cf837": "Aucune de vos machines ne peut démarrer de fil sans projet pour le moment.",
-  "143644192852a43b": "Cette machine ne peut pas cloner depuis un lien. Mettez-y Q Code à jour, ou clonez le dépôt depuis la palette de commandes.",
+  "674b571f149f91c9": "Cette machine ne peut pas cloner depuis un lien. Mettez-y Q3-lab à jour, ou clonez le dépôt depuis la palette de commandes.",
   "d15324f768b3e25e": "Le clonage a démarré, mais son projet n’est pas apparu.",
   "59be9c259fa76f57": ["Clonage de ", ["repository"]],
   "1fe57bd1a1dcff23": "Ouvrez à nouveau ce lien une fois le clonage terminé.",
@@ -15350,7 +15350,7 @@
   "a29603c0eaad2794": "Rechercher des pull requests, ou label:bug",
   "15ee8bc75c1646fe": "Sélectionnez d’abord une pull request",
   "73b5306b70c02abc": "Chargement des pull requests…",
-  "d2cc10a884d99713": "Mettez à jour vos serveurs Q Code pour parcourir les pull requests.",
+  "5909adec1397827b": "Mettez à jour vos serveurs Q3-lab pour parcourir les pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Affichage des dernières pull requests chargées."],
   "0dbb6316a2cd3f42": "Mise à jour des pull requests",
   "46980a32845968e2": "Chargement d’autres éléments",
@@ -15779,7 +15779,7 @@
   "20f3cb39c1f669d7": "Impossible de désactiver le fournisseur ACP",
   "47d6ece51d3ebbb2": "Impossible de se déconnecter de l’agent ACP",
   "d625821545e3ae43": "Sessions natives",
-  "f5aceeac5c0ce30b": "Reprenez les conversations gérées par l’agent sous forme de fils T3.",
+  "816e7cece91ba1ff": "Reprenez les conversations gérées par l’agent sous forme de fils T3.",
   "e516960215bf709e": "Ajoutez un projet avant d’importer des sessions.",
   "8b3cdd5bc557db66": "Déconnexion",
   "5271f62a8c9e39ef": "Se déconnecter",
@@ -15828,10 +15828,10 @@
   "5cfe84c84ebab779": ["Se connecter à ", ["environment"]],
   "92d06a062c5b5236": "Ajouter un environnement",
   "57523972fdd8efe5": "Appairez à nouveau cette machine via une autre adresse, comme son nom Tailscale. Elle rejoint les routes existantes au lieu d’ajouter une deuxième machine.",
-  "0b392d195802a574": [
+  "ec71d32270f7588f": [
     "Créez un code d’appairage sur ",
     ["environment"],
-    ", dans ses Paramètres → Partage et accès ou avec `qcode auth pairing create`, puis saisissez-le ici."
+    ", dans ses Paramètres → Partage et accès ou avec `q3lab auth pairing create`, puis saisissez-le ici."
   ],
   "b8202934a70c3f04": "Appairez un autre environnement à ce client.",
   "6376c778fad07067": "Saisissez un hôte de backend et un code d’appairage.",
@@ -16167,8 +16167,8 @@
   "cd5e05a529847cb4": "Impossible d’ouvrir les Réglages Système. Réessayez Autoriser.",
   "47fc369e9a4a7dd4": "Accès complet au disque",
   "a7d90441942c4c42": ["Lire les cookies de ", ["browser"], " pour cet import."],
-  "0fcd560263b89f26": "L’accès est toujours requis. Quittez et rouvrez Q Code si vous venez de l’autoriser, puis relancez l’import.",
-  "b92a156fb6066d3e": "Si l’accès ne se met pas à jour après l’avoir autorisé, quittez et rouvrez Q Code, puis relancez l’import.",
+  "c7c1856fcd29b742": "L’accès est toujours requis. Quittez et rouvrez Q3-lab si vous venez de l’autoriser, puis relancez l’import.",
+  "35586f18eb2703de": "Si l’accès ne se met pas à jour après l’avoir autorisé, quittez et rouvrez Q3-lab, puis relancez l’import.",
   "e4955b221bd7c8ed": "Vous avez atteint la limite de profils. Choisissez un profil existant dans lequel importer.",
   "85ad4f28189b521f": "Depuis",
   "d61bde17529b8cf1": "Vers",
@@ -16245,20 +16245,20 @@
     " est ouvert, ses cookies ne peuvent donc pas encore être lus. Quittez-le, puis continuez."
   ],
   "33e46d95a6e43975": "Je l’ai quitté",
-  "28cc717465a0abf7": [
-    "Autoriser Q Code à lire les cookies de ",
+  "a01d71ebd3f1a0c3": [
+    "Autoriser Q3-lab à lire les cookies de ",
     {
       "i": 1,
       "v": "v"
     }
   ],
-  "b5f60dd372d6723f": [
+  "aac65519305ca94a": [
     "Pour importer les cookies de ",
     {
       "i": 1,
       "v": "v"
     },
-    ", Q Code a besoin de l’accès complet au disque. Activez-le dans les Réglages Système, puis revenez terminer l’import. Vous pourrez le révoquer une fois l’import terminé."
+    ", Q3-lab a besoin de l’accès complet au disque. Activez-le dans les Réglages Système, puis revenez terminer l’import. Vous pourrez le révoquer une fois l’import terminé."
   ],
   "defcbc970d66a405": [
     "Importer depuis ",
@@ -16313,7 +16313,7 @@
   "23c1cb8450787fa4": "Préparation des modifications…",
   "e5303c69b96c06dc": "Vérifier les modifications",
   "c2ab637b0bf64772": "Connexion à votre bureau…",
-  "6609e2599069e259": "Redémarrez Q Code pour terminer la connexion de votre raccourci.",
+  "9ac383c431c7837b": "Redémarrez Q3-lab pour terminer la connexion de votre raccourci.",
   "85474a0da7454f91": "Utilisez le fichier de paramètres des raccourcis de votre bureau. Un --config personnalisé ou NIRI_CONFIG peut changer son emplacement.",
   "b62fb1454a000d47": "Utilisez le fichier de paramètres des raccourcis de votre bureau. Sous Omarchy, utilisez votre propre fichier de raccourcis, pas celui par défaut.",
   "1fea9b88e86bfcea": ["Sauvegarde : ", ["path"]],
@@ -16327,10 +16327,10 @@
   "256a718904049152": "Raccourci",
   "8e69f303e7e62311": "Appuyez sur votre raccourci. Esc pour annuler.",
   "8ab8ef3dc5c9ccbe": "Seules ces modifications seront enregistrées. Nous conserverons une sauvegarde.",
-  "1ee067321652c4dc": "Autorisez Q Code à lire les paramètres de votre bureau. Vous vérifierez ici toute modification avant de l’enregistrer.",
+  "6c194c54681dce12": "Autorisez Q3-lab à lire les paramètres de votre bureau. Vous vérifierez ici toute modification avant de l’enregistrer.",
   "0f3ce8b38a3b806f": "Dépannage",
   "b472a7b2482b54bf": "Fichier de paramètres",
-  "7a0313af17dafb38": "Q Code lit aussi tous les fichiers inclus par ce fichier.",
+  "454dadc69f3d0bdb": "Q3-lab lit aussi tous les fichiers inclus par ce fichier.",
   "527020f2ae8b43af": [
     "Lié à ",
     {
@@ -16343,8 +16343,8 @@
   "e1fcc4b74faaae02": "Supprimer le raccourci…",
   "efa55bbb1d3aa45e": "Vérifier les modifications",
   "3e02b74615e20d82": "Configuration manuelle",
-  "fd53ac453aa9d3ba": [
-    "Désactivez la capture dans Q Code pour l’arrêter. Supprimez le raccourci de ",
+  "84d79ece68b14d65": [
+    "Désactivez la capture dans Q3-lab pour l’arrêter. Supprimez le raccourci de ",
     {
       "i": 1,
       "v": "v"
@@ -16360,7 +16360,7 @@
   "647aa17e2ff223b1": "Supprimer la connexion",
   "182883a609f139c2": "Continuer avec ChatGPT",
   "6b9b6ebc5d641bc1": "Votre forfait ChatGPT est connecté",
-  "b8fbadcd20a832b1": "L’utilisation éligible dans Q Code passe par votre forfait ChatGPT. Gérez votre utilisation partagée et vos paramètres de crédits dans ChatGPT.",
+  "43ae67b3665f6f20": "L’utilisation éligible dans Q3-lab passe par votre forfait ChatGPT. Gérez votre utilisation partagée et vos paramètres de crédits dans ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16372,16 +16372,16 @@
       "v": "v"
     }
   ],
-  "4db53d628376aa81": "Impossible d’installer qcode",
-  "6825a6329210ff6b": "Impossible de supprimer qcode",
-  "14bb969be7aefeb0": "Impossible d’ajouter qcode au PATH",
-  "8d9ad0f316d08790": [
-    "Un autre qcode situé à ",
+  "b7c829ad7ed4d049": "Impossible d’installer q3lab",
+  "dbc8f2bc64b47b83": "Impossible de supprimer q3lab",
+  "469962c547ce4300": "Impossible d’ajouter q3lab au PATH",
+  "9449a817cf260177": [
+    "Un autre q3lab situé à ",
     ["path"],
-    " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de Q Code."
+    " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de Q3-lab."
   ],
-  "173809a7709e1338": [
-    "Exécutez la CLI de Q Code sous le nom `qcode` depuis n’importe quel terminal dans WSL (",
+  "d7439ac8c7880410": [
+    "Exécutez la CLI de Q3-lab sous le nom `q3lab` depuis n’importe quel terminal dans WSL (",
     ["distro"],
     ")."
   ],
@@ -16392,14 +16392,14 @@
     ["path"],
     ". Ouvrez un nouveau terminal WSL pour l’utiliser."
   ],
-  "0bbc2410c1501fed": [
+  "597953233b9884fd": [
     "Installé dans WSL (",
     ["distro"],
     ") dans ",
     ["path"],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `qcode`."
+    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `q3lab`."
   ],
-  "33c7a9de7aa00670": "Exécutez la CLI de Q Code sous le nom `qcode` depuis n’importe quel terminal.",
+  "7fc53d8f8376aacc": "Exécutez la CLI de Q3-lab sous le nom `q3lab` depuis n’importe quel terminal.",
   "497204e7b2dfae2d": ["Installé dans ", ["path"], ". Ouvrez un nouveau terminal pour l’utiliser."],
   "08a21c563e58a6e1": [
     "Installé dans ",
@@ -16409,10 +16409,10 @@
     ". Ouvrez un nouveau terminal pour l’utiliser."
   ],
   "0f4950bf5da43e32": ["Installé dans ", ["path"], ", qui n’est pas encore dans votre PATH."],
-  "ad5602f46d116dfd": [
+  "bcfe890d69c9fb29": [
     "Installé dans ",
     ["path"],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `qcode`."
+    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `q3lab`."
   ],
   "9fcba6ab75be131d": "Supprimer",
   "5a7141d30e272792": "Installer",
@@ -16508,10 +16508,10 @@
   "73e395d4cb08ad28": "Installation de Codex.",
   "2d911c334e9f2a0d": "Vérification de Codex.",
   "cbbe7293960a5d6f": ["Utilise votre Codex installé · v", ["version"], "."],
-  "7dd07f4b6f1f7dd4": ["Géré par Q Code · v", ["version"], "."],
+  "4ebf952f7c0be94f": ["Géré par Q3-lab · v", ["version"], "."],
   "ce84e0c74d921247": "Utilise votre Codex installé.",
-  "ade45a97e6c3df2e": "Géré par Q Code.",
-  "2ab7508dd9095b5a": "Q Code télécharge et gère Codex pour vous.",
+  "cddbb81589a44be6": "Géré par Q3-lab.",
+  "2c0de47c4c46049b": "Q3-lab télécharge et gère Codex pour vous.",
   "66f98835467ce801": "Finalisation de la connexion...",
   "222f13f4adfb81ed": ["Continuez en tant que ", ["email"], " sur OpenAI."],
   "ba40572040ee5f0f": "Terminez la connexion dans votre navigateur.",
@@ -16532,7 +16532,7 @@
   "06356117a40f80ea": "Reconnecter le compte",
   "564d9e9e3de4ea8d": "Impossible de lire l’état de la configuration de Codex. Reconnectez-vous et réessayez.",
   "9a12ec418f919ea5": "Chemin du binaire",
-  "8e4a45838b0f2b17": "Sélectionné par Q Code.",
+  "9dca4dd4d273a472": "Sélectionné par Q3-lab.",
   "5154ad8f04662671": "Chemin du binaire Codex",
   "3dade534f028d632": "Impossible de lire le chemin du runtime",
   "9fe8ab688d5a67b8": "Chemin CODEX_HOME",
@@ -16554,11 +16554,11 @@
     },
     "."
   ],
-  "021238cc5bbc91af": "Si la connexion ne revient pas à Q Code, collez l’URL de la dernière page localhost.",
+  "450c2c0928dedc82": "Si la connexion ne revient pas à Q3-lab, collez l’URL de la dernière page localhost.",
   "90f46dbf8782cfde": "Se connecter",
   "2c2103f711ffceb5": "Essayer la connexion dans votre navigateur",
   "f2400365e53495c3": "Autres moyens de connexion",
-  "d491df3464af5979": "Utilisez Q Code desktop pour un retour automatique",
+  "200f21d869384f05": "Utilisez Q3-lab desktop pour un retour automatique",
   "ee07cdc25d1562d0": "Mettre à jour Codex",
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
@@ -16699,7 +16699,7 @@
   "4b3ae2362abf9fda": "Backend WSL",
   "40054beb65cb31c5": "(par défaut)",
   "d239ed7c6e542da6": "WSL uniquement",
-  "7835811d904931b5": "Exécuter uniquement le backend WSL. Q Code redémarre quand ce paramètre change.",
+  "b7bea84b0c47d084": "Exécuter uniquement le backend WSL. Q3-lab redémarre quand ce paramètre change.",
   "ba3bf51fa2a6ae22": "Exécuter uniquement WSL",
   "6a8d63ab52d247dd": "Utiliser Tailscale Serve pour exposer ce backend via une URL HTTPS MagicDNS.",
   "98d6a6eacdf5ff2b": "Activer Tailscale HTTPS",
@@ -16726,8 +16726,8 @@
   "a353886ba6693ab7": "Clients autorisés",
   "320abbac2c297ca3": "Activer l’accès réseau ?",
   "e3f8e8aa11137a18": "Désactiver l’accès réseau ?",
-  "87cc090c392811bf": "Permettez à vos autres appareils de se connecter à Q Code via le réseau. Appairez des appareils pour leur donner accès. Q Code va redémarrer.",
-  "bdc85d72a4bb0a9b": "Les appareils connectés via votre réseau local seront déconnectés. Les tunnels existants, comme T3 Connect ou Tailscale HTTPS, continuent de fonctionner. Q Code va redémarrer.",
+  "cb885ad02030ead7": "Permettez à vos autres appareils de se connecter à Q3-lab via le réseau. Appairez des appareils pour leur donner accès. Q3-lab va redémarrer.",
+  "6eaf885dd35155cf": "Les appareils connectés via votre réseau local seront déconnectés. Les tunnels existants, comme T3 Connect ou Tailscale HTTPS, continuent de fonctionner. Q3-lab va redémarrer.",
   "cbe80eca0e698d0a": "Redémarrer et activer",
   "2628614d596fcd69": "Redémarrer et désactiver",
   "a2d5eb6f5a1d67ea": "Désactiver WSL et revenir à Windows ?",
@@ -16736,12 +16736,12 @@
   "25514bc3306419ab": "Démarrer le backend WSL",
   "05274816cd0b8669": "Exécuter uniquement le backend WSL ?",
   "c3e67c8230a47a12": "Réactiver le backend Windows ?",
-  "2240a02a87e1fabd": "Q Code va redémarrer sur le backend Windows. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution et redeviennent disponibles quand vous réactivez WSL.",
-  "7b0ebb0bfc760d08": "Le backend WSL va s’arrêter. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution, mais ils seront indisponibles dans Q Code jusqu’à ce que vous réactiviez WSL.",
-  "abac4bd3c57f8b8f": "Q Code va redémarrer le backend WSL sur la nouvelle distribution. Les sessions encore en cours sur la distribution actuelle seront interrompues.",
+  "154a0a04d4b323a0": "Q3-lab va redémarrer sur le backend Windows. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution et redeviennent disponibles quand vous réactivez WSL.",
+  "dc6e75039040f17c": "Le backend WSL va s’arrêter. Les fils et projets ouverts dans WSL restent en sécurité dans la distribution, mais ils seront indisponibles dans Q3-lab jusqu’à ce que vous réactiviez WSL.",
+  "b3ceebe682103f6e": "Q3-lab va redémarrer le backend WSL sur la nouvelle distribution. Les sessions encore en cours sur la distribution actuelle seront interrompues.",
   "bf5ef5a44a36a059": "Exécuter le backend WSL en parallèle du backend Windows, ou arrêter le backend Windows et utiliser uniquement WSL ? Vous pourrez changer cela plus tard dans les Paramètres.",
-  "9e726b809310a0f3": "Q Code va redémarrer et lancer uniquement le backend WSL. Vos projets côté Windows ne seront pas accessibles tant que vous n’aurez pas désactivé cette option.",
-  "d5b91733c8b7a5b5": "Q Code va redémarrer et relancer le backend Windows en parallèle de WSL.",
+  "3192ebf0874e0991": "Q3-lab va redémarrer et lancer uniquement le backend WSL. Vos projets côté Windows ne seront pas accessibles tant que vous n’aurez pas désactivé cette option.",
+  "bb978975365e33d5": "Q3-lab va redémarrer et relancer le backend Windows en parallèle de WSL.",
   "033c5775e5fb5b00": "Utiliser uniquement WSL",
   "c920939b5c6dd8af": "Exécuter les deux backends",
   "81c78109f4ae0e38": "Passer à Windows",
@@ -16771,10 +16771,10 @@
   "5efa21c55ba2ac54": "Cette connexion peut créer des liens d’accès, mais ne peut pas voir les clients autorisés.",
   "40335d08877bc746": "Application…",
   "84fc63fcbcce915e": "Désactiver Tailscale HTTPS ?",
-  "6c3059083275ab42": "Q Code va redémarrer le backend local sans Tailscale Serve.",
+  "9d2f4adecc032394": "Q3-lab va redémarrer le backend local sans Tailscale Serve.",
   "336b538d6e55ed78": "Redémarrage…",
   "cd7ad8d91a063d09": "Configurer Tailscale HTTPS ?",
-  "6728fd9fd8c0e52b": "Q Code va redémarrer le backend local avec Tailscale Serve activé et demander à Tailscale de relayer le trafic HTTPS vers ce backend.",
+  "e6461aa09b834046": "Q3-lab va redémarrer le backend local avec Tailscale Serve activé et demander à Tailscale de relayer le trafic HTTPS vers ce backend.",
   "2a0148ea9068a814": "Port HTTPS",
   "7f4f2ba57d3d1c76": "Saisissez un port entre 1 et 65535.",
   "82af9c66caf2f40c": "Point de terminaison HTTPS",
@@ -16806,10 +16806,10 @@
   "60edca873aeab5aa": "Ces bases de données occupent encore l’espace libéré par le nettoyage de l’historique. Lancez la commande sur chaque machine pour le récupérer. Elle redémarre le service en arrière-plan. Quittez d’abord l’app de bureau si elle héberge l’environnement.",
   "63e94f9165c2d8be": [["amount"], " sur ", ["environment"]],
   "5e566004b35a229c": ["Récupération de ", ["amount"], " sur ", ["environment"]],
-  "efe5ed2f4563ff2f": ["Q Code y redémarre et revient dans environ ", ["minutes"], " min."],
+  "588e5a1bf1a425d1": ["Q3-lab y redémarre et revient dans environ ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Impossible de récupérer l’espace sur ", ["environment"]],
-  "8e02642b80080a50": [
-    "Redémarre Q Code sur cette machine. Il sera hors ligne pendant environ ",
+  "9efd024f13db6138": [
+    "Redémarre Q3-lab sur cette machine. Il sera hors ligne pendant environ ",
     ["minutes"],
     " min."
   ],
@@ -16829,8 +16829,8 @@
     },
     " ?"
   ],
-  "d8663d6b6442e365": [
-    "Q Code sur ",
+  "c2f7bb2894f19e19": [
+    "Q3-lab sur ",
     {
       "i": 1,
       "v": "v"
@@ -16952,7 +16952,7 @@
   "e2ac02a6e1c73828": ["Échec de l’envoi de ", ["signal"], "."],
   "ce6972cd8f367f64": ["Impossible d’envoyer ", ["signal"]],
   "ffdd21efa04271ce": "Le processus est déjà terminé",
-  "104e786de923ad82": "Le processus n’est pas un enfant du serveur T3. Il est peut-être déjà terminé.",
+  "7e46b5accee7441a": "Le processus n’est pas un enfant du serveur T3. Il est peut-être déjà terminé.",
   "ed33043f6024489c": "Connectez un environnement pour voir les diagnostics.",
   "09dcfad3da6317c4": "Vérification de l’accès aux diagnostics…",
   "3eb589386105b027": "Processus actifs",
@@ -16967,7 +16967,7 @@
   "d489f6ab9a0ef0cd": "Historique des ressources",
   "2f19f17367b3ab23": "Actualiser l’historique des ressources",
   "cb4cf9fd738f6d4d": "Temps CPU",
-  "7490ab8d91f0a2c7": "Temps CPU actif approximatif du processus racine du serveur T3 et de ses descendants pendant la fenêtre choisie. Il n’augmente que lorsque les processus échantillonnés utilisent le CPU, et les anciens échantillons sortent à mesure que la fenêtre avance.",
+  "243df1aa1c507a5e": "Temps CPU actif approximatif du processus racine du serveur T3 et de ses descendants pendant la fenêtre choisie. Il n’augmente que lorsque les processus échantillonnés utilisent le CPU, et les anciens échantillons sortent à mesure que la fenêtre avance.",
   "683c45c1912cd9de": "Échantillons",
   "c3b9d0afcb711282": "Échantillons de processus conservés en mémoire par le serveur. Le serveur échantillonne seulement quand les diagnostics sont ouverts, et ils sont réinitialisés au redémarrage du serveur.",
   "6fc1033f8bf7f4ed": "Intervalle",
@@ -17438,9 +17438,9 @@
   "82af8a0e0d14fc69": "URL de recherche personnalisée",
   "31d7676b713825e4": "Utilisez %s à l’emplacement des termes de recherche.",
   "a34a786b38317a5a": "Saisissez une URL http ou https contenant %s. En attendant, les recherches utilisent DuckDuckGo.",
-  "d3dabf757b1d3e41": "Un clic sur un lien de pull request l’ouvre dans Q Code. Désactivez cette option pour ouvrir ces liens comme les autres, sur votre hébergeur git.",
-  "566c076ee11e5078": "Réinitialiser l’ouverture des pull requests dans Q Code à la valeur par défaut",
-  "b3b980a2db91275e": "Ouvrir les pull requests dans Q Code",
+  "360dec58938413c5": "Un clic sur un lien de pull request l’ouvre dans Q3-lab. Désactivez cette option pour ouvrir ces liens comme les autres, sur votre hébergeur git.",
+  "6f862b875adce8c9": "Réinitialiser l’ouverture des pull requests dans Q3-lab à la valeur par défaut",
+  "f1eb1715d8af8bc5": "Ouvrir les pull requests dans Q3-lab",
   "62017ef7b25bf4cd": "Paramètres des appareils non enregistrés dans tous les environnements",
   "1fa14cc049b3d8bc": ["Impossible de mettre à jour ", ["environments"], "."],
   "b54d5742ca89d371": "Mettre à jour",
@@ -17667,7 +17667,7 @@
   "0d1271defa812dae": "Ouvrir keybindings.json",
   "ba861fd9cbf4595e": "Connectez un environnement pour modifier les raccourcis clavier.",
   "d2579ef5c9a5da83": "Cette connexion peut afficher les raccourcis clavier mais pas les modifier.",
-  "cc5f22a042d5676e": "Q Code ne reconnaît pas encore cette condition. Vous pouvez l’enregistrer, mais elle ne correspondra peut-être pas, sauf si l’environnement d’exécution la fournit.",
+  "cfc87385eaa63e17": "Q3-lab ne reconnaît pas encore cette condition. Vous pouvez l’enregistrer, mais elle ne correspondra peut-être pas, sauf si l’environnement d’exécution la fournit.",
   "be1f3ea0fa490562": "Le raccourci correspondant le plus récent l’emporte quand les deux conditions peuvent s’appliquer.",
   "bc73d7a0c9ccc021": "Corrigez l’expression ci-dessus pour continuer l’édition visuelle.",
   "7189314b73d9fe61": "Non attribué",
@@ -17679,8 +17679,8 @@
   "67b629d0f2dcabdb": "À ma demande",
   "7649181bd2173f19": "Automatique",
   "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
-  "b0871d7056fa8e2d": "À votre demande, les agents vous présentent un court rapport sur Q Code et l'envoient à l'équipe T3 si vous l'approuvez.",
-  "eafc9afa8a3a3740": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Q Code, comme un outil T3 qui échoue.",
+  "9975a49606d0d89d": "À votre demande, les agents vous présentent un court rapport sur Q3-lab et l'envoient à l'équipe T3 si vous l'approuvez.",
+  "4a5275bc4f4c0df4": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Q3-lab, comme un outil T3 qui échoue.",
   "9d32746c0e493ffb": "Bêta",
   "305873990baf4738": "Regroupe les fils de la barre latérale dans des dossiers de projet. Les fils épinglés restent en haut, les fils reportés et clos restent sous les dossiers.",
   "36cb362e5532a52c": "Désactiver la barre latérale classique",
@@ -17696,7 +17696,7 @@
   "0fe6e693462795bc": "beta groupe fils teinte couleur fond surlignage barre latérale tint colour background",
   "53d1365efb943e75": "Partagez un fil avec un invité qui le suit en direct dans un navigateur et envoie des messages que vous approuvez. Connectez-vous à T3 Connect pour utiliser les liens invités.",
   "8d64869059ad6f90": "Liens invités",
-  "0f88693653ee02a0": "Exécutez des workflows en plusieurs étapes à partir des fichiers du dossier workflows du répertoire T3 de ce serveur. Ouvrez-les depuis la palette de commandes. Tant que c'est désactivé, rien dans ce dossier ne s'exécute ; les exécutions attendent sa réactivation.",
+  "fb7a870f4cc83664": "Exécutez des workflows en plusieurs étapes à partir des fichiers du dossier workflows du répertoire T3 de ce serveur. Ouvrez-les depuis la palette de commandes. Tant que c'est désactivé, rien dans ce dossier ne s'exécute ; les exécutions attendent sa réactivation.",
   "1c1929d5704758d3": "Environnements associés",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Nombre d’exécutions ignorées que chaque workflow conserve dans son historique. Les exécutions ignorées plus anciennes sont supprimées ; celles qui ont fait quelque chose sont toujours conservées.",
@@ -17706,10 +17706,10 @@
   "8c876bf61f962449": "Affiche un prochain message suggéré dans la zone de saisie vide après un tour, pour les fournisseurs qui le prennent en charge. Tab l’utilise sur le web et le bureau, Espace sur mobile. Chaque suggestion est une requête en cache supplémentaire sur votre forfait. Les fils ouverts peuvent nécessiter un redémarrage pour appliquer un changement.",
   "ab8c13ed56c1c28b": "Suggérer le prochain prompt",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "0ede1eded49e8f4f": "Les agents accèdent aux serveurs MCP HTTP via Q Code, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
+  "795da54d2990244a": "Les agents accèdent aux serveurs MCP HTTP via Q3-lab, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
   "889c35cc22f62748": "Passerelle MCP",
   "a9a30551ce8c448f": "Hôtes d’appareils Simlock",
-  "0ec56998dc56d874": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Q Code home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "1807a515bdfeda82": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Q3-lab home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "eaa192350a5a77de": "Checkout rapide des worktrees",
   "c883c4e2a030429c": "Les machines sélectionnées utilisent des modes de retour des agents différents.",
   "81db114dcfa23e26": "Retours des agents",
@@ -17723,7 +17723,7 @@
     },
     ". La désactivation arrête tous les liens invités."
   ],
-  "418d8114e4b8c092": [
+  "5d072a13bd8a345e": [
     "Permet au panneau Appareils de louer des simulateurs et des émulateurs depuis votre propre pool",
     " ",
     {
@@ -17740,7 +17740,7 @@
       "i": 2,
       "c": "Appareils"
     },
-    ". Une version alpha susceptible de changer ou de casser. Q Code n’installe jamais Simlock."
+    ". Une version alpha susceptible de changer ou de casser. Q3-lab n’installe jamais Simlock."
   ],
   "3836976622328d61": "Ce que les agents d’ici peuvent faire là-bas",
   "b20c269e7ad96f42": "Un agent n’a jamais plus d’accès là-bas que son propre mode ici. Sans accès complet, il ne peut modifier que les fils lancés par cette association, pas les fils, projets ou paramètres propres à cette machine.",
@@ -17831,7 +17831,7 @@
   "03860d65c4052ab5": "Vérification des machines déjà associées…",
   "6ae265d3fb660da8": "Impossible de charger les environnements associés",
   "0b6c86f601844b68": "Aucun environnement associé",
-  "ae3bf0b2e932e1a5": "Associez une autre machine qui exécute Q Code, comme un VPS, pour que les agents d’ici puissent y lancer et piloter des fils.",
+  "54c9d1994c89f58c": "Associez une autre machine qui exécute Q3-lab, comme un VPS, pour que les agents d’ici puissent y lancer et piloter des fils.",
   "193ef0f7d070bed2": [["via"], " n’a pas pu obtenir de code d’appairage auprès de ", ["target"]],
   "bd3cdefd7c725f7f": "Saisissez plutôt son adresse et un code d’appairage fourni par cette machine.",
   "0e731b3862330fb5": "Impossible d’associer l’environnement",
@@ -17845,7 +17845,7 @@
     ["target"],
     " en accès complet et récupère donc le code d’appairage. Aucun code à coller."
   ],
-  "ca6dc3b9cc5b4187": "Depuis Partage et accès sur cette machine, ou qcode pair",
+  "f98f3d7444fecc84": "Depuis Partage et accès sur cette machine, ou q3lab pair",
   "6cb06b0b48367329": ["Associer aussi ", ["target"], " en retour à ", ["source"]],
   "0af6c0790a164197": [
     "Les agents de ",
@@ -17862,8 +17862,8 @@
     " prend fin aussi s’il répond."
   ],
   "0c2beb684fd0c722": [["label"], " n’a pas répondu"],
-  "1931b9c5875d12da": [
-    "Révoquez « Q Code · … » dans Partage et accès sur ",
+  "8b95b786b510b933": [
+    "Révoquez « Q3-lab · … » dans Partage et accès sur ",
     ["label"],
     " pour y fermer aussi la session."
   ],
@@ -17883,25 +17883,25 @@
   "0437f14dc850d81d": ["Préférence de charge de ", ["environment"]],
   "a49a651079f9664d": "Les nouveaux fils des projets partagés démarrent sur la machine qui a le plus de CPU et de mémoire libres, pondéré par la préférence de chaque machine.",
   "eee9cceb562f819c": "Impossible de modifier ce paramètre.",
-  "01e8271518be2eb6": "Exécute des agents sur cet ordinateur. Désactivez l’option pour utiliser Q Code uniquement avec des environnements distants.",
+  "d67c56e3e247e528": "Exécute des agents sur cet ordinateur. Désactivez l’option pour utiliser Q3-lab uniquement avec des environnements distants.",
   "6dae9abc78e31699": "Désactivé. Les agents ne s’exécutent que dans des environnements distants.",
   "c876a52d35e9bda6": "Environnement local",
   "98f22d2462790e6b": "Désactiver l’environnement local ?",
   "b0923967c1b81c03": "Activer l’environnement local ?",
-  "f5271ab077201896": "Q Code va redémarrer sans exécuter de serveur sur cet ordinateur. Les agents et terminaux en cours ici s’arrêteront, et les autres appareils ne pourront plus se connecter à cet ordinateur. Vos projets, votre historique et vos environnements distants ne sont pas affectés.",
-  "850f4d5d59f11e52": "Q Code va redémarrer et exécuter à nouveau un serveur sur cet ordinateur.",
+  "83379436b7af88be": "Q3-lab va redémarrer sans exécuter de serveur sur cet ordinateur. Les agents et terminaux en cours ici s’arrêteront, et les autres appareils ne pourront plus se connecter à cet ordinateur. Vos projets, votre historique et vos environnements distants ne sont pas affectés.",
+  "5d552bef6f7fde7b": "Q3-lab va redémarrer et exécuter à nouveau un serveur sur cet ordinateur.",
   "ad4c0dc7cb149010": "Redémarrer et désactiver",
   "6cf55bab5d92fa90": "Redémarrer et activer",
   "46d479d1b152442f": [["server"], " enregistré"],
   "d4a54e392cc7b9aa": [["server"], " ajouté"],
   "f59c4eab59b5c8dd": "Ajouter un serveur MCP",
   "d3262164682ff1f5": ["Modifier ", ["server"]],
-  "56ed11754d2d09c9": ["Ajouter ", ["server"], " à Q Code"],
-  "3e67c0d843e6e36d": "Comment Q Code le joint",
+  "bd7b63f6f3ecd5da": ["Ajouter ", ["server"], " à Q3-lab"],
+  "8f4f359811d28693": "Comment Q3-lab le joint",
   "b9c4c7d3dfe7987e": "Enregistrement du client",
   "e97d4e7821636f8b": "Enregistré. Saisissez une valeur pour le remplacer.",
   "29dd981bf838aad1": "Seulement si le client en a un",
-  "d0fd2d1aabd307af": ["Q Code ne conserve pas ces réglages : ", ["settings"], "."],
+  "d9d9566788876e8d": ["Q3-lab ne conserve pas ces réglages : ", ["settings"], "."],
   "be21b2f58d2e4c60": "Nom de l’en-tête",
   "1894118c5ac15892": "Nom de la variable",
   "3bcdb4aa83c99ebf": "Valeur",
@@ -17909,7 +17909,7 @@
   "9d81377ebcc1ad8c": ["Valeur de ", ["name"]],
   "305dbd9eab931373": "Retirer l’en-tête",
   "a8f1086a51ee475d": "Retirer la variable",
-  "d69a24a969d4003e": "Chaque agent le reçoit de Q Code. La configuration propre de l’agent reste inchangée.",
+  "5c7b4df5e4df5c1b": "Chaque agent le reçoit de Q3-lab. La configuration propre de l’agent reste inchangée.",
   "c6441dec648218e1": "Chaque agent de cet environnement le reçoit.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Arguments, un par ligne",
@@ -17929,15 +17929,15 @@
   "8bc4b2121710b2ea": "Enregistrement du client",
   "5f35cdb6701a255d": "Automatique",
   "503855211a14e0ae": "Manuel",
-  "24d20a97478f8dd3": "Utilisez un client enregistré auprès du serveur, pour les serveurs comme ceux de Google qui ne laissent pas Q Code en enregistrer un.",
-  "8d891937b5de2d1a": "Q Code enregistre lui-même un client quand le serveur se connecte avec OAuth et le permet.",
+  "da64fb8ffa98d5be": "Utilisez un client enregistré auprès du serveur, pour les serveurs comme ceux de Google qui ne laissent pas Q3-lab en enregistrer un.",
+  "dcfdbe1bd817a450": "Q3-lab enregistre lui-même un client quand le serveur se connecte avec OAuth et le permet.",
   "43c1f0f9ff920a00": "ID client",
   "c684ff9c409fc8c0": "Secret client",
   "2645be659a9140fb": "Émetteur, s’il n’est pas celui du serveur",
   "7cdd2d273988c65d": "Point de terminaison des jetons, s’il n’est pas à l’adresse de l’émetteur",
   "ef9d2fa913e924e7": "Ce serveur MCP n’existe plus.",
   "27b44316eab62b46": "Ajouter un serveur",
-  "33e530ae5b24ac5b": "Q Code a déjà un serveur portant ce nom.",
+  "7b0e03b95a8a8e31": "Q3-lab a déjà un serveur portant ce nom.",
   "d5ae1220fef464ca": "Utilisez des lettres minuscules, des chiffres, - et _, en commençant par une lettre.",
   "b8f689eb90bde889": "Saisissez la commande qui démarre le serveur.",
   "5997d8db800cf069": "Saisissez l’URL du serveur.",
@@ -18435,7 +18435,7 @@
   "49c842ce00271970": "Chemin du binaire de la CLI Kiro.",
   "8c50f508a32ef536": "Chemin du binaire Muse Code sur cet environnement. Connectez-vous avec muse login sur cet hôte.",
   "55c5e772a15a272b": "Chemin du binaire OpenCode.",
-  "a131000fb7be5fec": "Laissez vide pour que Q Code lance le serveur quand nécessaire.",
+  "a7e15a664c19cfad": "Laissez vide pour que Q3-lab lance le serveur quand nécessaire.",
   "85ed7d87f9d82e97": "Stocké séparément sur l’hôte.",
   "05100e67460b0231": "Chemin du binaire de l’agent de code Pi.",
   "0cd1d572e8d4d0de": "Arguments CLI supplémentaires passés à pi --mode rpc au démarrage de la session.",
@@ -18484,7 +18484,7 @@
   "e466d65f3252de93": ["Impossible de mettre à jour ", ["provider"]],
   "f3d22b20bb1626fd": "La commande de mise à jour du fournisseur n’a pas pu démarrer.",
   "bf8dc75bfb03ff52": "Impossible de mettre à jour l’instance du fournisseur",
-  "0fbf9bf34a95357a": "Cet environnement ne prend pas en charge ce paramètre. Mettez-y Q Code à jour.",
+  "e32db819efa884c9": "Cet environnement ne prend pas en charge ce paramètre. Mettez-y Q3-lab à jour.",
   "169deb753849aaea": ["Supprimer l’instance du fournisseur ", ["provider"], " ?"],
   "c7cbf68c5346e288": "Impossible de supprimer l’instance du fournisseur",
   "e2b388715f77b641": "Fournisseur supprimé, mais des fichiers gérés restent",
@@ -18560,7 +18560,7 @@
   "5970e844f127f37f": "Supprimer l’environnement d’exécution téléchargé",
   "b539d9ac22f1d10e": "Revérifier le statut de la configuration",
   "47707c446d5d4f6b": "Passer pour l’instant",
-  "fac654f5ddefde74": "Bienvenue dans Q Code",
+  "ef8e226fd91f3e4f": "Bienvenue dans Q3-lab",
   "b745d481a18e6108": "Désactivé",
   "66767f7dc1521327": "Lire les PR",
   "37db37a785bc7fb1": "Lire et agir",
@@ -18570,7 +18570,7 @@
   "e91d7f236678f00d": ["Routage des pull requests de ", ["environment"]],
   "ae4761ddc038b102": "Les machines auxquelles vous faites confiance ici peuvent lire les données des PR via l’accès à la gestion de versions des unes et des autres. Activez les deux machines. Lire et agir peut utiliser des autorisations plus larges que celles de la machine qui les possède. Ne s’applique qu’à cet appareil.",
   "add9fe899cdbb545": "Connectez-vous à cet environnement pour le renommer.",
-  "0eac808dbf866e78": "Mettez à jour Q Code dans cet environnement pour le renommer.",
+  "626c3c8275cded06": "Mettez à jour Q3-lab dans cet environnement pour le renommer.",
   "d9b307729a2ddeaf": "Nom de la machine",
   "7a5b4572ef7aeae7": "Renommer l’environnement",
   "5316e9d9a5da0eb9": [["value"], " s"],
@@ -18595,7 +18595,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Utilitaire Electron",
   "3cbac41eddac50a5": "Moniteur",
-  "00e5df657684f200": "Processus T3",
+  "04d37f34626cd0db": "Processus T3",
   "addc78bb457301d6": "Octets de stockage",
   "dbcb24b060cb8669": "Octets logiques",
   "002cdca641ce0cb6": "Tous les octets d’E/S",
@@ -18729,7 +18729,7 @@
   "cd6fd6913adfa373": "Nombre",
   "4d05417a58dd4fc2": "Aucune E/S applicative instrumentée n’a encore été enregistrée.",
   "ca04162de1fbce83": "Actualiser l’instantané de télémétrie",
-  "bc92946f55bb71e3": "Empreinte système de T3",
+  "55eebd4e542ba754": "Empreinte système de T3",
   "68adbf70a881158a": "Compteurs natifs en direct pour le serveur, les fournisseurs, les terminaux, les processus de bureau et le moniteur lui-même.",
   "d8aa38c63052c605": "Relancer le moniteur",
   "1486685f8451aff4": "État de l’hôte",
@@ -18746,7 +18746,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Octets logiques par opération",
-  "3180bf6d71799379": "Les compteurs natifs indiquent quel processus lit ou écrit. Ces compteurs applicatifs identifient des opérations T3 connues, pour relier les pics des processus à des chemins de persistance et de journalisation précis.",
+  "075e5b58e0c182ea": "Les compteurs natifs indiquent quel processus lit ou écrit. Ces compteurs applicatifs identifient des opérations T3 connues, pour relier les pics des processus à des chemins de persistance et de journalisation précis.",
   "e3349eb2353ee27c": "L’approbation des nouveaux appareils est désactivée : un appareil révoqué connecté à votre compte T3 Connect peut donc se reconnecter de lui-même.",
   "080160002915c666": "Exiger l’approbation des nouveaux appareils",
   "73dd0f86f5363431": "L’appareil doit être approuvé ici avant de pouvoir se reconnecter.",
@@ -18755,8 +18755,8 @@
   "217b8df0fc8e3f8c": "L’API Presse-papiers n’est pas disponible pour copier l’URL MCP.",
   "1cd9f4b9279781b9": "Impossible de copier l’URL MCP dans le presse-papiers.",
   "874677ba5dd6e121": "URL MCP copiée",
-  "2e89c300ceab98d3": [
-    "Ajoutez-la à un agent, par ex. claude mcp add --transport http qcode ",
+  "db03c568385c9c5f": [
+    "Ajoutez-la à un agent, par ex. claude mcp add --transport http q3lab ",
     ["url"]
   ],
   "2fb402f2177b704f": "Impossible de copier l’URL MCP",
@@ -18775,7 +18775,7 @@
       }
     ]
   ],
-  "b88d45da9ee3a35a": ["serveur ", ["label"]],
+  "35f115a61a28badf": ["serveur ", ["label"]],
   "7c16da895b8f6c2a": "Mettre à jour",
   "b0c86b3130480d20": ["Éteindre ", ["label"]],
   "84cc62623bcaa084": ["Allumer ", ["label"]],
@@ -18818,8 +18818,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect est activé, mais les autres appareils ne peuvent pas joindre cet environnement.",
   "62af7bbbac72b205": "T3 Connect est activé. L’accessibilité n’a pas encore été vérifiée.",
   "fecead165d17a845": "T3 Connect est désynchronisé. Cet environnement est associé uniquement pour publier l’activité des agents, les autres appareils ne peuvent donc pas se connecter. Activez T3 Connect pour le réparer.",
-  "7bb516fa4a354495": "Cet environnement a été retiré de T3 Connect. Lancez `qcode connect link` sur l’hôte pour l’associer à nouveau.",
-  "fff5849a67e53ea9": "Lancez `qcode connect link` sur l’hôte, puis redémarrez Q Code sur cette machine.",
+  "e4b3bb4462af14cd": "Cet environnement a été retiré de T3 Connect. Lancez `q3lab connect link` sur l’hôte pour l’associer à nouveau.",
+  "b964ae182d8c3114": "Lancez `q3lab connect link` sur l’hôte, puis redémarrez Q3-lab sur cette machine.",
   "6e2e0ba1e1976ebf": "Connectez-vous pour envoyer l’activité vers les notifications mobiles et les Live Activities.",
   "ca17332d83eb1bd3": "Envoie l’activité vers les notifications mobiles et les Live Activities sans T3 Connect.",
   "d7034d415686736e": "Publier l’activité des agents sur les clients mobiles",
@@ -18947,7 +18947,7 @@
   "4f24fa4f183c947d": "Intervalle non valide",
   "20ff7cde5d7004c3": "Saisissez un intervalle d’au moins une minute.",
   "5e234c337a1af33b": "Une fois n’est pas disponible ici",
-  "eba0bf9f46b66ba2": "Cet environnement exécute une ancienne version de Q Code. Mettez-le à jour pour planifier une tâche ponctuelle, ou choisissez une autre planification.",
+  "f1ece3c4a0c9d82e": "Cet environnement exécute une ancienne version de Q3-lab. Mettez-le à jour pour planifier une tâche ponctuelle, ou choisissez une autre planification.",
   "99799e968e7056d2": "Le chemin du checkout est requis",
   "cab08d42617e77cc": "Saisissez le chemin du checkout où exécuter la tâche.",
   "e9cb2528597b7ea5": "Impossible d’enregistrer la tâche planifiée",
@@ -19092,8 +19092,8 @@
   "64f4418aeb64d5dc": "Ajoutez un compte 1Password, puis choisissez-le comme source d’une variable de fournisseur.",
   "89f807b5e63060fe": "Afficher ou masquer le compte",
   "c65abbd37077ac5b": ["Fournisseur non pris en charge (", ["kind"], ")"],
-  "b774f088ff0bb8df": [
-    "Mettez à jour Q Code sur ",
+  "e36b59565a044e1a": [
+    "Mettez à jour Q3-lab sur ",
     {
       "i": 1,
       "v": "v"
@@ -19427,9 +19427,9 @@
   ],
   "f21837892a7c1322": "Voyez vos agents, importez des projets et configurez votre téléphone.",
   "4caaafb5bd6e5556": "Mentions légales",
-  "148c1eaf8a72b7d9": "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par Q Code.",
+  "93e4b60eaaf1d7d9": "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par Q3-lab.",
   "839480a750be0623": ["Comment nous traitons vos données. ", ["telemetryOff"]],
-  "f330a28e79697577": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par Q Code.",
+  "731630de0681943b": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par Q3-lab.",
   "e39a57514be028e9": "Consulter",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19792,7 +19792,7 @@
   "7c4ba57761477cff": "Impossible d’autoriser la capture du texte des apps",
   "f39eb68f8fe1edc6": "Impossible de vérifier ce raccourci.",
   "33de3826e1268c6a": "Appuyez sur votre raccourci. Esc pour annuler.",
-  "218c4a40d75636f9": ["Q Code utilise déjà ce raccourci pour « ", ["command"], " »."],
+  "bc0fb1360df9ef2b": ["Q3-lab utilise déjà ce raccourci pour « ", ["command"], " »."],
   "eb34ce091b425e55": "Vérification du raccourci…",
   "8babdbdd84de9c84": "Prêt à enregistrer.",
   "3f6cbae9912730a2": "Essayez un raccourci comme Ctrl+Shift+2.",
@@ -19831,7 +19831,7 @@
   "2d192f49e02b8859": "Accès",
   "17c269657b2c23a1": "Raccourci",
   "1815b62081d354ef": "Installer l’extension",
-  "d14d6b6600425be3": "L’extension GNOME de Q Code vous permet de capturer d’autres fenêtres et de les ajouter à votre brouillon. Déconnectez-vous une fois après l’installation.",
+  "4b2dbae1d4cb0796": "L’extension GNOME de Q3-lab vous permet de capturer d’autres fenêtres et de les ajouter à votre brouillon. Déconnectez-vous une fois après l’installation.",
   "08a52827eb121ee5": "Extension installée",
   "82803d4b15897dd5": "Enregistrez votre travail, puis déconnectez-vous et reconnectez-vous. Votre configuration vous attendra ici.",
   "7fa9827113b721e0": "Mettre à jour l’extension",
@@ -19839,13 +19839,13 @@
   "c0b46f14d6e28750": "Autoriser les extensions GNOME",
   "18d968335ebca0e2": "Ouvrez Extensions GNOME, activez les extensions, puis vérifiez à nouveau.",
   "9f3f07294dea7d56": "Activer l’extension",
-  "78bf7ab3c4eda06b": "Activez Q Code SnapShots pour commencer à capturer des fenêtres.",
+  "87be467e0121772a": "Activez Q3-lab SnapShots pour commencer à capturer des fenêtres.",
   "a89203266254bb69": "La capture est prête",
   "f9e09253d998c3a3": "Ensuite, choisissez votre raccourci.",
   "76a265aaea458a65": "La capture automatique n’est pas disponible",
   "a34017c7bb90d72b": "Utilisez Prendre une capture dans la palette de commandes pour choisir une fenêtre.",
   "9368ba432b822921": "Impossible de configurer l’extension",
-  "94f81f3a9b993dc2": "Vérifiez Q Code SnapShots dans Extensions GNOME, puis réessayez.",
+  "d93a7cb6d66a4b7e": "Vérifiez Q3-lab SnapShots dans Extensions GNOME, puis réessayez.",
   "b330a212b79494e3": "Réessayons",
   "b2ade4e31e35e148": "Impossible de vérifier les captures. Réessayez pour continuer.",
   "40ad1b4baf743921": "Vérifier l’accès à la capture",
@@ -19854,7 +19854,7 @@
   "0cc7fef8947a1735": "Essayez de réinstaller l’assistant de capture, puis vérifiez à nouveau.",
   "09b4a36d585552d2": "Mettre à jour l’assistant de capture",
   "b360e6afc4560223": "Autoriser les captures",
-  "88583492e9f3b292": "L’assistant de capture de Q Code vous permet de capturer d’autres apps et de revenir à votre brouillon. Il est inclus avec Q Code.",
+  "2052eb7f0794786b": "L’assistant de capture de Q3-lab vous permet de capturer d’autres apps et de revenir à votre brouillon. Il est inclus avec Q3-lab.",
   "1c17416799e52ded": "Choisir une fenêtre à chaque fois",
   "83c414f0c86928ae": "Votre bureau ne prend pas en charge la capture automatique. Vous choisirez plutôt la fenêtre à capturer.",
   "f23678ed61f02362": "Votre bureau peut demander une autorisation lors de votre première capture.",
@@ -19885,7 +19885,7 @@
   "065d4e8c98bf7fd1": "Réinstaller l’assistant",
   "96f626130ea0ccc5": "La capture requiert votre attention. Revenez en arrière pour vérifier l’accès.",
   "435b1ca4e061c17d": "Impossible de terminer cette étape. Réessayez ou consultez Avancé pour obtenir de l’aide.",
-  "c93db09d10ea2195": "Inclus avec Q Code. Aucun téléchargement nécessaire.",
+  "fc901c1d1a710265": "Inclus avec Q3-lab. Aucun téléchargement nécessaire.",
   "e67452f247cc5272": "Désactiver l’extension",
   "199401965e68b97b": "Supprimer l’assistant de capture",
   "1da20f6040c60f86": [
@@ -20318,7 +20318,7 @@
   "4d6851557ad60082": "Modifications non commitées",
   "768b9a26068535b1": "Fichiers suivis modifiés",
   "80efb3b748eec039": [["counts"], " sur chaque machine"],
-  "0a85d4030d238843": "Dossier où les nouveaux worktrees sont créés, sur n’importe quel disque, comme D:\\worktrees ou ~/worktrees. Les worktrees existants restent où ils sont. Laissez vide pour utiliser le dossier Q Code home.",
+  "fad493c0346e11e7": "Dossier où les nouveaux worktrees sont créés, sur n’importe quel disque, comme D:\\worktrees ou ~/worktrees. Les worktrees existants restent où ils sont. Laissez vide pour utiliser le dossier Q3-lab home.",
   "d8db23c37e3b4683": "Réinitialiser l’emplacement des worktrees à la valeur par défaut",
   "06488e13efb35ebc": "Emplacement des worktrees",
   "95e2dbc011342486": ["Diminuer ", ["label"]],
@@ -20713,7 +20713,7 @@
   "2d5c2ae988aab0e2": "Ce fichier de thème n’est pas valide.",
   "e0dba26c06830eb7": "Choisir des fichiers",
   "7a0519cb192a9918": "Lecture…",
-  "affe61764dd83061": "Déposez des fichiers .json Q Code ou VS Code",
+  "bfb5372b9c5fb01f": "Déposez des fichiers .json Q3-lab ou VS Code",
   "d9b33fc9ec6e71e5": "Ajouter un thème",
   "bd980445dcea2bc1": "ou importer un fichier",
   "00980f2deaad3a4c": "JSON du thème",
@@ -20871,10 +20871,10 @@
   "7f29049c25857579": ["Déconnecté de ", ["server"]],
   "50c4ca8304c74866": ["Impossible de retirer ", ["server"]],
   "e63d54d19bfab6c5": [["server"], " retiré"],
-  "ab1069ca84f6e4a0": ["Retirer ", ["server"], " de Q Code"],
+  "b324e56ac8bada61": ["Retirer ", ["server"], " de Q3-lab"],
   "3945df5ce3096fc9": ["Se déconnecter de ", ["server"]],
   "ca1bdac0c5379462": ["Revérifier ", ["server"]],
-  "9422d7806d3fb7b3": ["Réactiver ", ["server"], " pour les agents dans Q Code"],
+  "217e3b05343351d9": ["Réactiver ", ["server"], " pour les agents dans Q3-lab"],
   "68175de4e6df4d1d": ["Retirer ", ["server"], " ?"],
   "88159ef0732ea254": [
     [
@@ -20890,14 +20890,14 @@
   "30a9a76e5bc07697": ["Échec du démarrage dans ", ["provider"]],
   "ed16b7112186fcee": "Trouvés dans vos agents",
   "ac0e43322ffe0fa7": "Afficher les serveurs de",
-  "7558b9643cd9267f": "Déjà dans Q Code.",
-  "3d9078e4579a3b8c": "Utilise SSE, qui n'est pas pris en charge par Q Code.",
+  "0b7be3e13f94f8be": "Déjà dans Q3-lab.",
+  "791bcd755310a052": "Utilise SSE, qui n'est pas pris en charge par Q3-lab.",
   "62f675cebd956a18": "Désactivé",
-  "8718f8901000807a": "Désactivé dans les paramètres. Q Code conserve sa connexion.",
+  "4fff65de5fde5d5c": "Désactivé dans les paramètres. Q3-lab conserve sa connexion.",
   "0462bb0803bc46c8": "Local",
-  "705a7eb805b0adc0": "S'exécute sur cette machine. Q Code conserve sa connexion.",
+  "3288dd49c1a3190d": "S'exécute sur cette machine. Q3-lab conserve sa connexion.",
   "4fb23f60717d69d3": "HTTP simple",
-  "fc0f7c67784536b5": "HTTP non chiffré vers une autre machine ; Q Code n'y enverra pas de connexion. Q Code conserve sa connexion.",
+  "36471b54efecb8ca": "HTTP non chiffré vers une autre machine ; Q3-lab n'y enverra pas de connexion. Q3-lab conserve sa connexion.",
   "eb18941d08cbd941": "Injoignable",
   "56f2dbd498ad43c7": "Impossible de le joindre pour vérifier s’il demande une connexion.",
   "6e26e63dc5feafca": "Utilise des en-têtes",
@@ -20907,7 +20907,7 @@
   "9eac33b5dfe37339": "Aucune connexion requise. Chaque agent le reçoit.",
   "c81395b5770debd2": "Aucune connexion requise. Chaque agent de ce projet le reçoit.",
   "df44fd2648fe2216": "S'exécute sur cette machine ; les agents le lancent eux-mêmes.",
-  "bb78ca89df3ceea3": "HTTP non chiffré vers une autre machine ; Q Code n'y enverra pas de connexion.",
+  "d702f57ac52fb592": "HTTP non chiffré vers une autre machine ; Q3-lab n'y enverra pas de connexion.",
   "87f474254f5564fe": "Désactivé dans les paramètres.",
   "d7bf7c4fdd617190": "Vérification de vos serveurs MCP…",
   "0b5843cf39b250c2": "Impossible de vérifier vos serveurs MCP",
@@ -20923,9 +20923,9 @@
   "1513719fec2eab1c": "Connecté",
   "09699211838572a5": "Connexion requise",
   "4cfc9c05b5b568d7": "Autres serveurs",
-  "6c4df173ff8cf2be": "Les agents de Q Code ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
-  "28eaa79356a5dab8": "Q Code vous déconnecte sauf si une autre configuration utilise cette connexion.",
-  "4567d633939dd01b": "Les agents ne le reçoivent plus de Q Code.",
+  "6ab3fb5c947dd296": "Les agents de Q3-lab ne chargeront plus ce serveur. La configuration d’origine est conservée. Vous pouvez le réactiver dans « Trouvés dans vos agents ».",
+  "9e66ebee63890d09": "Q3-lab vous déconnecte sauf si une autre configuration utilise cette connexion.",
+  "f9bd5f5215ff399c": "Les agents ne le reçoivent plus de Q3-lab.",
   "ce3e67b64d87bb9c": "Déconnexion…",
   "7d15dc75ec276b91": "Lecture des configurations de vos agents…",
   "14f96c8b70800339": "Impossible de lire les configurations de vos agents",
@@ -20934,9 +20934,9 @@
   "3a47c1420ef44a91": "Tous les agents",
   "e9f4c03a60bb16e0": "Source",
   "1c5d25b5c3efcf91": "Transport SSE",
-  "24950e725dfb1e5d": "Ajouté",
+  "63b0c6712c4c36e8": "Ajouté",
   "3b7f35692d960ae2": "Non pris en charge",
-  "9fc7b60991193c5d": "Ajouter",
+  "858f84710fa8f024": "Ajouter",
   "885c3f0f158e54e3": "Monospace du système",
   "fcb3d30a4941a9ff": "Réinitialiser la police de l’interface à la valeur par défaut",
   "cd06083d34011f56": "Tout ce qui est hors des blocs de code et du terminal.",
@@ -20979,7 +20979,7 @@
   ],
   "203b0c7de6b8a59b": ["Passer à ", ["label"], " ?"],
   "b12bea69716ccd10": "Les mises à jour de cette app sont désactivées ici, réinstallez-la vous-même pour changer.",
-  "76eb14c3f901d839": "Si Q Code ne se rouvre pas après le redémarrage, ouvrez-le à nouveau.",
+  "d8f935e9765336e1": "Si Q3-lab ne se rouvre pas après le redémarrage, ouvrez-le à nouveau.",
   "af1ffbe630449b72": ["Passer à ", ["label"]],
   "3f2a49a89d19f97d": [
     "Passer à ",
@@ -21168,13 +21168,13 @@
   "111dbc8f88feacff": "Aucune langue ne correspond.",
   "003aa9115365f752": "Trier par",
   "736406a96ddadcd8": "Téléchargés uniquement",
-  "03f031e5ca388943": [
+  "3cb2269b434704e4": [
     "Nous déconseillons de gérer plusieurs comptes ",
     {
       "i": 1,
       "v": "v"
     },
-    " dans Q Code.",
+    " dans Q3-lab.",
     " ",
     {
       "t": "a",
@@ -21182,7 +21182,7 @@
       "c": "En savoir plus"
     }
   ],
-  "6ba202213e6229cd": "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Q Code est ouvert.",
+  "deb4865e1f04fb2a": "Alertes système quand un fil se termine, échoue ou attend une réponse ou une approbation. S’applique à cet appareil tant que Q3-lab est ouvert.",
   "0b5ab0399461fdbd": "Utiliser l’existant",
   "790951b4fc82052f": "Tester le modèle",
   "a3eda37e8d337ebb": "Dites une phrase. Le nettoyage est ignoré, vous voyez donc exactement ce que le modèle a entendu.",
@@ -21261,7 +21261,7 @@
   "d0e96f3fe761fab8": "API personnalisée",
   "8666717172688da8": "Vérification du statut du fournisseur",
   "e855a298a345f695": "En attente des détails d’installation et d’authentification du serveur.",
-  "5bb445243c7d5483": "Ce fournisseur est installé mais désactivé pour les nouvelles sessions dans Q Code.",
+  "0dd08b69546d164c": "Ce fournisseur est installé mais désactivé pour les nouvelles sessions dans Q3-lab.",
   "0e32cc7d63961210": "Introuvable",
   "f07b905ec4f8c3cb": "CLI non détectée dans le PATH.",
   "08edaeb8f59af541": ["Non authentifié · ", ["method"]],
@@ -21318,7 +21318,7 @@
   "12036a935185b94f": "Connectez un environnement pour enregistrer ce paramètre.",
   "a13bf104e9658b64": "Connectez les checkouts sélectionnés, ou mettez à jour leurs environnements, pour réinitialiser ce remplacement.",
   "ccbf9b85953438d9": "Connectez les environnements pour réinitialiser ces remplacements.",
-  "5786b99ad64ee8fe": "Ce paramètre n'existe plus dans la version de Q Code de cet environnement.",
+  "0b1ad30432cb58c1": "Ce paramètre n'existe plus dans la version de Q3-lab de cet environnement.",
   "bb07d11abf370eed": "Détails de la règle d’arrière-plan",
   "0a8e9faa011e7f80": ["Réinitialiser ", ["title"], " à la valeur par défaut"],
   "c0b6755ebd063022": "Réinitialiser le remplacement à la valeur par défaut",
@@ -21473,7 +21473,7 @@
   "d503b7b5c884e329": "titres de fils générés prompt style personnalisé nommage renommer régénérer",
   "4a586e2689f2d497": "à propos rechercher des mises à jour télécharger installer mettre à niveau version",
   "44d8a71d6a8af6ff": "canal de publication stable latest nightly préversion",
-  "c225e17221eba207": "Commande qcode",
+  "37ab12a49d62d792": "Commande q3lab",
   "53950e7deed2d40e": "cli terminal shell chemin installer ligne de commande",
   "91b2507cf21becbe": "App mobile",
   "9fd00997254ee3c0": "téléphone tablette iPhone iPad iOS Android App Store Google Play QR",
@@ -21625,7 +21625,7 @@
   "5d79960ab601b701": "Choisir un raccourci",
   "2fbd421139ce3c29": "Revenir en arrière",
   "c4828c33d09ed09c": "Avancer",
-  "7ee6ca6cdcc08642": "Accueil Q Code",
+  "86e0dd1e290ea68d": "Accueil Q3-lab",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21643,7 +21643,7 @@
   "559c03ba240f117f": "Le serveur de cet ordinateur n’est pas encore connecté",
   "4f9941ad8ed5c541": "Réessayez quand il sera connecté.",
   "9a31dcf7a4717ebd": ["Impossible d’ajouter « ", ["name"], " »"],
-  "351aa73f300539af": "Q Code n’a pas pu lire le chemin du dossier.",
+  "75f2d90188788102": "Q3-lab n’a pas pu lire le chemin du dossier.",
   "975137f883225ea8": "Seuls des dossiers peuvent être ajoutés comme projets",
   "b1334089f58d4000": "Déposez des fichiers sur un fil pour les joindre.",
   "ba96aa0a018ba351": "Déposez des dossiers pour ajouter des projets",
@@ -21663,18 +21663,18 @@
   "20de429f218cecde": [["name"], " est surchargé"],
   "cc68f10e6c5a1150": "Les agents attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros agent aide les autres.",
   "86bfd4007360f1b2": "Les agents échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
-  "8763045cb4a0e407": [
+  "07195af35e1ebed3": [
     "Il reste ",
     ["free"],
-    " là où Q Code conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
+    " là où Q3-lab conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
   ],
   "a2ef71d438eccb33": "Certaines tâches attendent qu’un processeur se libère.",
   "17fa2f20e4ca5c3f": "Certaines tâches attendent la fin des lectures ou écritures sur le disque.",
-  "fe564d31968b417e": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de Q Code.",
-  "f4171bf4960363ab": [
+  "5e011b5f595b1c44": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de Q3-lab.",
+  "e053cbf083faf16e": [
     "Les agents locaux et leurs outils utilisent environ ",
     ["usage"],
-    ". macOS peut inclure cette mémoire dans le total de Q Code."
+    ". macOS peut inclure cette mémoire dans le total de Q3-lab."
   ],
   "3bcac46e6636e88c": [
     [
@@ -21853,8 +21853,8 @@
   "f2b9f0ec0a0cdd88": "Impossible de lancer le téléchargement de la mise à jour",
   "090e7070ddac5217": "Recherche de mises à jour…",
   "8c7ca771b5379228": "Impossible de tout mettre à jour",
-  "654d15c5dd0bd435": [
-    "Sur cette machine, mettez Q Code à jour manuellement vers la version ",
+  "ca67cbdbd472399b": [
+    "Sur cette machine, mettez Q3-lab à jour manuellement vers la version ",
     ["version"],
     "."
   ],
@@ -21977,7 +21977,7 @@
   "3d9a2f6b9c114039": "Fournisseurs",
   "f4baf8deafbb227d": "Ignorés",
   "f938bb483eb3d189": "redémarre en dernier",
-  "9bbeddb82038a459": "mettez à jour Q Code sur cette machine",
+  "d091414a4187a8ef": "mettez à jour Q3-lab sur cette machine",
   "4a537961b4c9ed6d": "non connecté",
   "b65827a0bb2842d9": "nécessite une mise à jour manuelle",
   "034c3b83bc55849a": ["sur le canal ", ["channel"]],
@@ -22248,8 +22248,8 @@
   "ef55990f7990c126": [["machine"], " : ", ["failure"]],
   "a7be9c004ebea0fa": ["Pas revenu après ", ["minutes"], " minutes"],
   "2d7f09fb99b5c4a9": "La mise à jour ne s’est pas appliquée",
-  "06036cfa38aa7cc6": [
-    "Q Code est toujours en ",
+  "1bc26a9330848733": [
+    "Q3-lab est toujours en ",
     ["current"],
     ". Installez à nouveau ",
     ["version"],
@@ -22281,13 +22281,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", étape ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", étape ", ["number"]],
   "8d802467f2a7f93b": "Afficher l’utilisation des agents ?",
-  "4475cf39aa5157e4": "Q Code lit ces données pour chaque agent, sur tout le système. Choisissez les agents à autoriser.",
+  "bc08e39f234412c2": "Q3-lab lit ces données pour chaque agent, sur tout le système. Choisissez les agents à autoriser.",
   "d0eb90f0a42166b7": "Ne pas autoriser",
   "c23c1f8ee3808edb": "Autoriser",
   "bdce0ad68690fdc1": "Lit son historique de sessions, ainsi que sa connexion pour rattacher les limites à votre compte et demander à Anthropic vos crédits de réinitialisation.",
   "693a46777fff9c2c": "Lit sa base de données d’utilisation, ainsi que sa clé Go pour demander à OpenCode vos limites Go.",
   "642b2fc0473884a4": "Lit son historique de conversations, ainsi que sa connexion pour demander à Google vos limites.",
-  "d003b1ae2bd8eb0e": "Demande à Grok Build l’utilisation de votre compte, avec la clé d’API fournie à Q Code.",
+  "452cdd0ac4b0ac34": "Demande à Grok Build l’utilisation de votre compte, avec la clé d’API fournie à Q3-lab.",
   "dd05e52097323d6a": "Lit son historique de sessions.",
   "7c9ec5cf59c9dbda": "En avance : consommation plus rapide que l’écoulement de la fenêtre",
   "5c8b7faca2aff2b3": "Au rythme de la fenêtre",
@@ -22358,7 +22358,7 @@
       "v": "v"
     }
   ],
-  "8d32d3baeaacd347": "Q Code ne peut pas afficher les limites des connexions ChatGPT. Consultez votre utilisation dans ChatGPT ou utilisez une connexion par abonnement Codex CLI pour voir les limites ici.",
+  "2442cf6da9fd5549": "Q3-lab ne peut pas afficher les limites des connexions ChatGPT. Consultez votre utilisation dans ChatGPT ou utilisez une connexion par abonnement Codex CLI pour voir les limites ici.",
   "8bd6f07136317c8f": "Aucun fournisseur des environnements sélectionnés ne signale de limites d’abonnement.",
   "d57eef71f53204b9": "Coût",
   "794c799ae95f95cd": "Sans prix",
@@ -23011,7 +23011,7 @@
   "16f1a3f1b6ae2035": "Ce fil n’existe plus.",
   "4963c6955bddfb92": "Chargement du fil…",
   "11dd359b78813cb2": "Fil d’Ariane des workflows",
-  "600c84671e18d8f3": "Environnement",
+  "8b5ad081ac33b211": "Environnement",
   "1cc2901cea59419c": "Affichage des workflows",
   "5a91caa9e89d9378": "Définitions",
   "97c2f81dfd3f97c7": "Les workflows sont désactivés",
@@ -23217,7 +23217,7 @@
   "8b883c038d6b98a6": "Impossible de refuser la machine",
   "d87189f4efe88d9a": "Réessayez dans un instant.",
   "cd54512f1e4f9f95": "Machines en attente d'ajout",
-  "2d60213013561b4f": [
+  "f2befbd26a1e2efa": [
     "Indiqué : ",
     {
       "i": 1,
@@ -23228,7 +23228,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Q Code ",
+    ", Q3-lab ",
     {
       "i": 3,
       "v": "v"
@@ -23267,20 +23267,20 @@
   "b71568956ab7ff02": ["Épingler ", ["label"]],
   "4b3c32488aeb6888": ["La session de cet appareil sur ", ["host"], " a expiré"],
   "4f999b756625e3c9": ["L’accès de cet appareil à ", ["host"], " a été révoqué"],
-  "ed836bc6b1dd6646": ["Q Code sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
+  "ce07c0e057931ad8": ["Q3-lab sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
   "96b19540d3b0d48b": "T3 Connect a rejeté la preuve de connexion de cet appareil",
-  "fb09e84de7893476": ["Q Code sur ", ["host"], " a rejeté la preuve de connexion de cet appareil"],
+  "626db428c7d36398": ["Q3-lab sur ", ["host"], " a rejeté la preuve de connexion de cet appareil"],
   "99764ff16fb386f2": ["Cet appareil n’a pas la permission d’accéder à ", ["host"]],
-  "aa00cd4faf6eadeb": ["Q Code sur ", ["host"], " n’a pas accepté cet appareil"],
-  "7439d416c038bf58": ["Q Code sur ", ["host"], " n’a pas répondu"],
-  "9686d94507d8b9b6": [
+  "2a502aea28f02079": ["Q3-lab sur ", ["host"], " n’a pas accepté cet appareil"],
+  "140baf2ddd4e6aa3": ["Q3-lab sur ", ["host"], " n’a pas répondu"],
+  "0a2db33cb0391445": [
     "Sur ",
     ["host"],
-    ", vérifiez Paramètres > Partage et accès ou exécutez `qcode connect status`."
+    ", vérifiez Paramètres > Partage et accès ou exécutez `q3lab connect status`."
   ],
-  "d38f073e19baca52": "Connectez cet appareil à Internet. Q Code se reconnecte tout seul.",
-  "e6108b30d9be677e": "Patientez un instant. Q Code réessaie tout seul.",
-  "6f0c6d76b0e41106": "Si l’attente se prolonge, rechargez ou redémarrez Q Code sur cet appareil.",
+  "ab97ad7d72cdac32": "Connectez cet appareil à Internet. Q3-lab se reconnecte tout seul.",
+  "53c95dded597be4c": "Patientez un instant. Q3-lab réessaie tout seul.",
+  "a0f5d0a9fb2f6cdc": "Si l’attente se prolonge, rechargez ou redémarrez Q3-lab sur cet appareil.",
   "f121312ffb55e385": [
     "La session de cet appareil sur ",
     ["host"],
@@ -23332,8 +23332,8 @@
     ["host"],
     " qui accorde les permissions nécessaires."
   ],
-  "4dfa7071542e696d": [
-    "Q Code sur ",
+  "a5a5808bce57640e": [
+    "Q3-lab sur ",
     ["host"],
     " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
   ],
@@ -23342,7 +23342,7 @@
   "3db2fe8775c0c11c": "La session de l’environnement a été révoquée.",
   "dfed99393c514126": "Cette session d’environnement a expiré. Actualisez la page ou appairez cet appareil à nouveau.",
   "e86e515f1ecc08b7": "Cette session d’environnement a été révoquée. Appairez cet appareil à nouveau pour rétablir l’accès.",
-  "9cb8592b32ff4041": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez Q Code.",
+  "2b553d13b1f0eb4f": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez Q3-lab.",
   "34bb5bc6948a02bf": [
     "Impossible de charger l’activité de la ",
     [
@@ -23492,7 +23492,7 @@
   "a7ed9f047a895afc": "Ignorer les blocs de code pendant la lecture",
   "c4bc14284dfb850e": "Aperçu",
   "327315889483ee44": "Lit un court extrait avec le fournisseur vocal sélectionné.",
-  "e175d35baaba6c63": "Voici Q Code. La réponse de votre agent est prête à être lue à voix haute.",
+  "7251ebe132e20f2a": "Voici Q3-lab. La réponse de votre agent est prête à être lue à voix haute.",
   "95be9183d2878d55": "Arrêter l’aperçu",
   "92d17671e6a4dff8": "Lire l’aperçu",
   "3b7e02db063aee0c": [
@@ -23530,7 +23530,7 @@
   "1ed563e1ec14a8ef": "Associez cette adresse pour qu’elle continue de fonctionner sans T3 Connect. L’hôte affiche cet appareil dans Partage et accès.",
   "621b9cb6cfa5b290": "Associer directement",
   "4d46008614db6682": "Connectez-vous à cet environnement via T3 Connect avant de l’associer directement.",
-  "839689e65656c3b9": "Mettez à jour Q Code sur cet environnement pour l’associer directement.",
+  "ca024a678c7e4c56": "Mettez à jour Q3-lab sur cet environnement pour l’associer directement.",
   "392aee0f679754d8": "Vous vous êtes déconnecté de T3 Connect pendant l’association.",
   "7277ba8fdbec9bf4": "associé directement",
   "cae9a2562d292fb2": "Supprimé lorsque vous vous déconnectez de T3 Connect ou changez de compte.",
@@ -23658,8 +23658,8 @@
   "36f90da0385c22bf": ["Connexion à ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " n’a pas encore approuvé cet appareil."],
   "9a0dec0467a9d35e": ["Impossible de se connecter à ", ["target"], "."],
-  "f5947ef859659ef9": [["target"], " n’est pas en ligne dans Q Code."],
-  "10a4d7fd6c84c819": "Lancez Q Code dessus, puis reconnectez-vous pour associer sans code d’appairage.",
+  "391800c96a58ef96": [["target"], " n’est pas en ligne dans Q3-lab."],
+  "8fc09c2a6af9a721": "Lancez Q3-lab dessus, puis reconnectez-vous pour associer sans code d’appairage.",
   "fa895ba7c209a3e5": [
     "Votre session sur ",
     {
@@ -23875,7 +23875,7 @@
     ]
   ],
   "c9dfe145a351c5d0": "Widget de l’écran d’accueil",
-  "c701515cc677b31e": "Les widgets de l’écran d’accueil ne sont pas pris en charge sur cette plateforme. La prochaine version de l’app Q Code pour téléphone pourra ajouter ce widget.",
+  "3db260846ca9aaf9": "Les widgets de l’écran d’accueil ne sont pas pris en charge sur cette plateforme. La prochaine version de l’app Q3-lab pour téléphone pourra ajouter ce widget.",
   "a0a40e4f3b7652dd": ["Entrées du ", ["label"]],
   "6bfbb7478e35f0f6": "dictionnaire",
   "08af79b31299d04c": [

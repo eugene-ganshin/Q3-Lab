@@ -466,7 +466,7 @@ function resolveHeadRepositoryNameWithOwner(pullRequest: PullRequestHeadRemoteIn
 
 // Both names `resolvePullRequestWorktreeLocalBranchName` gives a fork pull request's branch.
 function isPullRequestWorktreeLocalBranchName(branch: string): boolean {
-  return /^qcode[/-]pr-\d+[/-]/u.test(branch);
+  return /^q3lab[/-]pr-\d+[/-]/u.test(branch);
 }
 
 const isCommitSha = (value: string) => /^[0-9a-f]{7,64}$/i.test(value);
@@ -488,11 +488,11 @@ function resolvePullRequestWorktreeLocalBranchName(
       .slice(0, -1)
       .some((_, index, segments) => localBranches.has(segments.slice(0, index + 1).join("/"))) &&
     ![...localBranches].some((branch) => branch.startsWith(`${name}/`));
-  const preferred = `qcode/pr-${pullRequest.number}/${suffix}`;
+  const preferred = `q3lab/pr-${pullRequest.number}/${suffix}`;
   if (isCreatable(preferred)) {
     return preferred;
   }
-  const flat = `qcode-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
+  const flat = `q3lab-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
   for (let attempt = 1; ; attempt++) {
     const candidate = attempt === 1 ? flat : `${flat}-${attempt}`;
     if (isCreatable(candidate)) {
@@ -2828,7 +2828,7 @@ export const make = Effect.gen(function* () {
   ) {
     const configuredRef = yield* gitCore.readConfigValue(
       cwd,
-      `branch.${branch}.qcode-merge-base-ref`,
+      `branch.${branch}.q3lab-merge-base-ref`,
     );
     if (configuredRef?.startsWith("refs/heads/") || configuredRef?.startsWith("refs/remotes/")) {
       const configuredBranch = yield* gitCore.resolveBranchName(cwd, configuredRef);
@@ -3262,7 +3262,7 @@ export const make = Effect.gen(function* () {
     });
     const bodyFile = path.join(
       tempDir,
-      `qcode-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `q3lab-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, generated.body).pipe(
       Effect.mapError(
@@ -3523,7 +3523,7 @@ export const make = Effect.gen(function* () {
     }
     const bodyFile = path.join(
       tempDir,
-      `qcode-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `q3lab-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, input.body).pipe(
       Effect.mapError((cause) =>
@@ -4155,7 +4155,7 @@ export const make = Effect.gen(function* () {
     };
   });
 
-  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.qcode-pull-request`;
+  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.q3lab-pull-request`;
 
   const branchPullRequest: GitManager["Service"]["branchPullRequest"] = Effect.fn(
     "branchPullRequest",

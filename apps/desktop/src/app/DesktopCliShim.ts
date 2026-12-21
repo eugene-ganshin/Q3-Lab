@@ -10,7 +10,7 @@ import { makeComponentLogger } from "./DesktopObservability.ts";
 // AppImage mounts change each run; the launcher must mount the image itself.
 const { logInfo, logWarning } = makeComponentLogger("desktop-cli-shim");
 
-export const MARKER = "Written by Q Code: runs the desktop app's bundled qcode CLI.";
+export const MARKER = "Written by Q3-lab: runs the desktop app's bundled q3lab CLI.";
 
 const SERVER_ENTRY = "apps/server/dist/bin.mjs";
 
@@ -19,7 +19,7 @@ const shellWord = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 const cmdText = (value: string) => value.replaceAll("%", "%%");
 const cmdWord = (value: string) => `"${cmdText(value)}"`;
 
-const MOVED = "Q Code has moved or been removed. Open the app once to update this command.";
+const MOVED = "Q3-lab has moved or been removed. Open the app once to update this command.";
 
 export type CliShimTarget =
   | { readonly kind: "appimage"; readonly appImage: string; readonly executableName: string }
@@ -50,11 +50,11 @@ export const renderCliShim = (input: {
             "chcp 65001 >nul",
           ]
         : []),
-      `set "QCODE_CLI_PATH=${cmdText(input.shimPath)}"`,
-      `if not defined QCODE_HOME set "QCODE_HOME=${cmdText(input.t3Home)}"`,
+      `set "Q3LAB_CLI_PATH=${cmdText(input.shimPath)}"`,
+      `if not defined Q3LAB_HOME set "Q3LAB_HOME=${cmdText(input.t3Home)}"`,
       'set "ELECTRON_RUN_AS_NODE=1"',
       // Electron's Windows executable starts without stdin; this tells the CLI to reopen the console.
-      'set "QCODE_DESKTOP_CLI_LAUNCHER=1"',
+      'set "Q3LAB_DESKTOP_CLI_LAUNCHER=1"',
       // A goto, not a parenthesized block: "Program Files (x86)" would close the block early.
       `if exist ${cmdWord(target.executable)} goto run`,
       ...restore,
@@ -71,9 +71,9 @@ export const renderCliShim = (input: {
   const header = [
     "#!/bin/sh",
     `# ${MARKER}`,
-    `export QCODE_CLI_PATH=${shellWord(input.shimPath)}`,
+    `export Q3LAB_CLI_PATH=${shellWord(input.shimPath)}`,
     `home=${shellWord(input.t3Home)}`,
-    'export QCODE_HOME="${QCODE_HOME:-$home}"',
+    'export Q3LAB_HOME="${Q3LAB_HOME:-$home}"',
     "export ELECTRON_RUN_AS_NODE=1",
     `app=${shellWord(target.kind === "appimage" ? target.appImage : target.executable)}`,
     'if [ ! -x "$app" ]; then',
@@ -164,7 +164,7 @@ export const launcherPath = (environment: DesktopEnvironment.DesktopEnvironment[
   environment.path.join(
     environment.baseDir,
     "bin",
-    environment.platform === "win32" ? "qcode.cmd" : "qcode",
+    environment.platform === "win32" ? "q3lab.cmd" : "q3lab",
   );
 
 export const install = Effect.gen(function* () {
@@ -190,7 +190,7 @@ export const install = Effect.gen(function* () {
   return yield* Effect.gen(function* () {
     const existing = yield* fs.readFileString(shimPath).pipe(Effect.option);
     if (Option.isSome(existing) && !existing.value.includes(MARKER)) {
-      yield* logWarning("leaving a qcode launcher the app did not write", { shimPath });
+      yield* logWarning("leaving a q3lab launcher the app did not write", { shimPath });
       return Option.none<string>();
     }
     if (Option.getOrUndefined(existing) !== content) {
@@ -199,12 +199,12 @@ export const install = Effect.gen(function* () {
       const staging = `${shimPath}.${process.pid}.${yield* Random.nextIntBetween(0, 0xffffff)}.tmp`;
       yield* fs.writeFileString(staging, content, { mode: 0o755 });
       yield* fs.rename(staging, shimPath);
-      yield* logInfo("installed qcode launcher", { shimPath });
+      yield* logInfo("installed q3lab launcher", { shimPath });
     }
     return Option.some(shimPath);
   }).pipe(
     Effect.catchCause((cause) =>
-      logWarning("could not install qcode launcher", { shimPath, cause: Cause.pretty(cause) }).pipe(
+      logWarning("could not install q3lab launcher", { shimPath, cause: Cause.pretty(cause) }).pipe(
         Effect.as(Option.none<string>()),
       ),
     ),

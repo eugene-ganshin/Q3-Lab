@@ -398,7 +398,7 @@ export const makeFakeCodexClient = Effect.fn("CodexFakeClient.make")(function* (
       case "initialize":
         return Effect.succeed({
           userAgent:
-            options.userAgent ?? "Q Code/0.200.0 (Linux 6.8.0; x86_64) test (Q Code; 0.1.0)",
+            options.userAgent ?? "Q3-lab/0.200.0 (Linux 6.8.0; x86_64) test (Q3-lab; 0.1.0)",
           codexHome: options.codexHome ?? "/tmp/fake-codex-home",
           platformFamily: "unix",
           platformOs: "linux",

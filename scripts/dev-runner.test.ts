@@ -49,7 +49,7 @@ function mockProcess(exit: number | PlatformError.PlatformError) {
 }
 
 // The runner locks its home on disk, so tests never point it at a shared path.
-const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "qcode-dev-runner-"));
+const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "q3lab-dev-runner-"));
 afterAll(() => NodeFS.rmSync(devServerHome, { recursive: true, force: true }));
 
 const devServerInput = {
@@ -76,7 +76,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           // An inherited value, like one from .env, must not move Vite's bind.
           const env = yield* createDevRunnerEnv({
             mode,
-            baseEnv: { QCODE_DEV_WEB_HOST: "::1" },
+            baseEnv: { Q3LAB_DEV_WEB_HOST: "::1" },
             serverOffset: 0,
             webOffset: 0,
             t3Home: undefined,
@@ -87,7 +87,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             port: undefined,
             devUrl: undefined,
           });
-          assert.equal(env.QCODE_DEV_WEB_HOST, "127.0.0.1");
+          assert.equal(env.Q3LAB_DEV_WEB_HOST, "127.0.0.1");
           assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:6733");
         }),
     );
@@ -109,11 +109,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const byDefault = yield* createDevRunnerEnv({ ...input, baseEnv: {} });
         const optedIn = yield* createDevRunnerEnv({
           ...input,
-          baseEnv: { QCODE_TELEMETRY_ENABLED: "true" },
+          baseEnv: { Q3LAB_TELEMETRY_ENABLED: "true" },
         });
 
-        assert.equal(byDefault.QCODE_TELEMETRY_ENABLED, "false");
-        assert.equal(optedIn.QCODE_TELEMETRY_ENABLED, "true");
+        assert.equal(byDefault.Q3LAB_TELEMETRY_ENABLED, "false");
+        assert.equal(optedIn.Q3LAB_TELEMETRY_ENABLED, "true");
       }),
     );
 
@@ -138,20 +138,20 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
         assert.equal(env.VITE_HTTP_URL, undefined);
         assert.equal(env.VITE_WS_URL, undefined);
-        assert.equal(env.QCODE_PORT, "14773");
+        assert.equal(env.Q3LAB_PORT, "14773");
         // Vite binds 127.0.0.1; a `localhost` pairing link could open another account's ::1.
         assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:6733");
         // Vite binds this even when a HOST from .env would point it elsewhere.
-        assert.equal(env.QCODE_DEV_WEB_HOST, "127.0.0.1");
-        assert.equal(env.QCODE_SINGLE_ORIGIN_DEV, "1");
+        assert.equal(env.Q3LAB_DEV_WEB_HOST, "127.0.0.1");
+        assert.equal(env.Q3LAB_SINGLE_ORIGIN_DEV, "1");
       }),
     );
 
-    it.effect("drops an inherited QCODE_HOST and QCODE_LAN from a parent Q Code server", () =>
+    it.effect("drops an inherited Q3LAB_HOST and Q3LAB_LAN from a parent Q3-lab server", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
-          baseEnv: { QCODE_PORT: "4773", QCODE_HOST: "0.0.0.0", QCODE_LAN: "true" },
+          baseEnv: { Q3LAB_PORT: "4773", Q3LAB_HOST: "0.0.0.0", Q3LAB_LAN: "true" },
           serverOffset: 0,
           webOffset: 0,
           t3Home: undefined,
@@ -163,9 +163,9 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.QCODE_PORT, "14773");
-        assert.equal(env.QCODE_HOST, undefined);
-        assert.equal(env.QCODE_LAN, undefined);
+        assert.equal(env.Q3LAB_PORT, "14773");
+        assert.equal(env.Q3LAB_HOST, undefined);
+        assert.equal(env.Q3LAB_LAN, undefined);
       }),
     );
   });
@@ -188,7 +188,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
   });
 
   describe("runDevRunnerWithInput", () => {
-    it.effect("expands a home-relative Q Code home the way the server does", () =>
+    it.effect("expands a home-relative Q3-lab home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
         const homeFor = (t3Home: string) =>
@@ -206,7 +206,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           }).pipe(
             Effect.provideService(HostProcess.HomeDirectory, "/home/dev"),
-            Effect.map((env) => env.QCODE_HOME),
+            Effect.map((env) => env.Q3LAB_HOME),
           );
 
         assert.equal(yield* homeFor("~/t3-dev"), path.join("/home/dev", "t3-dev"));
@@ -216,16 +216,16 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         assert.equal(yield* homeFor("~someone/t3-dev"), path.resolve("~someone/t3-dev"));
         assert.equal(yield* homeFor("relative/t3-dev"), path.resolve("relative/t3-dev"));
         assert.equal(yield* homeFor("/tmp/t3-dev"), path.resolve("/tmp/t3-dev"));
-        // An explicit ~/.qcode would put state in the live userdata; leaving it implicit selects ~/.qcode/dev.
-        assert.equal(yield* homeFor("~/.qcode"), undefined);
-        assert.equal(yield* homeFor("/home/dev/.qcode/"), undefined);
+        // An explicit ~/.q3lab would put state in the live userdata; leaving it implicit selects ~/.q3lab/dev.
+        assert.equal(yield* homeFor("~/.q3lab"), undefined);
+        assert.equal(yield* homeFor("/home/dev/.q3lab/"), undefined);
       }),
     );
 
     // A shared origin means a remote browser, where unbundled dev's
     // per-module waterfall pays a tailnet round trip per import level. The
     // runner defaults bundled dev on for the spawned stack, but only
-    // defaults: an explicit QCODE_BUNDLED_DEV (even "0") must pass through.
+    // defaults: an explicit Q3LAB_BUNDLED_DEV (even "0") must pass through.
     describe("--share spawn wiring", () => {
       const shareSpawned = (input: {
         readonly ambientBundledDev?: string | undefined;
@@ -292,7 +292,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               HostProcess.Environment,
               input.ambientBundledDev === undefined
                 ? {}
-                : { QCODE_BUNDLED_DEV: input.ambientBundledDev },
+                : { Q3LAB_BUNDLED_DEV: input.ambientBundledDev },
             ),
           );
 
@@ -303,7 +303,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "::" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://[::1]:${env?.QCODE_PORT}`);
+          assert.equal(serve?.at(-1), `http://[::1]:${env?.Q3LAB_PORT}`);
         }),
       );
 
@@ -312,7 +312,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "localhost" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.QCODE_PORT}`);
+          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.Q3LAB_PORT}`);
         }),
       );
     });
@@ -353,18 +353,18 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
             Effect.provideService(HostProcess.Platform, "linux"),
             Effect.provideService(HostProcess.WorkingDirectory, input.cwd),
-            // No ~/.qcode here, so these runs never seed from this machine's install.
+            // No ~/.q3lab here, so these runs never seed from this machine's install.
             Effect.provideService(HostProcess.HomeDirectory, NodePath.join(input.cwd, "home")),
             Effect.provideService(
               HostProcess.Environment,
-              input.ambientHome === undefined ? {} : { QCODE_HOME: input.ambientHome },
+              input.ambientHome === undefined ? {} : { Q3LAB_HOME: input.ambientHome },
             ),
           );
 
-          return captured?.QCODE_HOME;
+          return captured?.Q3LAB_HOME;
         });
 
-      it.effect("prefers the worktree .qcode over an ambient QCODE_HOME", () =>
+      it.effect("prefers the worktree .q3lab over an ambient Q3LAB_HOME", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
@@ -373,17 +373,17 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
-          assert.equal(home, path.join(path.resolve(root), ".qcode"));
+          assert.equal(home, path.join(path.resolve(root), ".q3lab"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("seeds a worktree database from ~/.qcode only when it has none", () =>
+      it.effect("seeds a worktree database from ~/.q3lab only when it has none", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = path.join(root, "home");
-          NodeFS.mkdirSync(path.join(home, ".qcode", "userdata"), { recursive: true });
-          NodeFS.writeFileSync(path.join(home, ".qcode", "userdata", "statev2.sqlite"), "");
+          NodeFS.mkdirSync(path.join(home, ".q3lab", "userdata"), { recursive: true });
+          NodeFS.writeFileSync(path.join(home, ".q3lab", "userdata", "statev2.sqlite"), "");
 
           const spawnedArgs = (seed: boolean | undefined) =>
             Effect.gen(function* () {
@@ -413,11 +413,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.deepStrictEqual(yield* spawnedArgs(false), []);
           const [seedArgs] = yield* spawnedArgs(undefined);
-          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".qcode")]);
+          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".q3lab")]);
 
           // Either database means the worktree already has data.
           for (const name of ["state.sqlite", "statev2.sqlite"]) {
-            const file = path.join(root, ".qcode", "userdata", name);
+            const file = path.join(root, ".q3lab", "userdata", name);
             NodeFS.mkdirSync(path.dirname(file), { recursive: true });
             NodeFS.writeFileSync(file, "");
             assert.deepStrictEqual(yield* spawnedArgs(undefined), []);

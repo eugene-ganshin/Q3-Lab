@@ -114,7 +114,7 @@ function createWindow(
     resizable: false,
     show: false,
     skipTaskbar: true,
-    title: "Q Code Snapshot Animation",
+    title: "Q3-lab Snapshot Animation",
     transparent: true,
     webPreferences: {
       backgroundThrottling: false,

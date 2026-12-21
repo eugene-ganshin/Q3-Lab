@@ -47,13 +47,13 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      // A stale `qcode` earlier on PATH (an old npm/nvm global) makes `qcode service install`
+      // A stale `q3lab` earlier on PATH (an old npm/nvm global) makes `q3lab service install`
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
-        `The installed service launcher speaks protocol ${launcherProtocol}, but qcode@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q-code/main/scripts/install.sh | QCODE_VERSION=${version} sh\`.`,
-        `Check that \`qcode --version\` prints ${version} and that \`which -a qcode\` lists no older qcode (such as an npm or nvm install) first, then run \`~/.local/bin/qcode service install\` (the installer's default path).`,
-        "Updating the desktop app does not update this CLI, and `qcode service update` only repairs the service with whichever CLI runs it.",
+        `The installed service launcher speaks protocol ${launcherProtocol}, but q3lab@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | Q3LAB_VERSION=${version} sh\`.`,
+        `Check that \`q3lab --version\` prints ${version} and that \`which -a q3lab\` lists no older q3lab (such as an npm or nvm install) first, then run \`~/.local/bin/q3lab service install\` (the installer's default path).`,
+        "Updating the desktop app does not update this CLI, and `q3lab service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),
     };
   }
@@ -63,7 +63,7 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      reason: `Could not read this database to confirm qcode@${version} supports it.`,
+      reason: `Could not read this database to confirm q3lab@${version} supports it.`,
     };
   }
   if ("message" in recorded) return { status: "blocked", version, reason: recorded.message };

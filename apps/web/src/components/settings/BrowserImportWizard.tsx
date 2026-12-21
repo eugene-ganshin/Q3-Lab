@@ -290,12 +290,12 @@ function FullDiskAccessStep({
       <DialogHeader>
         <DialogTitle>
           <T>
-            Let Q Code read <Var>{source.name}</Var>&rsquo;s cookies
+            Let Q3-lab read <Var>{source.name}</Var>&rsquo;s cookies
           </T>
         </DialogTitle>
         <DialogDescription>
           <T>
-            To import cookies from <Var>{source.name}</Var>, Q Code needs Full Disk Access. Turn it
+            To import cookies from <Var>{source.name}</Var>, Q3-lab needs Full Disk Access. Turn it
             on in System Settings, then come back to finish the import. You can revoke it again once
             the import is done.
           </T>
@@ -328,8 +328,8 @@ function FullDiskAccessStep({
         {!permission.isReady(["fullDiskAccess"]) ? (
           <p className="mt-3 text-xs text-muted-foreground">
             {stillRequired
-              ? gt`Access is still required. Quit and reopen Q Code if you just allowed it, then retry the import.`
-              : gt`If access doesn't update after you allow it, quit and reopen Q Code, then retry the import.`}
+              ? gt`Access is still required. Quit and reopen Q3-lab if you just allowed it, then retry the import.`
+              : gt`If access doesn't update after you allow it, quit and reopen Q3-lab, then retry the import.`}
           </p>
         ) : null}
       </DialogPanel>

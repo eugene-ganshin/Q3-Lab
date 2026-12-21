@@ -26,10 +26,10 @@ it.each(["prod"])("rejects APP_VARIANT=%j before selecting production IDs", asyn
 });
 
 it.each([
-  [undefined, "com.quantron.qcode", "qcode"],
-  ["production", "com.quantron.qcode", "qcode"],
-  ["development", "com.quantron.qcode.dev", "qcode-dev"],
-  ["preview", "com.quantron.qcode.preview", "qcode-preview"],
+  [undefined, "com.quantron.q3lab", "q3lab"],
+  ["production", "com.quantron.q3lab", "q3lab"],
+  ["development", "com.quantron.q3lab.dev", "q3lab-dev"],
+  ["preview", "com.quantron.q3lab.preview", "q3lab-preview"],
 ])(
   "keeps the iOS and Android identifiers for APP_VARIANT=%j",
   async (value, identifier, scheme) => {
@@ -38,7 +38,7 @@ it.each([
     expect(config.android?.package).toBe(identifier);
     expect(config.scheme).toBe(scheme);
     expect(config.updates?.enabled).toBe(false);
-    // Q Code has its own deep links. The upstream hosted client belongs to T3 Code.
+    // Q3-lab has its own deep links. The upstream hosted client belongs to T3 Code.
     const host = new URL(DEFAULT_HOSTED_APP_URL).host;
     expect(config.ios?.associatedDomains).not.toContain(`applinks:${host}`);
     expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(

@@ -291,7 +291,7 @@ const signalCommand = Command.make("signal", {
         });
       }
       // An agent answers through this command, so its answer is named after its thread.
-      const callingThread = (yield* HostProcess.Environment).QCODE_THREAD_ID?.trim();
+      const callingThread = (yield* HostProcess.Environment).Q3LAB_THREAD_ID?.trim();
       const threadTitle =
         callingThread === undefined || callingThread === ""
           ? undefined
@@ -307,7 +307,7 @@ const signalCommand = Command.make("signal", {
             );
       yield* withThreadTools(
         // Named on the answer to a question it sends.
-        { ...flags, json: false, clientLabel: threadTitle || "qcode workflow signal" },
+        { ...flags, json: false, clientLabel: threadTitle || "q3lab workflow signal" },
         Effect.fn("cli.workflow.signal")(function* (tools) {
           const { delivery, alreadyDelivered } = yield* tools.call(
             "t3_workflow",

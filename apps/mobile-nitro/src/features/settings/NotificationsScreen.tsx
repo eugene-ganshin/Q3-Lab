@@ -153,7 +153,7 @@ export function NotificationsScreen() {
     }
     void alertOpenSettings(
       mNow(msg("Disable notifications")),
-      mNow(msg`Open system Settings to disable notifications for ${{ product: "Q Code" }}.`),
+      mNow(msg`Open system Settings to disable notifications for ${{ product: "Q3-lab" }}.`),
     );
   };
 
@@ -336,7 +336,7 @@ export function NotificationsScreen() {
                 void showAlert(
                   mNow(msg("Couldn't open Settings")),
                   mNow(
-                    msg`Open Android Settings, select ${{ product: "Q Code" }}, then enable Live Updates in Notifications.`,
+                    msg`Open Android Settings, select ${{ product: "Q3-lab" }}, then enable Live Updates in Notifications.`,
                   ),
                 );
               }

@@ -77,7 +77,7 @@ export function resolveVersionMismatch(
     clientVersion: normalizedClientVersion,
     serverVersion: normalizedServerVersion,
     hint: resolve(
-      msg("Version mismatch. Try syncing the client and server to the same Q Code version."),
+      msg("Version mismatch. Try syncing the client and server to the same Q3-lab version."),
     ),
   };
 }
@@ -107,15 +107,15 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} @eugene-ganshin/q-code@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} @eugene-ganshin/q3-lab@${targetVersion}`;
   }
   if (installation?.kind === "t3-launcher") {
-    // An inherited QCODE_HOME would otherwise send the update to a home the launcher is not in.
+    // An inherited Q3LAB_HOME would otherwise send the update to a home the launcher is not in.
     return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} @eugene-ganshin/q-code@${targetVersion}`;
+  return `${runner} @eugene-ganshin/q3-lab@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

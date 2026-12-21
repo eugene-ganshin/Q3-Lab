@@ -84,7 +84,7 @@ it.effect(
             updatedAt: DateTime.add(now, { minutes: 1 }),
           }),
           makeThread(ThreadId.make("shared"), now, {
-            branch: "qcode/bfc349ae",
+            branch: "q3lab/bfc349ae",
             worktreePath: "/link/worktree",
           }),
           makeThread(ThreadId.make("current"), now, {
@@ -100,7 +100,7 @@ it.effect(
             worktreePath: "/other",
           }),
           makeThread(ThreadId.make("archived"), now, {
-            branch: "qcode/bfc349ae",
+            branch: "q3lab/bfc349ae",
             worktreePath: "/worktree",
             archivedAt: now,
           }),
@@ -112,7 +112,7 @@ it.effect(
         yield* Layer.build(
           WorktreeBranchSync.layerWith({
             currentBranch: () => Effect.succeed("union"),
-            branchChanges: Stream.fromIterable([null, "qcode/bfc349ae", "union"]).pipe(
+            branchChanges: Stream.fromIterable([null, "q3lab/bfc349ae", "union"]).pipe(
               Stream.map((refName) => ({ cwd: "/worktree", refName })),
               Stream.ensuring(Deferred.succeed(reconciled, undefined)),
             ),
@@ -132,9 +132,9 @@ it.effect(
             ];
           }),
           [
-            ["shared", "union", "qcode/bfc349ae", "/link/worktree"],
+            ["shared", "union", "q3lab/bfc349ae", "/link/worktree"],
             ["generated", "union", "t3/unify-converter-branches", "/worktree"],
-            ["archived", "union", "qcode/bfc349ae", "/worktree"],
+            ["archived", "union", "q3lab/bfc349ae", "/worktree"],
           ],
         );
       }).pipe(Effect.provide(layer));

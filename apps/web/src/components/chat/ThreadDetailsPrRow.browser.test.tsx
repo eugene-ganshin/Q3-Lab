@@ -144,7 +144,7 @@ const scratchProject = {
   id: ProjectId.make("scratch"),
   environmentId: EnvironmentId.make("environment"),
   title: "No project",
-  workspaceRoot: "/home/user/.qcode/scratch",
+  workspaceRoot: "/home/user/.q3lab/scratch",
   scripts: [],
 };
 const repositoryProject = {

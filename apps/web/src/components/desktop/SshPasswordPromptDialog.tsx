@@ -176,8 +176,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . Q Code passes your response to the local SSH process and keeps it in memory to reuse
-              for this host. Q Code does not write it to disk.
+              . Q3-lab passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. Q3-lab does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

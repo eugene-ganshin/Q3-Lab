@@ -16,8 +16,8 @@ test(
     const environment = await runPromise(
       environmentId(`http://${MOBILE.host}:${MOBILE.serverPort}`),
     );
-    await device.openLink(`qcode-dev://threads/${environment}/${threadId}/terminal`, {
-      app: "com.quantron.qcode.dev",
+    await device.openLink(`q3lab-dev://threads/${environment}/${threadId}/terminal`, {
+      app: "com.quantron.q3lab.dev",
     });
     await device.alert("accept").catch(() => {});
 

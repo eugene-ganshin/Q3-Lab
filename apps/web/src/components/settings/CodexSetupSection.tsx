@@ -493,11 +493,11 @@ function ManagedCodexSetup({
             ? installation?.installedVersion
               ? installation?.source === "local"
                 ? gt`Using your installed Codex · v${{ version: installation.installedVersion }}.`
-                : gt`Managed by Q Code · v${{ version: installation.installedVersion }}.`
+                : gt`Managed by Q3-lab · v${{ version: installation.installedVersion }}.`
               : installation?.source === "local"
                 ? gt`Using your installed Codex.`
-                : gt`Managed by Q Code.`
-            : (installation?.message ?? gt`Q Code downloads and manages Codex for you.`);
+                : gt`Managed by Q3-lab.`
+            : (installation?.message ?? gt`Q3-lab downloads and manages Codex for you.`);
   const accountDescription = finishingSignIn ? (
     gt`Finishing sign-in...`
   ) : installActive ? (
@@ -574,7 +574,7 @@ function ManagedCodexSetup({
     !handoff && auth?.phase === "waiting" && url ? (
       <div className="flex w-full flex-col gap-3 text-xs leading-relaxed text-muted-foreground">
         <p>
-          <T>If sign-in doesn't return to Q Code, paste the URL from the final localhost page.</T>
+          <T>If sign-in doesn't return to Q3-lab, paste the URL from the final localhost page.</T>
         </p>
         <form
           className="flex flex-col gap-2 sm:flex-row sm:items-center"
@@ -633,7 +633,7 @@ function ManagedCodexSetup({
               <T>Other ways to connect</T>
             </summary>
             <Button className="mt-2" size="sm" variant="outline" render={<a href={handoffUrl} />}>
-              <T>Use Q Code desktop for automatic return</T>
+              <T>Use Q3-lab desktop for automatic return</T>
             </Button>
           </details>
         ) : null}
@@ -850,7 +850,7 @@ export function CodexManagedRuntimeFields({
     <>
       <SettingsRow
         title={gt`Binary path`}
-        description={gt`Selected by Q Code.`}
+        description={gt`Selected by Q3-lab.`}
         control={
           <div className="w-full sm:w-80">
             <Input

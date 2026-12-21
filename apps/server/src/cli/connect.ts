@@ -217,8 +217,8 @@ function formatCloudStatus(
           : !status.desired
             ? `Run \`${commands.link}\` to enable T3 Connect.`
             : publishOnly
-              ? "Start Q Code to provision the environment link."
-              : "Start Q Code to provision the environment link and launch its managed tunnel.";
+              ? "Start Q3-lab to provision the environment link."
+              : "Start Q3-lab to provision the environment link and launch its managed tunnel.";
 
   return [
     "T3 Connect",
@@ -367,7 +367,7 @@ function formatAlertBox(text: string): string {
 }
 
 /**
- * Waits for the server that `qcode connect` just started to prove other devices
+ * Waits for the server that `q3lab connect` just started to prove other devices
  * can reach it, so a broken tunnel fails setup instead of looking green.
  */
 export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(function* () {
@@ -387,7 +387,7 @@ export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(
   yield* Console.error(
     formatAlertBox(
       last === null
-        ? "✕ Could not check T3 Connect\n  The Q Code server on this machine did not answer.\n  Fix: run `qcode service status`, then `qcode connect status`."
+        ? "✕ Could not check T3 Connect\n  The Q3-lab server on this machine did not answer.\n  Fix: run `q3lab service status`, then `q3lab connect status`."
         : formatReachabilityFailure(last),
     ),
   );
@@ -523,7 +523,7 @@ export const disconnectCloud = Effect.fn("cloud.cli.disconnect")(function* (opti
 
   if (options.clearAuthorization) {
     yield* Console.log(
-      "Signed out of T3 Connect locally.\nThe background service is managed separately with `qcode service`.",
+      "Signed out of T3 Connect locally.\nThe background service is managed separately with `q3lab service`.",
     );
   }
   return liveResult;
@@ -590,7 +590,7 @@ function formatRelayClientReady(version: string): string {
 const linkEnvironmentForConnect = Effect.fn("cloud.cli.link_environment")(function* (options: {
   readonly headless: boolean;
   readonly publishOnly?: boolean;
-  /** For `qcode up`, where the user already chose T3 Connect: install it quietly, without asking. */
+  /** For `q3lab up`, where the user already chose T3 Connect: install it quietly, without asking. */
   readonly installRelayClient?: boolean;
 }) {
   const publishOnly = options.publishOnly ?? false;
@@ -671,9 +671,9 @@ const connectLinkCommand = Command.make("link", {
             ? "publish agent activity (no managed tunnel)"
             : "make this machine reachable";
           const next = Option.isSome(running)
-            ? `A Q Code server is already running. Restart it to ${purpose}: run \`${yield* resolveHostCliHint("service restart", flags.baseDir)}\` for the background service, or stop the server and start it again.`
+            ? `A Q3-lab server is already running. Restart it to ${purpose}: run \`${yield* resolveHostCliHint("service restart", flags.baseDir)}\` for the background service, or stop the server and start it again.`
             : flags.publishOnly
-              ? `Start Q Code to ${purpose}.`
+              ? `Start Q3-lab to ${purpose}.`
               : `Start the server with \`${yield* resolveHostCliHint("serve", flags.baseDir)}\` to ${purpose}.`;
           yield* Console.log(`✓ Authorized${connectedAs(linked.identity)}\n\nNext\n  ${next}`);
         }
@@ -709,7 +709,7 @@ const mcpUrlCommand = Command.make("url", {
       if (Option.isNone(running)) {
         return yield* new CliError.UserError({
           cause: "server-not-running",
-          userMessage: `No running Q Code server uses ${config.baseDir}. Start Q Code, then retry.`,
+          userMessage: `No running Q3-lab server uses ${config.baseDir}. Start Q3-lab, then retry.`,
         });
       }
       const { origin, connectTunnel } = running.value;
@@ -725,7 +725,7 @@ const mcpUrlCommand = Command.make("url", {
           (cause) =>
             new CliError.UserError({
               cause,
-              userMessage: "Could not reach the running Q Code server.",
+              userMessage: "Could not reach the running Q3-lab server.",
             }),
         ),
       );
@@ -885,13 +885,13 @@ const connectPublishCommand = Command.make("publish", {
         // A desired managed link already covers publishing and must not be downgraded.
         if (yield* CliState.readCliDesiredCloudLink) {
           yield* Console.log(
-            "A T3 Connect link is already pending. Start Q Code to finish provisioning it; publishing starts once it links.",
+            "A T3 Connect link is already pending. Start Q3-lab to finish provisioning it; publishing starts once it links.",
           );
           return;
         }
         yield* CliState.setCliDesiredCloudLink(true, "publish_only");
         yield* Console.log(
-          "Restart Q Code to finish authorizing this environment to publish (no managed tunnel is created).",
+          "Restart Q3-lab to finish authorizing this environment to publish (no managed tunnel is created).",
         );
       }),
     ),
@@ -916,7 +916,7 @@ const connectLogoutCommand = Command.make("logout", {
   ),
 );
 
-// `qcode connect` itself is `qcode up --connect`, in up.ts.
+// `q3lab connect` itself is `q3lab up --connect`, in up.ts.
 export const connectSubcommands = [
   connectLoginCommand,
   connectLinkCommand,

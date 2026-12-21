@@ -93,7 +93,7 @@ export interface BackendReadinessProbe {
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows QCODE_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows Q3LAB_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -1072,7 +1072,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
                       yield* reportStartupFailure(
                         m(
                           msg(
-                            "This version of Q Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
+                            "This version of Q3-lab does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
                           ),
                         ),
                         "incompatible-database",

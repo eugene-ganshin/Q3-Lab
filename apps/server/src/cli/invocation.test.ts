@@ -30,102 +30,102 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const bin = yield* fs.makeTempDirectoryScoped();
-    yield* fs.writeFileString(path.join(bin, "qcode"), "#!/bin/sh\n", { mode: 0o755 });
+    yield* fs.writeFileString(path.join(bin, "q3lab"), "#!/bin/sh\n", { mode: 0o755 });
     return bin;
   });
 
   it.effect("keeps a user-installed Node reachable when the command runs under sudo", () =>
     Effect.gen(function* () {
-      const npx = "/home/theo/.npm/_npx/abc/node_modules/@eugene-ganshin/q-code/dist/bin.mjs";
+      const npx = "/home/theo/.npm/_npx/abc/node_modules/@eugene-ganshin/q3-lab/dist/bin.mjs";
       expect(yield* rootCommand({ node: "/usr/bin/node", entry: npx })).toBe(
-        "sudo npx @eugene-ganshin/q-code browser setup",
+        "sudo npx @eugene-ganshin/q3-lab browser setup",
       );
       expect(
         yield* rootCommand({ node: "/home/theo/.nvm/versions/node/v24/bin/node", entry: npx }),
-      ).toBe('sudo env "PATH=$PATH" npx @eugene-ganshin/q-code browser setup');
+      ).toBe('sudo env "PATH=$PATH" npx @eugene-ganshin/q3-lab browser setup');
       expect(
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
-          entry: "/home/theo/.local/lib/node_modules/@eugene-ganshin/q-code/dist/bin.mjs",
+          entry: "/home/theo/.local/lib/node_modules/@eugene-ganshin/q3-lab/dist/bin.mjs",
           path: yield* pathWithT3,
         }),
-      ).toBe('sudo env "PATH=$PATH" qcode browser setup');
+      ).toBe('sudo env "PATH=$PATH" q3lab browser setup');
     }),
   );
 
-  it.effect("names this install's launcher when qcode is not on PATH", () =>
+  it.effect("names this install's launcher when q3lab is not on PATH", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
-      const shim = path.join(home, ".local bin", "qcode");
+      const shim = path.join(home, ".local bin", "q3lab");
       yield* fs.makeDirectory(path.dirname(shim), { recursive: true });
       yield* fs.writeFileString(shim, "#!/bin/sh\n", { mode: 0o755 });
       const desktop = {
         node: "/tmp/.mount_T3abc/t3code",
         entry: "/tmp/.mount_T3abc/resources/app.asar/apps/server/dist/bin.mjs",
-        env: { QCODE_CLI_PATH: shim },
+        env: { Q3LAB_CLI_PATH: shim },
       };
 
       expect(yield* rootCommand(desktop)).toBe(`sudo '${shim}' browser setup`);
 
-      // An unrelated `qcode` on PATH, such as an older npm global, is another install's CLI.
+      // An unrelated `q3lab` on PATH, such as an older npm global, is another install's CLI.
       expect(yield* rootCommand({ ...desktop, path: yield* pathWithT3 })).toBe(
         `sudo '${shim}' browser setup`,
       );
 
-      // The link the app installs onto PATH leads to its own launcher, so plain `qcode` is right.
+      // The link the app installs onto PATH leads to its own launcher, so plain `q3lab` is right.
       const linked = yield* fs.makeTempDirectoryScoped();
-      yield* fs.symlink(shim, path.join(linked, "qcode"));
+      yield* fs.symlink(shim, path.join(linked, "q3lab"));
       expect(yield* rootCommand({ ...desktop, path: linked })).toBe(
-        'sudo env "PATH=$PATH" qcode browser setup',
+        'sudo env "PATH=$PATH" q3lab browser setup',
       );
 
       expect(
         yield* rootCommand({
-          node: "/opt/t3/qcode",
-          entry: "/opt/t3/qcode",
+          node: "/opt/t3/q3lab",
+          entry: "/opt/t3/q3lab",
           executable: true,
         }),
-      ).toBe("sudo /opt/t3/qcode browser setup");
+      ).toBe("sudo /opt/t3/q3lab browser setup");
 
       // A standalone executable started directly (systemd, no launcher) is still this install.
       expect(
         yield* rootCommand({
-          node: "/opt/t3/qcode",
-          entry: "/opt/t3/qcode",
+          node: "/opt/t3/q3lab",
+          entry: "/opt/t3/q3lab",
           executable: true,
           path: yield* pathWithT3,
         }),
-      ).toBe("sudo /opt/t3/qcode browser setup");
+      ).toBe("sudo /opt/t3/q3lab browser setup");
 
-      // A global npm launcher runs the downloaded executable; PATH's `qcode` is that launcher.
+      // A global npm launcher runs the downloaded executable; PATH's `q3lab` is that launcher.
       const prefix = path.join(home, "npm");
       const npmLauncher = path.join(
         prefix,
-        "lib/node_modules/@eugene-ganshin/q-code/bin/qcode.mjs",
+        "lib/node_modules/@eugene-ganshin/q3-lab/bin/q3lab.mjs",
       );
       yield* fs.makeDirectory(path.dirname(npmLauncher), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
       yield* fs.writeFileString(
-        path.join(prefix, "lib/node_modules/@eugene-ganshin/q-code/package.json"),
-        `{"name":"@eugene-ganshin/q-code","version":"${packageJson.version}"}`,
+        path.join(prefix, "lib/node_modules/@eugene-ganshin/q3-lab/package.json"),
+        `{"name":"@eugene-ganshin/q3-lab","version":"${packageJson.version}"}`,
       );
-      yield* fs.symlink(npmLauncher, path.join(prefix, "bin/qcode"));
+      yield* fs.symlink(npmLauncher, path.join(prefix, "bin/q3lab"));
       expect(
         yield* rootCommand({
-          node: "/home/theo/.qcode/runtime/versions/1.0.0/qcode",
-          entry: "/home/theo/.qcode/runtime/versions/1.0.0/qcode",
+          node: "/home/theo/.q3lab/runtime/versions/1.0.0/q3lab",
+          entry: "/home/theo/.q3lab/runtime/versions/1.0.0/q3lab",
           executable: true,
           path: path.join(prefix, "bin"),
-          env: { QCODE_NPM_LAUNCHER_PATH: npmLauncher },
+          env: { Q3LAB_NPM_LAUNCHER_PATH: npmLauncher },
         }),
-      ).toBe('sudo env "PATH=$PATH" qcode browser setup');
+      ).toBe('sudo env "PATH=$PATH" q3lab browser setup');
 
       expect(
-        yield* rootCommand({ ...desktop, env: { QCODE_CLI_PATH: path.join(home, "gone") } }),
-      ).toBe('sudo env "PATH=$PATH" qcode browser setup');
+        yield* rootCommand({ ...desktop, env: { Q3LAB_CLI_PATH: path.join(home, "gone") } }),
+      ).toBe('sudo env "PATH=$PATH" q3lab browser setup');
     }),
   );
 });
@@ -136,13 +136,13 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const executable = path.join(root, ".qcode/runtime/versions/1.0.0/qcode");
+      const executable = path.join(root, ".q3lab/runtime/versions/1.0.0/q3lab");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
-        ["npm/_npx/hash/node_modules/@eugene-ganshin/q-code/dist/bin.mjs", "npx"],
-        ["npm/_npx/hash/node_modules/@eugene-ganshin/q-code/bin/qcode.mjs", "npx"],
-        ["pnpm/dlx/hash/node_modules/@eugene-ganshin/q-code/dist/bin.mjs", "pnpm-dlx"],
+        ["npm/_npx/hash/node_modules/@eugene-ganshin/q3-lab/dist/bin.mjs", "npx"],
+        ["npm/_npx/hash/node_modules/@eugene-ganshin/q3-lab/bin/q3lab.mjs", "npx"],
+        ["pnpm/dlx/hash/node_modules/@eugene-ganshin/q3-lab/dist/bin.mjs", "pnpm-dlx"],
         [".bun/install/cache/t3/dist/bin.mjs", "bunx"],
       ] as const) {
         const entry = path.join(root, relative);
@@ -150,16 +150,16 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"@eugene-ganshin/q-code","version":"${packageJson.version}","bin":{"qcode":"./bin/qcode.mjs"}}`,
+          `{"name":"@eugene-ganshin/q3-lab","version":"${packageJson.version}","bin":{"q3lab":"./bin/q3lab.mjs"}}`,
         );
-        const launchedBy = entry.endsWith("qcode.mjs");
+        const launchedBy = entry.endsWith("q3lab.mjs");
         const installation = yield* resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.Arguments, [launchedBy ? executable : "node", entry]),
           Effect.provideService(HostProcess.ExecutablePath, executable),
           Effect.provideService(HostProcess.IsExecutable, launchedBy),
           Effect.provideService(
             HostProcess.Environment,
-            launchedBy ? { QCODE_NPM_LAUNCHER_PATH: entry } : {},
+            launchedBy ? { Q3LAB_NPM_LAUNCHER_PATH: entry } : {},
           ),
         );
         expect(installation).toEqual({ kind });
@@ -173,15 +173,15 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-      const packageRoot = path.join(prefix, "lib/node_modules/@eugene-ganshin/q-code");
+      const packageRoot = path.join(prefix, "lib/node_modules/@eugene-ganshin/q3-lab");
       const entry = path.join(packageRoot, "dist/bin.mjs");
-      const globalBin = path.join(prefix, "bin/qcode");
+      const globalBin = path.join(prefix, "bin/q3lab");
       yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
       yield* fs.makeDirectory(path.dirname(globalBin), { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         path.join(packageRoot, "package.json"),
-        '{"name":"@eugene-ganshin/q-code","version":"0.0.45","bin":{"qcode":"./dist/bin.mjs"}}',
+        '{"name":"@eugene-ganshin/q3-lab","version":"0.0.45","bin":{"q3lab":"./dist/bin.mjs"}}',
       );
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.Arguments, ["node", entry]),
@@ -192,7 +192,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.symlink(entry, globalBin);
       expect(yield* resolve).toEqual({ kind: "npm-global", prefix });
       yield* fs.remove(globalBin);
-      yield* fs.writeFileString(globalBin, "an unrelated qcode command");
+      yield* fs.writeFileString(globalBin, "an unrelated q3lab command");
       expect(yield* resolve).toBeNull();
       expect(yield* resolve.pipe(Effect.provideService(HostProcess.Platform, "win32"))).toBeNull();
     }),
@@ -203,20 +203,20 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
-      // The install script's launcher names ~/.qcode, which here links to a home elsewhere.
-      const executable = path.join(root, "data/qcode/runtime/versions/1.0.0/qcode");
-      const launcher = path.join(root, "bin/qcode");
+      // The install script's launcher names ~/.q3lab, which here links to a home elsewhere.
+      const executable = path.join(root, "data/q3lab/runtime/versions/1.0.0/q3lab");
+      const launcher = path.join(root, "bin/q3lab");
       const copy = path.join(root, "bin/t3-copy");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(executable, "", { mode: 0o755 });
       yield* fs.writeFileString(copy, "", { mode: 0o755 });
-      yield* fs.symlink(path.join(root, "data/qcode"), path.join(root, ".qcode"));
-      yield* fs.symlink(path.join(root, ".qcode/runtime/versions/1.0.0/qcode"), launcher);
-      // Earlier PATH entries hold a directory and a non-executable file named qcode.
-      yield* fs.makeDirectory(path.join(root, "shadow-dir/qcode"), { recursive: true });
+      yield* fs.symlink(path.join(root, "data/q3lab"), path.join(root, ".q3lab"));
+      yield* fs.symlink(path.join(root, ".q3lab/runtime/versions/1.0.0/q3lab"), launcher);
+      // Earlier PATH entries hold a directory and a non-executable file named q3lab.
+      yield* fs.makeDirectory(path.join(root, "shadow-dir/q3lab"), { recursive: true });
       yield* fs.makeDirectory(path.join(root, "shadow-file"));
-      yield* fs.writeFileString(path.join(root, "shadow-file/qcode"), "");
+      yield* fs.writeFileString(path.join(root, "shadow-file/q3lab"), "");
       const resolve = (invokedAs: string, PATH = "shadow-dir:shadow-file:bin") =>
         resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.ExecutablePath, executable),
@@ -227,9 +227,9 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
           Effect.provideService(HostProcess.HomeDirectory, root),
           Effect.provideService(HostProcess.Platform, "linux"),
         );
-      const baseDir = path.join(root, ".qcode");
+      const baseDir = path.join(root, ".q3lab");
 
-      expect(yield* resolve("qcode")).toEqual({ kind: "t3-launcher", launcher, baseDir });
+      expect(yield* resolve("q3lab")).toEqual({ kind: "t3-launcher", launcher, baseDir });
       expect(yield* resolve(launcher)).toEqual({ kind: "t3-launcher", launcher, baseDir });
       expect(yield* resolve(executable)).toBeNull();
       expect(yield* resolve(copy)).toBeNull();
@@ -238,7 +238,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.remove(launcher);
       yield* fs.writeFileString(
         launcher,
-        posixLauncherScript(path.join(root, ".qcode/runtime/versions/1.0.0/qcode")),
+        posixLauncherScript(path.join(root, ".q3lab/runtime/versions/1.0.0/q3lab")),
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({

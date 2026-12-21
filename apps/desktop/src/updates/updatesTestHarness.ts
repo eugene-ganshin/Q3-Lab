@@ -208,9 +208,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          QCODE_HOME: `/tmp/t3-desktop-updates-test-${process.pid}`,
-          QCODE_DESKTOP_MOCK_UPDATES: "true",
-          QCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+          Q3LAB_HOME: `/tmp/t3-desktop-updates-test-${process.pid}`,
+          Q3LAB_DESKTOP_MOCK_UPDATES: "true",
+          Q3LAB_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
           ...options.env,
         }),
       ),
@@ -336,9 +336,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
     Layer.provideMerge(layerSettings),
     Layer.provideMerge(
       DesktopConfig.layerTest({
-        QCODE_HOME: `/tmp/t3-desktop-updates-test-${process.pid}`,
-        QCODE_DESKTOP_MOCK_UPDATES: "true",
-        QCODE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+        Q3LAB_HOME: `/tmp/t3-desktop-updates-test-${process.pid}`,
+        Q3LAB_DESKTOP_MOCK_UPDATES: "true",
+        Q3LAB_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
         ...options.env,
       }),
     ),

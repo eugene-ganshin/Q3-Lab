@@ -196,7 +196,7 @@ struct HomeWidgetQuery: EntityQuery {
 
 struct HomeWidgetConfigurationIntent: WidgetConfigurationIntent {
   static let title: LocalizedStringResource = "Agent Widget"
-  static let description = IntentDescription("Choose a widget an agent made in Q Code.")
+  static let description = IntentDescription("Choose a widget an agent made in Q3-lab.")
 
   @Parameter(title: "Widget")
   var widget: HomeWidgetEntity?
@@ -261,7 +261,7 @@ struct HomeWidget: Widget {
       HomeWidgetView(entry: entry)
     }
     .configurationDisplayName("Custom Widget")
-    .description("Show a widget an agent made for you in Q Code.")
+    .description("Show a widget an agent made for you in Q3-lab.")
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }
@@ -337,7 +337,7 @@ private struct HomeWidgetView: View {
       case .deleted:
         message(entry.payload?.text?.deleted ?? "This widget was deleted", colors: colors)
       case .empty:
-        message(entry.payload?.text?.empty ?? "Ask an agent in Q Code to make a widget", colors: colors)
+        message(entry.payload?.text?.empty ?? "Ask an agent in Q3-lab to make a widget", colors: colors)
       }
     }
 

@@ -128,12 +128,12 @@ export function renderAppImageUrlHandler(input: {
 }): string {
   return [
     "#!/bin/sh",
-    "# Written by Q Code: opens links in the AppImage without mounting it again.",
+    "# Written by Q3-lab: opens links in the AppImage without mounting it again.",
     `app=${shellWord(input.appImagePath)}`,
     `exe=${shellWord(input.executablePath)}`,
     `pid=${input.pid}`,
     ...(Option.isSome(input.t3Home)
-      ? [`[ -n "$QCODE_HOME" ] || export QCODE_HOME=${shellWord(input.t3Home.value)}`]
+      ? [`[ -n "$Q3LAB_HOME" ] || export Q3LAB_HOME=${shellWord(input.t3Home.value)}`]
       : []),
     'if [ -O "/proc/$pid" ] && [ "$(readlink "/proc/$pid/exe")" = "$exe" ]; then',
     '  mount="/proc/$pid/root${exe%/*}"',
@@ -216,7 +216,7 @@ export const make = Effect.gen(function* () {
 
   const writeDesktopEntry = Effect.gen(function* () {
     // Distribution packages that run on a shared Electron set
-    // QCODE_DESKTOP_LAUNCHER_PATH, because process.execPath is that Electron.
+    // Q3LAB_DESKTOP_LAUNCHER_PATH, because process.execPath is that Electron.
     // Inside the mounted AppImage, process.execPath points at a transient
     // /tmp/.mount_* path — the handler must reach the AppImage itself.
     const launcherPath = Option.getOrUndefined(environment.desktopLauncherPath);

@@ -201,7 +201,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { QCODE_RELAY_URL: "https://relay.example.test" } }),
+          ConfigProvider.fromEnv({ env: { Q3LAB_RELAY_URL: "https://relay.example.test" } }),
         ),
       );
       const layerHarnessDeps = Layer.mergeAll(
@@ -592,7 +592,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
       const result = yield* relink.pipe(
         Effect.provide(
           ConfigProvider.layer(
-            ConfigProvider.fromEnv({ env: { QCODE_RELAY_URL: "https://relay.example.test" } }),
+            ConfigProvider.fromEnv({ env: { Q3LAB_RELAY_URL: "https://relay.example.test" } }),
           ),
         ),
         Effect.flip,

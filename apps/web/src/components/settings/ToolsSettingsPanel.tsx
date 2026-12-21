@@ -689,7 +689,7 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from Q Code`}
+        aria-label={gt`Remove ${{ server: name }} from Q3-lab`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
@@ -710,13 +710,13 @@ function RemoveMcpServer({
               ) : null}
               {source === "agent" ? (
                 <T>
-                  Agents in Q Code will stop loading this server. The original config stays in
+                  Agents in Q3-lab will stop loading this server. The original config stays in
                   place. You can turn it back on under Found in your agents.
                 </T>
               ) : source.transport.type === "http" ? (
-                <T>Q Code signs out unless another configuration uses this sign-in.</T>
+                <T>Q3-lab signs out unless another configuration uses this sign-in.</T>
               ) : (
-                <T>Agents stop getting it from Q Code.</T>
+                <T>Agents stop getting it from Q3-lab.</T>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -879,7 +879,7 @@ function McpGatewayServerRow({
               size="sm"
               variant="outline"
               disabled={!canEdit}
-              aria-label={gt`Turn ${{ server: server.name }} back on for agents in Q Code`}
+              aria-label={gt`Turn ${{ server: server.name }} back on for agents in Q3-lab`}
               onClick={() =>
                 void save({
                   environmentId,
@@ -1030,17 +1030,17 @@ function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: gt({ context: "MCP server status" })`Turned off`,
-        detail: gt`Turned off in settings. Q Code still holds its sign-in.`,
+        detail: gt`Turned off in settings. Q3-lab still holds its sign-in.`,
       };
     case "signed-in-local":
       return {
         label: gt({ context: "MCP server runs locally as a command" })`Local`,
-        detail: gt`Runs on this machine. Q Code still holds its sign-in.`,
+        detail: gt`Runs on this machine. Q3-lab still holds its sign-in.`,
       };
     case "signed-in-insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; Q Code won't send it a sign-in. Q Code still holds its sign-in.`,
+        detail: gt`Plain HTTP to another machine; Q3-lab won't send it a sign-in. Q3-lab still holds its sign-in.`,
       };
     case "unreachable":
       return {
@@ -1069,7 +1069,7 @@ function mcpServerNoteCopy(
     case "insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; Q Code won't send it a sign-in.`,
+        detail: gt`Plain HTTP to another machine; Q3-lab won't send it a sign-in.`,
       };
     case "turned-off":
       return {
@@ -1174,7 +1174,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in Q Code`}
+        aria-label={gt`Turn ${{ server: name }} back on for agents in Q3-lab`}
         disabled={!canSwitch}
         onClick={() => {
           if (perServerUpdates) {
@@ -1203,7 +1203,7 @@ function AgentMcpServerRows({
       title={gt`Found in your agents`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to Q Code without changing
+          Servers from your agents' own configs. Adding one copies it to Q3-lab without changing
           their files.
         </T>
       }
@@ -1383,10 +1383,10 @@ function AgentMcpServerRows({
                     render={
                       <span className="inline-flex cursor-default items-center gap-1 text-xs leading-5 text-muted-foreground" />
                     }
-                    label={gt`Already in Q Code.`}
+                    label={gt`Already in Q3-lab.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to Q Code">Added</T>
+                    <T context="agent MCP server already added to Q3-lab">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1396,7 +1396,7 @@ function AgentMcpServerRows({
                         className="inline-flex cursor-default items-center gap-1.5 rounded-xs text-xs leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       />
                     }
-                    label={gt`Uses SSE, which Q Code doesn't support.`}
+                    label={gt`Uses SSE, which Q3-lab doesn't support.`}
                   >
                     <span aria-hidden className="size-2 shrink-0 rounded-full bg-warning" />
                     <T context="agent MCP server uses unsupported transport">Unsupported</T>
@@ -1406,11 +1406,11 @@ function AgentMcpServerRows({
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={gt`Add ${{ server: server.name }} to Q Code`}
+                      aria-label={gt`Add ${{ server: server.name }} to Q3-lab`}
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to Q Code">Add</T>
+                      <T context="verb, adds an agent's MCP server to Q3-lab">Add</T>
                     </Button>
                   </EditControl>
                 )}

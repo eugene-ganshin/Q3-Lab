@@ -2,7 +2,7 @@ import Foundation
 
 /// Hands an intent to the app's JS runtime and waits for its answer.
 ///
-/// Intents never go through the public URL scheme: any web page can open `qcodenitro://`, and these
+/// Intents never go through the public URL scheme: any web page can open `q3labnitro://`, and these
 /// send prompts and run tasks. The app installs `handler` at launch; extensions leave it nil.
 nonisolated enum T3IntentDispatch {
   nonisolated(unsafe) static var handler: (@Sendable (String) async throws -> String)?
@@ -31,10 +31,10 @@ nonisolated enum T3IntentError: Error, CustomLocalizedStringResourceConvertible 
 
   var localizedStringResource: LocalizedStringResource {
     switch self {
-    case .appUnavailable: "Open Q Code and try again."
-    case .timedOut: "Q Code didn't answer in time. Check that your environment is connected."
+    case .appUnavailable: "Open Q3-lab and try again."
+    case .timedOut: "Q3-lab didn't answer in time. Check that your environment is connected."
     case .failed(let message?): "\(message)"
-    case .failed(nil): "Q Code couldn't do that."
+    case .failed(nil): "Q3-lab couldn't do that."
     }
   }
 }

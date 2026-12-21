@@ -15,8 +15,8 @@ const SUPPORTED = ["darwin-arm64", "linux-arm64", "linux-x64", "win32-arm64", "w
 const TERMINATE_GRACE_MS = 5_000;
 
 function t3Home() {
-  const raw = (process.env.QCODE_HOME || "").trim();
-  if (raw === "") return path.join(os.homedir(), ".qcode");
+  const raw = (process.env.Q3LAB_HOME || "").trim();
+  if (raw === "") return path.join(os.homedir(), ".q3lab");
   if (raw === "~") return os.homedir();
   if (raw.startsWith("~/") || raw.startsWith("~\\")) return path.join(os.homedir(), raw.slice(2));
   return path.resolve(raw);
@@ -64,7 +64,7 @@ async function download(url, file) {
         shown = step;
         const percent = total ? ` ${step}%` : "";
         process.stderr.write(
-          `\r\x1b[2Kqcode: downloading Q Code ${version}${percent} (${(received / 1048576).toFixed(1)} MB)`,
+          `\r\x1b[2Kq3lab: downloading Q3-lab ${version}${percent} (${(received / 1048576).toFixed(1)} MB)`,
         );
       }
     }
@@ -75,13 +75,13 @@ async function download(url, file) {
   return hash.digest("hex");
 }
 
-const executable = (dir) => path.join(dir, process.platform === "win32" ? "qcode.exe" : "qcode");
+const executable = (dir) => path.join(dir, process.platform === "win32" ? "q3lab.exe" : "q3lab");
 
 async function install(dir, key) {
-  const archive = `qcode-${version}-${key}.${process.platform === "win32" ? "zip" : "tar.gz"}`;
+  const archive = `q3lab-${version}-${key}.${process.platform === "win32" ? "zip" : "tar.gz"}`;
   const base = (
-    process.env.QCODE_RELEASE_BASE_URL ||
-    "https://github.com/eugene-ganshin/q-code/releases/download"
+    process.env.Q3LAB_RELEASE_BASE_URL ||
+    "https://github.com/eugene-ganshin/q3-lab/releases/download"
   ).replace(/\/+$/, "");
   const sums = await (await get(`${base}/v${version}/SHA256SUMS`)).text();
   const expected = /^([0-9a-f]{64})\s+\*?(.+)$/im;
@@ -154,7 +154,7 @@ function publish(staging, dir) {
   } catch (error) {
     if (error.code !== "EEXIST") throw error;
     throw new Error(
-      `another qcode is installing ${version}. If none is running, delete ${lock} and try again.`,
+      `another q3lab is installing ${version}. If none is running, delete ${lock} and try again.`,
       { cause: error },
     );
   }
@@ -180,8 +180,8 @@ async function main() {
   const key = `${process.platform}-${process.arch}`;
   if (!SUPPORTED.includes(key)) {
     throw new Error(
-      `no Q Code CLI build is available for ${key} (supported: ${SUPPORTED.join(", ")}).\n` +
-        "The desktop app is at https://github.com/eugene-ganshin/q-code/releases",
+      `no Q3-lab CLI build is available for ${key} (supported: ${SUPPORTED.join(", ")}).\n` +
+        "The desktop app is at https://github.com/eugene-ganshin/q3-lab/releases",
     );
   }
   const dir = path.join(t3Home(), "runtime", "versions", version);
@@ -191,8 +191,8 @@ async function main() {
   const ipc = process.send !== undefined;
   const child = spawn(executable(dir), process.argv.slice(2), {
     stdio: ipc ? ["inherit", "inherit", "inherit", "ipc"] : "inherit",
-    // The executable lives in the Q Code home, so this is how it knows npm launched it.
-    env: { ...process.env, QCODE_NPM_LAUNCHER_PATH: import.meta.filename },
+    // The executable lives in the Q3-lab home, so this is how it knows npm launched it.
+    env: { ...process.env, Q3LAB_NPM_LAUNCHER_PATH: import.meta.filename },
   });
   if (ipc) {
     process.on("message", (message) => child.connected && child.send(message));
@@ -238,7 +238,7 @@ function killTree(child) {
 
 function executableError(key, detail) {
   return new Error(
-    `could not run Q Code ${version} for ${key}: ${detail}` +
+    `could not run Q3-lab ${version} for ${key}: ${detail}` +
       (process.platform === "linux"
         ? "\nThe Linux release requires glibc; musl-based systems such as Alpine are not supported. Use a glibc-based Linux environment."
         : ""),
@@ -246,7 +246,7 @@ function executableError(key, detail) {
 }
 
 function fail(error) {
-  process.stderr.write(`qcode: ${error.message}\n`);
+  process.stderr.write(`q3lab: ${error.message}\n`);
   process.exit(1);
 }
 

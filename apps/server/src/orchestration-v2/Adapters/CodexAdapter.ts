@@ -2045,7 +2045,7 @@ const CODEX_THREAD_ENV_CONFIG_KEY = `shell_environment_policy.set.${PortScanner.
 
 /**
  * One app-server serves every Codex thread on an instance, so each frame is routed to the
- * Q Code thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
+ * Q3-lab thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
  */
 function makeCodexProtocolThreadRouter() {
   const threadIdsByNativeId = new Map<string, ThreadId>();
@@ -2238,7 +2238,7 @@ export const openCodexAppServerClient: (
   );
   yield* trackAgentProcess(agentScope, scope, handle.pid, "codex");
   if (unit !== undefined) yield* agentScope.hold(unit, handle.pid);
-  // Its shells carry each thread's QCODE_THREAD_ID, so port discovery reads listeners' threads.
+  // Its shells carry each thread's Q3LAB_THREAD_ID, so port discovery reads listeners' threads.
   yield* Effect.acquireRelease(Effect.sync(portDiscovery.trackAgent), (release) =>
     Effect.sync(release),
   );
@@ -2265,7 +2265,7 @@ export const openCodexAppServerClient: (
     windowsShellThreads: Effect.gen(function* () {
       const binding = yield* WindowsProcessEnvironment.NativeBinding;
       if (binding === null) return [];
-      // MCP servers also inherit QCODE_THREAD_ID. Codex stamps CODEX_THREAD_ID on its shells.
+      // MCP servers also inherit Q3LAB_THREAD_ID. Codex stamps CODEX_THREAD_ID on its shells.
       const processes = WindowsProcessEnvironment.readNativeWindowsProcessEnvironments(
         binding,
         jobPids(unit),
@@ -7381,7 +7381,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                         context,
                         `mcp-approval-save-failed:${artifacts.request.id}`,
                         "Tool approval not saved",
-                        `Approved ${projectApproval.tool} for this call only. Q Code couldn't save the project approval and will ask again next time.`,
+                        `Approved ${projectApproval.tool} for this call only. Q3-lab couldn't save the project approval and will ask again next time.`,
                         "warning",
                       ),
                   }),
@@ -10858,7 +10858,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                   catch: () =>
                     new ProviderMcpSignInError({
                       server,
-                      detail: `Codex returned a sign-in page for ${server} that Q Code can't open.`,
+                      detail: `Codex returned a sign-in page for ${server} that Q3-lab can't open.`,
                     }),
                 });
                 const redirectUri = params.get("redirect_uri");

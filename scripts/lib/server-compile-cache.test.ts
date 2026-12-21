@@ -26,7 +26,7 @@ it.each([
       ],
       {
         encoding: "utf8",
-        env: { ...process.env, QCODE_DESKTOP_UNTRUSTED_BUNDLE: untrusted ? "true" : "" },
+        env: { ...process.env, Q3LAB_DESKTOP_UNTRUSTED_BUNDLE: untrusted ? "true" : "" },
       },
     );
     expect(result.status, result.stderr).toBe(0);

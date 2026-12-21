@@ -117,8 +117,8 @@ export type SettingsLinkScreen =
       >;
     };
 
-/** Custom schemes (`qcodenitro`, `qcodenitro-dev`, `qcode`, `qcode-dev`, `qcode-preview`) and hosted universal links. */
-const APP_SCHEME = /^(?:qcodenitro(?:-dev)?|qcode(?:-dev|-preview)?):\/*/i;
+/** Custom schemes (`q3labnitro`, `q3labnitro-dev`, `q3lab`, `q3lab-dev`, `q3lab-preview`) and hosted universal links. */
+const APP_SCHEME = /^(?:q3labnitro(?:-dev)?|q3lab(?:-dev|-preview)?):\/*/i;
 const HOSTED_UNIVERSAL_LINK = /^https:\/\/app\.t3\.codes(?:\/|$|\?|#)/i;
 const IGNORED_LIFECYCLE_LINK =
   /:\/\/(?:expo-development-client|expo-sharing|incoming-share)(?:\/|$|\?|#)/i;
@@ -182,7 +182,7 @@ function withHost<A extends object>(link: A, host: string | null): A & { readonl
 }
 
 /**
- * The screen `href` opens: a `qcodenitro://`, `qcode://`, or `https://app.t3.codes/...` URL, or an
+ * The screen `href` opens: a `q3labnitro://`, `q3lab://`, or `https://app.t3.codes/...` URL, or an
  * app path such as a notification's `/threads/<environmentId>/<threadId>`. `null` for unsupported URLs.
  */
 export function parseAppLink(href: string): AppLink | null {

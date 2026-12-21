@@ -67,7 +67,7 @@ const args = process.argv.slice(2);
 const [mode, ref] = args;
 const preview = mode === "--preview";
 const check = mode === "--check";
-const usage = "Usage: node scripts/q-code/merge.ts [--preview <ref> | --write | --check [base]]";
+const usage = "Usage: node scripts/q3-lab/merge.ts [--preview <ref> | --write | --check [base]]";
 if (mode === "--help") {
   console.log(usage);
   process.exit(0);
@@ -92,7 +92,7 @@ function audit(base: string) {
     "packages",
     "infra",
     ":!**/i18n/translations/**",
-    ":!scripts/q-code/**",
+    ":!scripts/q3-lab/**",
   ];
   const diff = git([
     "diff",

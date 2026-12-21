@@ -130,7 +130,7 @@ function isLiveActivitiesEnabled(): boolean {
 }
 
 function appUrlScheme(bundleId: string): string {
-  return bundleId.endsWith(".dev") ? "qcodenitro-dev" : "qcodenitro";
+  return bundleId.endsWith(".dev") ? "q3labnitro-dev" : "q3labnitro";
 }
 
 /** Resolves false only when the relay rejected this registration. */
@@ -417,7 +417,7 @@ export function armLiveActivityForLocalWork(input: {
       const nowIso = new Date().toISOString();
       const props = {
         text: agentActivityText(1, m),
-        title: "Q Code",
+        title: "Q3-lab",
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
         updatedAt: nowIso,

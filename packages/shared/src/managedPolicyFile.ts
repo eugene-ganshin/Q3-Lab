@@ -29,7 +29,7 @@ export class ManagedPolicyFileError extends Schema.TaggedError<ManagedPolicyFile
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_MANAGED_POLICY;
 
   override get message(): string {
-    return `Q Code cannot use the managed policy at ${this.path}: ${this.reason}. It will not start until an administrator fixes this.`;
+    return `Q3-lab cannot use the managed policy at ${this.path}: ${this.reason}. It will not start until an administrator fixes this.`;
   }
 }
 
@@ -37,13 +37,13 @@ export class ManagedPolicyFileError extends Schema.TaggedError<ManagedPolicyFile
 export function managedPolicyPath(platform: NodeJS.Platform): string {
   switch (platform) {
     case "darwin":
-      return "/Library/Application Support/QCode/policy.json";
+      return "/Library/Application Support/Q3Lab/policy.json";
     case "win32":
       // Not ProgramData, where a user can create the folder first and own it; and not
       // %ProgramFiles%, which a user can point somewhere they write.
-      return "C:\\Program Files\\QCode\\policy.json";
+      return "C:\\Program Files\\Q3Lab\\policy.json";
     default:
-      return "/etc/qcode/policy.json";
+      return "/etc/q3lab/policy.json";
   }
 }
 
@@ -97,7 +97,7 @@ export const readManagedPolicyFile = Effect.fn("readManagedPolicyFile")(function
 
 /** Where a configuration profile's managed preferences land on macOS. */
 export const MACOS_MANAGED_PREFERENCES_PATH = `/Library/Managed Preferences/${APP_ID}.plist`;
-const WINDOWS_POLICY_SUBKEY = "SOFTWARE\\Policies\\Quantron\\QCode";
+const WINDOWS_POLICY_SUBKEY = "SOFTWARE\\Policies\\Quantron\\Q3Lab";
 /**
  * The registry key Group Policy and Intune write to on Windows. It holds either the Group Policy
  * template's values, one per control, or a `Policy` string with the whole policy as JSON.
@@ -430,7 +430,7 @@ function windowsPolicyDocument(
     }
     if (Object.hasOwn(WINDOWS_POLICY_GROUPS, value.name)) continue;
     if (!Object.hasOwn(WINDOWS_POLICY_VALUES, value.name)) {
-      return { error: `${value.name} is not a Q Code policy value` };
+      return { error: `${value.name} is not a Q3-lab policy value` };
     }
     const field = WINDOWS_POLICY_VALUES[value.name as keyof typeof WINDOWS_POLICY_VALUES];
     if (field.type === "boolean") {
@@ -457,7 +457,7 @@ function windowsPolicyDocument(
   if (Object.keys(document).length === 1) return { document: undefined };
   // The schema would name `["organization"]`, which an admin cannot map to a Group Policy setting.
   if (document.organization === undefined) {
-    return { error: "set the Organization policy whenever another Q Code policy is set" };
+    return { error: "set the Organization policy whenever another Q3-lab policy is set" };
   }
   return { document };
 }
@@ -531,7 +531,7 @@ const readPlatformPolicy = Effect.fnUntraced(function* (
               path,
               reason:
                 cause.code === undefined
-                  ? "this Q Code install cannot load its registry reader; reinstall Q Code"
+                  ? "this Q3-lab install cannot load its registry reader; reinstall Q3-lab"
                   : `the registry cannot be read (${cause.message})`,
               cause,
             }),
@@ -564,11 +564,11 @@ const readPlatformPolicy = Effect.fnUntraced(function* (
       const list = Object.keys(WINDOWS_POLICY_LISTS).find(
         (name) => name.toLowerCase() === subkey.toLowerCase(),
       );
-      if (list === undefined) return yield* refuse(`${subkey} is not a Q Code policy key`);
+      if (list === undefined) return yield* refuse(`${subkey} is not a Q3-lab policy key`);
       const checkboxes = yield* readKey(`${WINDOWS_POLICY_SUBKEY}\\${subkey}`);
       if (checkboxes === undefined) continue;
       if (checkboxes.subkeys.length > 0) {
-        return yield* refuse(`${subkey}\\${checkboxes.subkeys[0]} is not a Q Code policy key`);
+        return yield* refuse(`${subkey}\\${checkboxes.subkeys[0]} is not a Q3-lab policy key`);
       }
       values.push(...checkboxes.values.map((value) => ({ ...value, key: list })));
     }

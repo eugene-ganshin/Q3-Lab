@@ -3,9 +3,9 @@
     "details": [
       {
         "appIDs": [
-          "ARK85ZXQ4Z.com.quantron.qcode",
-          "ARK85ZXQ4Z.com.quantron.qcode.preview",
-          "ARK85ZXQ4Z.com.quantron.qcode.dev"
+          "ARK85ZXQ4Z.com.quantron.q3lab",
+          "ARK85ZXQ4Z.com.quantron.q3lab.preview",
+          "ARK85ZXQ4Z.com.quantron.q3lab.dev"
         ],
         "components": [{ "/": "/threads/*" }]
       }

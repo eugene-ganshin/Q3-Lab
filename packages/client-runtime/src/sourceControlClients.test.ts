@@ -137,7 +137,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://github.com/t3tools/t3code/commit/0a1b2c3",
       "https://github.com/t3tools/t3code",
       "https://github.com/t3tools/t3code/pull/abc",
-      "https://gitlab.com/quantron/qcode/-/issues/12",
+      "https://gitlab.com/quantron/q3lab/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",

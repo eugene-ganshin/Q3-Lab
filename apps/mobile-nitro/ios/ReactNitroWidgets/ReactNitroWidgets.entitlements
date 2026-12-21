@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.quantron.qcode.nitro</string>
+		<string>group.com.quantron.q3lab.nitro</string>
 	</array>
 </dict>
 </plist>

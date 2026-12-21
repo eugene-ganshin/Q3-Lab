@@ -156,9 +156,9 @@ function getAppStateFromPath(path: string, options: Parameters<typeof getStateFr
 const appLinking = {
   prefixes: [
     Linking.createURL("/"),
-    "qcode://",
-    "qcode-dev://",
-    "qcode-preview://",
+    "q3lab://",
+    "q3lab-dev://",
+    "q3lab-preview://",
     DEFAULT_HOSTED_APP_URL,
   ],
   config: { initialRouteName: "Home" },

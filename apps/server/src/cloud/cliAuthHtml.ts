@@ -1,15 +1,15 @@
 export type LoopbackAuthorizationStage = "dev" | "nightly" | "latest";
 
-declare const __QCODE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __Q3LAB_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
 
 function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
-  return typeof __QCODE_BUILD_CHANNEL__ === "undefined" ? "dev" : __QCODE_BUILD_CHANNEL__;
+  return typeof __Q3LAB_BUILD_CHANNEL__ === "undefined" ? "dev" : __Q3LAB_BUILD_CHANNEL__;
 }
 
 const stageBrands = {
-  dev: "Q Code (Dev)",
-  nightly: "Q Code (Nightly)",
-  latest: "Q Code",
+  dev: "Q3-lab (Dev)",
+  nightly: "Q3-lab (Nightly)",
+  latest: "Q3-lab",
 } as const satisfies Record<LoopbackAuthorizationStage, string>;
 
 export function renderLoopbackAuthorizationCompleteHtml(

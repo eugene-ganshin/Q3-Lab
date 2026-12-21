@@ -1,6 +1,6 @@
 {
-  "634c3a113dad76a6": "Échec du démarrage de Q Code",
-  "b256562c5147efca": "Ce home T3 n’est pas disponible",
+  "5f8da6867aabfb9f": "Échec du démarrage de Q3-lab",
+  "d6269b9eb1db7d13": "Ce home T3 n’est pas disponible",
   "a296e790f9a214aa": ["Passer à ", ["requestedApp"], " ?"],
   "0ce4afa127b42905": [
     "Le changement fermera ",
@@ -17,7 +17,7 @@
     ["requestedApp"],
     " vous-même pour continuer."
   ],
-  "ff96a4227e55a8f5": "Saisissez l’URL racine d’un serveur de développement Q Code actif sur cet appareil, votre réseau local ou votre tailnet.",
+  "37f2a7d1cdf46711": "Saisissez l’URL racine d’un serveur de développement Q3-lab actif sur cet appareil, votre réseau local ou votre tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
@@ -32,31 +32,31 @@
   "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
   "542df728e6d87def": "Consultez la page des versions pour trouver une mise à jour.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "99da6f24a937ffbf": "La politique gérée de votre organisation a empêché Q Code de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
+  "9025a15dad06f3c0": "La politique gérée de votre organisation a empêché Q3-lab de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
-  "7cda5e3dbc6d9f97": "Cette version de Q Code ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
+  "5fdb2ce837e297da": "Cette version de Q3-lab ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
-  "49c4ce520c775c9b": [
+  "eb51de654786d978": [
     "Version ",
     ["version"],
-    ". Q Code réessaie en arrière-plan. Journaux : ",
+    ". Q3-lab réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
-  "31782bae56b3650c": "Q Code n’a pas pu démarrer",
+  "9e6c007d796f365a": "Q3-lab n’a pas pu démarrer",
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "0f48f7cddb6b0efc": "Q Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
+  "1eb7dc6b6595f174": "Q3-lab utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "db87bcffdc701cb9": "Retour au backend Windows pour que Q Code puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "ad825019bf598a11": "Un autre serveur Q Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `qcode update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `qcode service uninstall` puis, si besoin, réinstallez avec `qcode service install` depuis une CLI à jour. Utilisez `npx @eugene-ganshin/q-code@latest` si `qcode` est absent ou obsolète, et passez `--base-dir` avec le home T3 du service à chaque commande. Rouvrez ensuite Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "cd4fc802ed2ff6b7": [
-    "Un autre serveur Q Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `qcode update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `qcode service uninstall` puis, si besoin, réinstallez avec `qcode service install` depuis une CLI à jour. Utilisez `npx @eugene-ganshin/q-code@latest` si `qcode` est absent ou obsolète, et passez `",
+  "8f4b32124996c484": "Retour au backend Windows pour que Q3-lab puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
+  "2e264bf732793fb3": "Un autre serveur Q3-lab, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `q3lab update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `q3lab service uninstall` puis, si besoin, réinstallez avec `q3lab service install` depuis une CLI à jour. Utilisez `npx @eugene-ganshin/q3-lab@latest` si `q3lab` est absent ou obsolète, et passez `--base-dir` avec le home T3 du service à chaque commande. Rouvrez ensuite Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
+  "ff489da9eee1d69f": [
+    "Un autre serveur Q3-lab, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `q3lab update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `q3lab service uninstall` puis, si besoin, réinstallez avec `q3lab service install` depuis une CLI à jour. Utilisez `npx @eugene-ganshin/q3-lab@latest` si `q3lab` est absent ou obsolète, et passez `",
     ["flag"],
-    "` à chaque commande. Rouvrez ensuite Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "` à chaque commande. Rouvrez ensuite Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "5b9fa571bcc50147": [
-    "Le service en arrière-plan de Q Code utilise ce home Q Code (PID ",
+  "91e29eadb39faa99": [
+    "Le service en arrière-plan de Q3-lab utilise ce home Q3-lab (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -64,32 +64,32 @@
     ["version"],
     "). Arrêtez-le avec `",
     ["command"],
-    "`, puis rouvrez Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "`, puis rouvrez Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "6221a1eafabb8226": [
-    "Le service en arrière-plan de Q Code utilise ce home Q Code (PID ",
+  "b289192220166e7b": [
+    "Le service en arrière-plan de Q3-lab utilise ce home Q3-lab (PID ",
     ["pid"],
     ", port ",
     ["port"],
     "). Arrêtez-le avec `",
     ["command"],
-    "`, puis rouvrez Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "`, puis rouvrez Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "357b90ea2e2377f0": [
-    "Un autre serveur Q Code (par exemple `qcode serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+  "06dfe00ac0160fa3": [
+    "Un autre serveur Q3-lab (par exemple `q3lab serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Si une app Q Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Q3-lab sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "ca67401355a1f206": [
-    "Un autre serveur Q Code (par exemple `qcode serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+  "19f893d1715426ec": [
+    "Un autre serveur Q3-lab (par exemple `q3lab serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Si une app Q Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Q Code. Vous pouvez aussi définir un QCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Q3-lab sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Q3-lab. Vous pouvez aussi définir un Q3LAB_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
   "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
@@ -100,17 +100,17 @@
   "bec9cd92b8557fb9": "Configurer l’accessibilité",
   "b4083a48aa3b4572": "Configurer l’accès complet au disque",
   "399c67c8d01fcfa7": "Fermer l’assistant d’autorisations",
-  "3ee8169b5ccd8bda": "↑ Faites glisser Q Code dans la liste ci-dessus",
-  "7d535ffe562dea08": "Faites glisser Q Code vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
+  "0da3be41bd547957": "↑ Faites glisser Q3-lab dans la liste ci-dessus",
+  "891543f5e3c364f2": "Faites glisser Q3-lab vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
   "8930286b4c6e67d8": "Aucune autorité de confiance n’a émis ce certificat.",
   "fafa28a9a0c86ad8": "Ce certificat ne correspond pas à cette adresse.",
   "534feb3050ddeb82": "Ce certificat a expiré ou n’est pas encore valide.",
   "b5c3a0e2519a5be0": [["origin"], " veut utiliser votre caméra et votre micro"],
   "b1ae3d5ae4066f18": [["origin"], " veut utiliser votre micro"],
   "fae6dfa023d0a4a4": [["origin"], " veut utiliser votre caméra"],
-  "01d1f9f3eb828cfe": "macOS a empêché Q Code d’utiliser votre caméra et votre micro",
-  "1a8a503344c0b265": "macOS a empêché Q Code d’utiliser votre micro",
-  "5e0f853ea92eae5c": "macOS a empêché Q Code d’utiliser votre caméra",
+  "c489c963e090cd21": "macOS a empêché Q3-lab d’utiliser votre caméra et votre micro",
+  "d0c089d96555fe82": "macOS a empêché Q3-lab d’utiliser votre micro",
+  "3267d29abbe8f5b8": "macOS a empêché Q3-lab d’utiliser votre caméra",
   "c345d00924a92be1": "Ouvrir",
   "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
@@ -123,7 +123,7 @@
   "b6885e2f5a4dda1a": ["Empreinte : ", ["fingerprint"]],
   "adb80c5e0028772a": "Faites-lui confiance uniquement si vous savez que ce certificat appartient au site. Effacer les cookies de ce profil de navigateur l’oublie.",
   "08b5d738539b7463": ["Impossible de faire confiance au certificat de ", ["host"]],
-  "2269228397753a1d": "Q Code n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
+  "57299f174e97b261": "Q3-lab n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
@@ -131,7 +131,7 @@
     ["origin"],
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
-  "376d785aa9e96a6c": "Autorisez Q Code dans Réglages Système › Confidentialité et sécurité, puis redémarrez Q Code.",
+  "cad0e676112eb126": "Autorisez Q3-lab dans Réglages Système › Confidentialité et sécurité, puis redémarrez Q3-lab.",
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
   "91e43e48467582a4": "Quitter cette page ?",
@@ -144,19 +144,19 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Vous êtes à jour !",
-  "027c0d67500fecdd": ["Q Code ", ["version"], " est actuellement la version la plus récente."],
+  "da533c1c0cebcce4": ["Q3-lab ", ["version"], " est actuellement la version la plus récente."],
   "bc180ba81f137d59": "Mise à jour disponible",
-  "7514cc6ef0d619cf": "Une nouvelle version de Q Code est disponible.",
-  "37b8cfdde86b34d8": ["Vous utilisez Q Code ", ["version"], "."],
+  "4037e818ba20dc5a": "Une nouvelle version de Q3-lab est disponible.",
+  "dd36715ad86aee8f": ["Vous utilisez Q3-lab ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
   "6b1b0f96f8c91702": "Téléchargement de la mise à jour",
-  "196fe63e8d0e2a23": "Une nouvelle version de Q Code est déjà en cours de téléchargement.",
-  "fe4150ecf3c91007": ["Q Code ", ["version"], " est déjà en cours de téléchargement."],
+  "77aec5ac7861a78b": "Une nouvelle version de Q3-lab est déjà en cours de téléchargement.",
+  "fd29cdf1763e5c16": ["Q3-lab ", ["version"], " est déjà en cours de téléchargement."],
   "e53efea34895f488": "Mise à jour prête",
-  "3cf1d17a26f84dd1": "Une nouvelle version de Q Code est prête à être installée.",
-  "3eabd8f853bf06fb": ["Q Code ", ["version"], " est prêt à être installé."],
-  "d3593f0d559650e5": "Q Code va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
+  "fc7cc8f2c8b53115": "Une nouvelle version de Q3-lab est prête à être installée.",
+  "fbbfd461d51fc80b": ["Q3-lab ", ["version"], " est prêt à être installé."],
+  "03a3bb5d05f4ad1b": "Q3-lab va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
   "fd5639b545281ae6": "Impossible de rechercher des mises à jour.",
@@ -217,7 +217,7 @@
   "212f81a832f97856": "Tout ramener au premier plan",
   "b6cdad5a66a21f36": "Aide",
   "cfbdf75fdb0c8102": "Interface personnalisée",
-  "6ed420e1b28351ee": "Q Code chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
+  "208f4517a2146f8b": "Q3-lab chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
   "8186594f19285dea": "URL du serveur de développement ou dossier de compilation",
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",
@@ -237,7 +237,7 @@
   "a99041bf11de0677": "Configuration du bureau",
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Mise à jour manuelle requise",
-  "b7329b9504540eac": ["Q Code ", ["version"], " est disponible."],
+  "1132afe482dfcdb7": ["Q3-lab ", ["version"], " est disponible."],
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
   "9836bb67559ddebc": "Voir les téléchargements"
 }

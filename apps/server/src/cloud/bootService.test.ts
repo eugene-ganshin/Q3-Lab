@@ -55,7 +55,7 @@ it.each([
       BootService.renderBootServiceTask(plan, windowsTaskOptions),
   ],
 ] as const)("reads the launcher back out of %s", (_, baseDir, render) => {
-  const program = `${baseDir}/runtime/versions/1.2.3/qcode`;
+  const program = `${baseDir}/runtime/versions/1.2.3/q3lab`;
   expect(
     BootService.bootServiceProgramOf(
       render({ program: [program, "__service-launcher"], baseDir, logPath: "/log", unitPath: "" }),
@@ -83,7 +83,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     "systemd",
     "user",
   );
-  const baseDir = path.join(home, ".qcode");
+  const baseDir = path.join(home, ".q3lab");
   const statePath = path.join(baseDir, "runtime", "service-state.json");
   const runtime = pinnedRuntimePaths(path, baseDir, "1.2.3", platform);
   yield* fs.makeDirectory(path.dirname(runtime.entryPath), { recursive: true });
@@ -125,9 +125,9 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       commands.push(command);
       const marker = path.join(baseDir, "runtime", DESKTOP_UPDATE_RESTART_MARKER_FILE);
       if (
-        command === "systemctl --user stop qcode.service" ||
-        command === "systemctl --user disable --now qcode.service" ||
-        command === "systemctl --user restart --no-block qcode.service" ||
+        command === "systemctl --user stop q3lab.service" ||
+        command === "systemctl --user disable --now q3lab.service" ||
+        command === "systemctl --user restart --no-block q3lab.service" ||
         command.startsWith("launchctl bootout --wait ") ||
         (input.command === SCHTASKS && input.args[0] === "/End")
       ) {
@@ -149,7 +149,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       if (
         !failed &&
-        (command === "systemctl --user enable qcode.service" ||
+        (command === "systemctl --user enable q3lab.service" ||
           command.startsWith("launchctl enable "))
       ) {
         control.enabled = true;
@@ -176,18 +176,18 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       // The manager loads units only from its own unit directory.
       const unitOutsideManager =
-        command === "systemctl --user enable qcode.service" &&
-        !(yield* fs.exists(path.join(managerUnitDir, "qcode.service")));
+        command === "systemctl --user enable q3lab.service" &&
+        !(yield* fs.exists(path.join(managerUnitDir, "q3lab.service")));
       // A timed-out stop may still stop the service.
       if (
-        command === "systemctl --user stop qcode.service" ||
+        command === "systemctl --user stop q3lab.service" ||
         command.startsWith("launchctl bootout --wait ")
       ) {
         control.active = false;
       }
       if (
         control.stateAfterStop !== undefined &&
-        (command === "systemctl --user stop qcode.service" ||
+        (command === "systemctl --user stop q3lab.service" ||
           command.startsWith("launchctl bootout --wait "))
       ) {
         yield* fs.writeFileString(statePath, control.stateAfterStop);
@@ -257,7 +257,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     cliVersion = "1.2.3",
     serviceBaseDir = baseDir,
     insideService = false,
-    hostExecPath = "/usr/bin/qcode",
+    hostExecPath = "/usr/bin/q3lab",
     underSudo = false,
   ) =>
     Effect.gen(function* () {
@@ -298,8 +298,8 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   : { PATH: environmentPath }),
                 ...(insideService
                   ? {
-                      QCODE_BOOT_SERVICE_UNIT:
-                        platform === "win32" ? "qcode-task.xml" : "qcode.service",
+                      Q3LAB_BOOT_SERVICE_UNIT:
+                        platform === "win32" ? "q3lab-task.xml" : "q3lab.service",
                     }
                   : {}),
                 ...(underSudo ? { SUDO_USER: "julius" } : {}),
@@ -508,7 +508,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           : path.join(home, ".config"),
         "systemd",
         "user",
-        "qcode.service",
+        "q3lab.service",
       );
       expect(yield* service.status).toMatchObject({ installed: false, unitPath });
       const plan = yield* service.install();
@@ -525,7 +525,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
       expect(plan.program).toEqual([runtime.entryPath, "__service-launcher"]);
       const unit = yield* fs.readFileString(plan.unitPath);
-      expect(unit).not.toContain("QCODE_INSTALL_BIN_DIR");
+      expect(unit).not.toContain("Q3LAB_INSTALL_BIN_DIR");
       expect(unit).toContain(`ExecStart=${runtime.entryPath} __service-launcher`);
       expect(unit).not.toContain("ManagedOOMPreference=");
       expect(yield* service.status).toMatchObject({
@@ -555,7 +555,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.exists(unitPath)).toBe(false);
       expect((yield* discoveredService.status).installed).toBe(false);
       // systemd can take 90s to stop, exceeding the runner's 60s default.
-      expect(timeouts.get("systemctl --user disable --now qcode.service")).toEqual(
+      expect(timeouts.get("systemctl --user disable --now q3lab.service")).toEqual(
         Duration.seconds(120),
       );
     }),
@@ -665,7 +665,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(error).toMatchObject({
         _tag: "BootServiceUpdatePendingError",
         recoveryCommand: expect.stringContaining(
-          "/runtime/versions/1.2.3/qcode' __service-launcher",
+          "/runtime/versions/1.2.3/q3lab' __service-launcher",
         ),
       });
       expect(yield* fs.readFileString(statePath)).toBe(pendingState);
@@ -694,9 +694,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
         ),
       ).toEqual([
-        "systemctl --user stop qcode.service",
-        "systemctl --user reset-failed qcode.service",
-        "systemctl --user restart qcode.service",
+        "systemctl --user stop q3lab.service",
+        "systemctl --user reset-failed q3lab.service",
+        "systemctl --user restart q3lab.service",
       ]);
     }),
   );
@@ -709,7 +709,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         const path = yield* Path.Path;
         const envPath = path.join(baseDir, SERVICE_ENV_FILE);
         const envBytes = new TextEncoder().encode(
-          '# user configuration\r\nQCODE_TOKEN="literal $HOME # token"',
+          '# user configuration\r\nQ3LAB_TOKEN="literal $HOME # token"',
         );
         yield* fs.writeFile(envPath, envBytes);
         yield* service.install();
@@ -726,7 +726,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.4",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/qcode");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/q3lab");
         expect(
           commands.filter(
             (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
@@ -747,7 +747,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.5",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/qcode");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/q3lab");
         expect((yield* latest.status).current).toBe(true);
         expect(
           yield* fs.exists(path.join(path.dirname(statePath), SERVICE_RESTART_PENDING_FILE)),
@@ -766,7 +766,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(markersAtStop).toEqual([false]);
       expect(control.active).toBe(true);
 
-      control.failCommand = "systemctl --user stop qcode.service";
+      control.failCommand = "systemctl --user stop q3lab.service";
       let ran = false;
       const stopFailure = yield* service
         .withStopped(
@@ -787,12 +787,12 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands).toEqual([
-        "systemctl --user is-enabled qcode.service",
-        "systemctl --user is-active qcode.service",
-        "systemctl --user stop qcode.service",
+        "systemctl --user is-enabled q3lab.service",
+        "systemctl --user is-active q3lab.service",
+        "systemctl --user stop q3lab.service",
         "repair",
-        "systemctl --user reset-failed qcode.service",
-        "systemctl --user restart qcode.service",
+        "systemctl --user reset-failed q3lab.service",
+        "systemctl --user restart q3lab.service",
       ]);
       expect(control.active).toBe(true);
       control.enabled = false;
@@ -802,8 +802,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       control.enabled = false;
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
-      expect(commands).toContain("systemctl --user stop qcode.service");
-      expect(commands).not.toContain("systemctl --user restart qcode.service");
+      expect(commands).toContain("systemctl --user stop q3lab.service");
+      expect(commands).not.toContain("systemctl --user restart q3lab.service");
       expect(control.active).toBe(false);
       control.enabled = true;
       control.active = true;
@@ -817,7 +817,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("restart and install leave a service that serves another Q Code home alone", () =>
+  it.effect("restart and install leave a service that serves another Q3-lab home alone", () =>
     Effect.gen(function* () {
       const { service, fs, baseDir, commands, makeService } = yield* makeHarness();
       const plan = yield* service.install();
@@ -825,7 +825,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const path = yield* Path.Path;
       const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "t3-other-home-" });
 
-      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".qcode"));
+      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".q3lab"));
       commands.length = 0;
       expect(yield* other.restart).toBe("skipped");
       const refused = yield* other.install().pipe(Effect.flip);
@@ -865,7 +865,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
 
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
-      expect(commands).not.toContain("systemctl --user stop qcode.service");
+      expect(commands).not.toContain("systemctl --user stop q3lab.service");
       expect(result).toMatchObject({ handedOff: true, logPath: plan.logPath });
       const handoffs = invocations.filter(({ command }) => command === "systemd-run");
       expect(handoffs).toHaveLength(1);
@@ -875,7 +875,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         "--quiet",
         `--property=StandardOutput=append:${plan.logPath}`,
         `--property=StandardError=append:${plan.logPath}`,
-        "--setenv=QCODE_BOOT_SERVICE_UNIT=",
+        "--setenv=Q3LAB_BOOT_SERVICE_UNIT=",
         pinnedRuntimePaths(path, baseDir, "1.2.4", "linux").entryPath,
         "service",
         "install",
@@ -891,7 +891,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
       expect(control.active).toBe(true);
-      expect(commands).not.toContain("systemctl --user stop qcode.service");
+      expect(commands).not.toContain("systemctl --user stop q3lab.service");
     }),
   );
 
@@ -926,7 +926,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(markersAtPreparation.at(-1)).toBe(false);
         expect(markersAtStop).toEqual([]);
 
-        const queueCommand = "systemctl --user restart --no-block qcode.service";
+        const queueCommand = "systemctl --user restart --no-block q3lab.service";
         control.failCommand = queueCommand;
         expect((yield* inside.restart.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
         expect(markersAtStop).toEqual([true]);
@@ -946,9 +946,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(commands).toEqual([
           "systemctl --user daemon-reload",
           `/bin/sh -c ${RESTORE_OOMD_WATCH_SCRIPT}`,
-          "systemctl --user enable qcode.service",
-          "systemctl --user reset-failed qcode.service",
-          "systemctl --user restart --no-block qcode.service",
+          "systemctl --user enable q3lab.service",
+          "systemctl --user reset-failed q3lab.service",
+          "systemctl --user restart --no-block q3lab.service",
         ]);
         expect(outcome).toBe("queued");
         expect(markersAtStop).toEqual([true, true, true]);
@@ -986,9 +986,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
             (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
           ),
         ).toEqual([
-          "systemctl --user stop qcode.service",
-          "systemctl --user reset-failed qcode.service",
-          "systemctl --user restart qcode.service",
+          "systemctl --user stop q3lab.service",
+          "systemctl --user reset-failed q3lab.service",
+          "systemctl --user restart q3lab.service",
         ]);
       }
     }),
@@ -1004,7 +1004,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
 
       expect(
         plan.unitPath.endsWith(
-          path.join("Library", "LaunchAgents", "com.quantron.qcode.service.plist"),
+          path.join("Library", "LaunchAgents", "com.quantron.q3lab.service.plist"),
         ),
       ).toBe(true);
       expect(yield* fs.readFileString(plan.unitPath)).toContain(
@@ -1015,7 +1015,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(yield* fs.readFileString(plan.unitPath)).toContain(
-        `    <string>${path.join(launcherDir, "qcode")}</string>\n    <string>__service-launcher</string>`,
+        `    <string>${path.join(launcherDir, "q3lab")}</string>\n    <string>__service-launcher</string>`,
       );
       expect(yield* service.status).toMatchObject({
         current: true,
@@ -1043,7 +1043,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect((yield* service.status).installed).toBe(false);
       expect(commands.some((command) => command.startsWith("systemctl "))).toBe(false);
       // launchd can take 90s to bootout; the runner's 60s default could let bootstrap race it.
-      expect(timeouts.get("launchctl bootout --wait gui/501/com.quantron.qcode.service")).toEqual(
+      expect(timeouts.get("launchctl bootout --wait gui/501/com.quantron.q3lab.service")).toEqual(
         Duration.seconds(120),
       );
     }),
@@ -1059,7 +1059,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const running = yield* fs.open(program ?? "", { flag: "r" });
 
       const newer = yield* makeService(undefined, "1.2.4");
-      const newerEntry = path.join(plan.baseDir, "runtime", "versions", "1.2.4", "qcode");
+      const newerEntry = path.join(plan.baseDir, "runtime", "versions", "1.2.4", "q3lab");
       yield* fs.writeFileString(newerEntry, "#!/bin/sh\n# 1.2.4\n");
       yield* newer.install();
 
@@ -1084,7 +1084,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const task = decodeServiceUnit(yield* fs.readFile(plan.unitPath));
 
       expect(plan.unitPath).toBe(
-        path.join(path.dirname(plan.baseDir), "AppData", "Local", "qcode", "qcode-task.xml"),
+        path.join(path.dirname(plan.baseDir), "AppData", "Local", "q3lab", "q3lab-task.xml"),
       );
       expect(BootService.bootServiceProgramOf(task)).toBe(runtime.entryPath);
       expect(BootService.bootServiceBaseDirOf(task)).toBe(plan.baseDir);
@@ -1097,8 +1097,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith(`${SCHTASKS} `))).toEqual([
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN qcode-PC-theo /F`,
-        `${SCHTASKS} /Run /TN qcode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN q3lab-PC-theo /F`,
+        `${SCHTASKS} /Run /TN q3lab-PC-theo`,
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1108,7 +1108,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = `${SCHTASKS} /Delete /TN qcode-PC-theo /F`;
+      control.failCommand = `${SCHTASKS} /Delete /TN q3lab-PC-theo /F`;
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1116,9 +1116,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        `${SCHTASKS} /Change /TN qcode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN qcode-PC-theo`,
-        `${SCHTASKS} /Delete /TN qcode-PC-theo /F`,
+        `${SCHTASKS} /Change /TN q3lab-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN q3lab-PC-theo`,
+        `${SCHTASKS} /Delete /TN q3lab-PC-theo /F`,
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1158,11 +1158,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        `${SCHTASKS} /Change /TN qcode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN qcode-PC-theo`,
+        `${SCHTASKS} /Change /TN q3lab-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN q3lab-PC-theo`,
         "repair",
-        `${SCHTASKS} /Change /TN qcode-PC-theo /ENABLE`,
-        `${SCHTASKS} /Run /TN qcode-PC-theo`,
+        `${SCHTASKS} /Change /TN q3lab-PC-theo /ENABLE`,
+        `${SCHTASKS} /Run /TN q3lab-PC-theo`,
       ]);
     }),
   );
@@ -1183,9 +1183,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN qcode-PC-theo /F`,
-        `${SCHTASKS} /End /TN qcode-PC-theo`,
-        `${SCHTASKS} /Run /TN qcode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN q3lab-PC-theo /F`,
+        `${SCHTASKS} /End /TN q3lab-PC-theo`,
+        `${SCHTASKS} /Run /TN q3lab-PC-theo`,
       ];
       commands.length = 0;
 
@@ -1249,7 +1249,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("puts the runtime an update installs on PATH through a symlinked Q Code home", () =>
+  it.effect("puts the runtime an update installs on PATH through a symlinked Q3-lab home", () =>
     Effect.gen(function* () {
       const { makeService, fs, home, baseDir, runtime } = yield* makeHarness("darwin");
       const path = yield* Path.Path;
@@ -1355,7 +1355,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const { service, control } = yield* makeHarness("darwin");
       yield* service.install();
-      control.failCommand = "launchctl bootout --wait gui/501/com.quantron.qcode.service";
+      control.failCommand = "launchctl bootout --wait gui/501/com.quantron.q3lab.service";
 
       yield* service.install();
       expect((yield* service.status).current).toBe(true);

@@ -220,7 +220,7 @@ async function main() {
         "start",
         "--dev-client",
         "--scheme",
-        "qcode-dev",
+        "q3lab-dev",
         "--lan",
         "--port",
         String(metroPort),

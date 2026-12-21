@@ -144,7 +144,7 @@ const wrapBoxThreads = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
           : Ref.get(linkSession).pipe(
               Effect.map((sessionId) => ({
                 ...thread,
-                linkOrigin: { sessionId, label: "Q Code · Laptop" },
+                linkOrigin: { sessionId, label: "Q3-lab · Laptop" },
               })),
             );
       return ThreadManagement.ThreadManagementService.of({
@@ -380,8 +380,8 @@ const seedBoxState = Layer.effectDiscard(
       type: "project.created",
       payload: {
         projectId: boxProject,
-        title: "qcode",
-        workspaceRoot: "/box/qcode",
+        title: "q3lab",
+        workspaceRoot: "/box/q3lab",
         defaultModelSelection: null,
         scripts: [],
         createdAt: "2026-10-18T00:00:00.000Z",
@@ -501,7 +501,7 @@ const seedLaptopThreads = Layer.effectDiscard(
           runtimeMode: "full-access",
         }),
         // Work another environment's link started on this laptop.
-        linkOrigin: { sessionId: "session:desk", label: "Q Code · Desk" },
+        linkOrigin: { sessionId: "session:desk", label: "Q3-lab · Desk" },
       },
     ];
     yield* eventSink.write({
@@ -863,8 +863,8 @@ it.effect("brings a repository to a linked environment, only through full access
   Effect.scoped(
     Effect.gen(function* () {
       const { a, b, seen } = yield* setupLinked("full-access");
-      const clone = { repository: "pingdotgg/t3code", destinationPath: "/home/box/qcode" };
-      const register = { title: "qcode", workspaceRoot: "/home/box/qcode" };
+      const clone = { repository: "pingdotgg/t3code", destinationPath: "/home/box/q3lab" };
+      const register = { title: "q3lab", workspaceRoot: "/home/box/q3lab" };
 
       const cloned = yield* a.call("thread:laptop-full", "t3_project_clone", {
         environmentId: box.environmentId,

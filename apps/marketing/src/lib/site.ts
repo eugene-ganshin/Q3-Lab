@@ -1,4 +1,4 @@
-export const GITHUB_REPOSITORY_URL = "https://github.com/eugene-ganshin/q-code";
+export const GITHUB_REPOSITORY_URL = "https://github.com/eugene-ganshin/q3-lab";
 
 export const IOS_APP_STORE_URL =
   "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824";

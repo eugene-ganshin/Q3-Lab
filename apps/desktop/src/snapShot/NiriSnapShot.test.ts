@@ -107,11 +107,11 @@ afterEach(async () => {
 });
 
 it("selects the native adapter without needing a portal or GNOME extension", async () => {
-  expect(await getLinuxCaptureSupport("com.quantron.QCode")).toEqual({
+  expect(await getLinuxCaptureSupport("com.quantron.Q3Lab")).toEqual({
     linuxBackend: "niri",
     linuxFeedbackAvailable: false,
   });
-  const snapshot = await captureLinuxWindow("com.quantron.QCode");
+  const snapshot = await captureLinuxWindow("com.quantron.Q3Lab");
   expect(snapshot?.png).toEqual(png);
   expect(snapshot?.window).toMatchObject({
     processId: 123,
@@ -131,10 +131,10 @@ it("does not activate T3 until requested, then matches PID and title", async () 
   const snapshot = await captureNiriWindow(socketPath);
   expect(calls.some((call) => typeof call !== "string" && call.Action.FocusWindow)).toBe(false);
   windows = [
-    { ...window, id: 1, pid: 999, title: "Q Code" },
+    { ...window, id: 1, pid: 999, title: "Q3-lab" },
     { ...window, id: 2, pid: process.pid, title: "Other T3" },
-    { ...window, id: 3, pid: process.pid, title: "Q Code" },
+    { ...window, id: 3, pid: process.pid, title: "Q3-lab" },
   ];
-  await snapshot.feedback!.activate("Q Code");
+  await snapshot.feedback!.activate("Q3-lab");
   expect(calls).toContainEqual({ Action: { FocusWindow: { id: 3 } } });
 });

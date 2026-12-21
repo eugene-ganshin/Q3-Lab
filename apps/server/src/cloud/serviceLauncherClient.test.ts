@@ -74,10 +74,10 @@ it.effect.each([
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-trial-" });
-      const baseDir = path.join(root, ".qcode");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "qcode");
-      const installed = path.join(root, ".local/bin/qcode");
-      const recordedLauncher = path.join(root, "custom/bin/qcode");
+      const baseDir = path.join(root, ".q3lab");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "q3lab");
+      const installed = path.join(root, ".local/bin/q3lab");
+      const recordedLauncher = path.join(root, "custom/bin/q3lab");
       for (const version of ["1.0.0", "1.1.0"]) {
         const file = exe(version);
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -91,7 +91,7 @@ it.effect.each([
       const launcherTarget =
         launcherHome === "service spelling"
           ? exe("1.0.0")
-          : path.join(alias, "runtime/versions/1.0.0/qcode");
+          : path.join(alias, "runtime/versions/1.0.0/q3lab");
       yield* fs.writeFileString(recordedLauncher, posixLauncherScript(launcherTarget), {
         mode: 0o755,
       });
@@ -255,10 +255,10 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-        const baseDir = path.join(root, ".qcode");
-        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "qcode");
-        const installed = path.join(root, "custom/bin/qcode");
-        const onPath = path.join(root, "bin/qcode");
+        const baseDir = path.join(root, ".q3lab");
+        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "q3lab");
+        const installed = path.join(root, "custom/bin/q3lab");
+        const onPath = path.join(root, "bin/q3lab");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -271,7 +271,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
           Effect.provideService(HostProcess.Environment, {
             HOME: root,
-            QCODE_INSTALL_BIN_DIR: path.dirname(installed),
+            Q3LAB_INSTALL_BIN_DIR: path.dirname(installed),
             PATH: path.dirname(onPath),
           }),
         );
@@ -290,14 +290,14 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const home = path.join(root, "home");
       const alias = path.join(root, "alias");
       const exe = (dir: string, version: string) =>
-        path.join(dir, "runtime", "versions", version, "qcode.exe");
+        path.join(dir, "runtime", "versions", version, "q3lab.exe");
       for (const version of ["1.0.0", "2.0.0"]) {
         const file = exe(home, version);
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
       yield* Effect.promise(() => NodeFSP.symlink(home, alias, "junction"));
-      const shim = path.join(root, "qcode.cmd");
+      const shim = path.join(root, "q3lab.cmd");
       yield* fs.writeFileString(path.join(home, "runtime", "launchers"), `${shim}\r\n`);
       for (const baseDir of [home, alias]) {
         yield* fs.writeFileString(shim, `@echo off\r\n"${exe(home, "1.0.0")}" %*`);
@@ -311,15 +311,15 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     }).pipe(Effect.scoped, Effect.provideService(HostProcess.Platform, "win32")),
   );
 
-  // regression: #45698 an update from the app left the Windows qcode.cmd shim on the old runtime
-  it.effect("moves the Windows qcode.cmd shim the installer wrote to the new runtime", () =>
+  // regression: #45698 an update from the app left the Windows q3lab.cmd shim on the old runtime
+  it.effect("moves the Windows q3lab.cmd shim the installer wrote to the new runtime", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-      const baseDir = path.join(root, ".qcode");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "qcode.exe");
-      const shim = path.join(root, ".local/bin/qcode.cmd");
+      const baseDir = path.join(root, ".q3lab");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "q3lab.exe");
+      const shim = path.join(root, ".local/bin/q3lab.cmd");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -331,7 +331,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
         Effect.provideService(HostProcess.Environment, {
           USERPROFILE: root,
-          QCODE_INSTALL_BIN_DIR: path.dirname(shim),
+          Q3LAB_INSTALL_BIN_DIR: path.dirname(shim),
           PATH: path.dirname(shim),
         }),
       );
@@ -345,11 +345,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-      const baseDir = path.join(root, ".qcode");
-      const installed = path.join(root, ".local/bin/qcode");
-      const onPath = path.join(root, "bin/qcode");
-      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/qcode");
-      const target = path.join(baseDir, "runtime/versions/2.0.0/qcode");
+      const baseDir = path.join(root, ".q3lab");
+      const installed = path.join(root, ".local/bin/q3lab");
+      const onPath = path.join(root, "bin/q3lab");
+      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/q3lab");
+      const target = path.join(baseDir, "runtime/versions/2.0.0/q3lab");
       for (const file of [installed, foreign, target]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "user-owned file");

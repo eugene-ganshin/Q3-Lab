@@ -54,7 +54,7 @@ export function hostPressureExplanation(
     case "disk":
       return pressure === null || pressure.diskFreeBytes === null
         ? msg("Agents fail once the disk is full. Remove worktrees you no longer need.")
-        : msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where Q Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
+        : msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where Q3-lab keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
     case "cpu":
       return msg("Some tasks are waiting for a free CPU.");
     case "io":
@@ -67,8 +67,8 @@ export function macOSMemoryMessage(
   formatBytes: (bytes: number) => string,
 ) {
   return memory.agentBytes === null
-    ? msg("macOS can include local agents and their tools in Q Code’s memory total.")
-    : msg`Local agents and their tools use about ${{ usage: formatBytes(memory.agentBytes) }}. macOS can include this in Q Code’s memory total.`;
+    ? msg("macOS can include local agents and their tools in Q3-lab’s memory total.")
+    : msg`Local agents and their tools use about ${{ usage: formatBytes(memory.agentBytes) }}. macOS can include this in Q3-lab’s memory total.`;
 }
 
 /** One machine's warning of one kind, hidden on this device. */

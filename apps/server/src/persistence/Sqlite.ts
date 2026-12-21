@@ -33,7 +33,7 @@ export class ServerOwnsDatabaseError extends Schema.TaggedError<ServerOwnsDataba
   { stateDir: Schema.String },
 ) {
   override get message(): string {
-    return `Another Q Code process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`t3\` that matches the running server, or stop that server, then retry. The database was not changed.`;
+    return `Another Q3-lab process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`t3\` that matches the running server, or stop that server, then retry. The database was not changed.`;
   }
 }
 
@@ -59,7 +59,7 @@ const damagedDatabaseError = (dbPath: string, cause: SqlError.SqlError) =>
     reason: new SqlError.UnknownError({
       cause,
       operation: "open",
-      message: `The Q Code database at ${dbPath} is damaged or is not a SQLite database, so Q Code cannot start. To recover, quit Q Code, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Q Code creates a new database on the next start.`,
+      message: `The Q3-lab database at ${dbPath} is damaged or is not a SQLite database, so Q3-lab cannot start. To recover, quit Q3-lab, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Q3-lab creates a new database on the next start.`,
     }),
   });
 

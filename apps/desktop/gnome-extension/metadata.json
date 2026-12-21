@@ -1,8 +1,8 @@
 {
-  "uuid": "snap-shot@qcode.quantron",
-  "name": "Q Code SnapShots",
-  "description": "Allows Q Code to capture the focused window, identify it for optional accessibility text, and animate it into Q Code. Disable this extension to revoke access.",
+  "uuid": "snap-shot@q3lab.quantron",
+  "name": "Q3-lab SnapShots",
+  "description": "Allows Q3-lab to capture the focused window, identify it for optional accessibility text, and animate it into Q3-lab. Disable this extension to revoke access.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "version": 3,
-  "url": "https://github.com/eugene-ganshin/q-code"
+  "url": "https://github.com/eugene-ganshin/q3-lab"
 }

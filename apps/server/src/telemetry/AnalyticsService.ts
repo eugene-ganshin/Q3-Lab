@@ -68,15 +68,15 @@ function retryDelayMs(failures: number, random: number): number {
 }
 
 const TelemetryEnvConfig = Config.all({
-  ingestKey: Config.String("QCODE_TELEMETRY_KEY").pipe(
+  ingestKey: Config.String("Q3LAB_TELEMETRY_KEY").pipe(
     Config.withDefault("phc_XOWci4oZP4VvLiEyrFqkFjP4CZn55mjYYBMREK5Wd6m"),
   ),
-  ingestHost: Config.String("QCODE_TELEMETRY_HOST").pipe(
+  ingestHost: Config.String("Q3LAB_TELEMETRY_HOST").pipe(
     Config.withDefault("https://ingest.t3.codes"),
   ),
-  enabled: Config.Boolean("QCODE_TELEMETRY_ENABLED").pipe(Config.option),
-  flushBatchSize: Config.Number("QCODE_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),
-  maxBufferedEvents: Config.Number("QCODE_TELEMETRY_MAX_BUFFERED_EVENTS").pipe(
+  enabled: Config.Boolean("Q3LAB_TELEMETRY_ENABLED").pipe(Config.option),
+  flushBatchSize: Config.Number("Q3LAB_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),
+  maxBufferedEvents: Config.Number("Q3LAB_TELEMETRY_MAX_BUFFERED_EVENTS").pipe(
     Config.withDefault(1_000),
   ),
   wslDistroName: Config.String("WSL_DISTRO_NAME").pipe(Config.option),
@@ -151,7 +151,7 @@ function serverOsFromNodePlatform(platform: string): ClientOs {
 export const make = Effect.gen(function* () {
   const telemetryConfig = yield* TelemetryEnvConfig;
   const hostEnvironment = yield* HostProcess.Environment;
-  const awaitingShellConsent = hostEnvironment.QCODE_DESKTOP_SHELL_DISCOVERY_PENDING === "1";
+  const awaitingShellConsent = hostEnvironment.Q3LAB_DESKTOP_SHELL_DISCOVERY_PENDING === "1";
   const enabledByDefault = !isCiEnvironment(hostEnvironment);
   const enabledAtStartup = Option.getOrElse(telemetryConfig.enabled, () => enabledByDefault);
   // A managed policy can switch analytics off over the environment, never on.
@@ -162,14 +162,14 @@ export const make = Effect.gen(function* () {
     if (!enabledAtStartup || !policyAllows || isDoNotTrackSet(hostEnvironment))
       return Effect.succeed(false);
     if (!awaitingShellConsent) return Effect.succeed(true);
-    if (hostEnvironment.QCODE_DESKTOP_SHELL_DISCOVERY_PENDING === "1") return Effect.succeed(false);
-    const preference = hostEnvironment.QCODE_TELEMETRY_ENABLED;
-    return Config.Boolean("QCODE_TELEMETRY_ENABLED").pipe(
+    if (hostEnvironment.Q3LAB_DESKTOP_SHELL_DISCOVERY_PENDING === "1") return Effect.succeed(false);
+    const preference = hostEnvironment.Q3LAB_TELEMETRY_ENABLED;
+    return Config.Boolean("Q3LAB_TELEMETRY_ENABLED").pipe(
       Config.withDefault(enabledByDefault),
       Effect.provideService(
         ConfigProvider.ConfigProvider,
         ConfigProvider.fromEnv({
-          env: preference === undefined ? {} : { QCODE_TELEMETRY_ENABLED: preference },
+          env: preference === undefined ? {} : { Q3LAB_TELEMETRY_ENABLED: preference },
         }),
       ),
       Effect.orElseSucceed(() => false),

@@ -686,7 +686,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.writeFileString(path.join(userGemini, "config", "mcp_config.json"), "{}");
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(
-          path.join(profileDirectory, ".qcode-rule-copies.json"),
+          path.join(profileDirectory, ".q3lab-rule-copies.json"),
           JSON.stringify({ "config/skills.json": '{"entries":[]}' }),
         );
 
@@ -702,7 +702,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         });
         expect(
           decodeJson(
-            yield* fs.readFileString(path.join(profileDirectory, ".qcode-rule-copies.json")),
+            yield* fs.readFileString(path.join(profileDirectory, ".q3lab-rule-copies.json")),
           ),
         ).not.toHaveProperty("config/skills.json");
 
@@ -719,7 +719,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         expect(yield* fs.readFileString(profileGemini)).toBe("profile's own rule");
         expect(yield* fs.exists(profileSkillsJson)).toBe(false);
 
-        const ruleCopiesPath = path.join(profileDirectory, ".qcode-rule-copies.json");
+        const ruleCopiesPath = path.join(profileDirectory, ".q3lab-rule-copies.json");
         yield* fs.writeFileString(userSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[{"path":"/own"}]}');
         yield* fs.writeFileString(

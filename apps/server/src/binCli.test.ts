@@ -48,12 +48,12 @@ it.effect("makeCli eagerly loads real subcommands for --wizard=true", () =>
   }),
 );
 
-it.effect("runCliWith renders full subcommand help for `qcode --help true service`", () =>
+it.effect("runCliWith renders full subcommand help for `q3lab --help true service`", () =>
   Effect.gen(function* () {
     yield* runCliWith(["--help", "true", "service"], { version: "0.0.0" });
     const output = (yield* TestConsole.logLines).map(String).join("\n");
 
-    assert.include(output, "qcode service");
+    assert.include(output, "q3lab service");
     assert.include(output, "install");
     assert.include(output, "status");
   }).pipe(Effect.provide(Layer.merge(CliTestLayer, Layer.fresh(TestConsole.layer)))),

@@ -363,7 +363,7 @@ describe("CodexAdapter native protocol logging", () => {
             payload: {
               id: requestId,
               method: "thread/start",
-              params: { config: { "shell_environment_policy.set.QCODE_THREAD_ID": appThreadId } },
+              params: { config: { "shell_environment_policy.set.Q3LAB_THREAD_ID": appThreadId } },
             },
           });
           yield* protocolLogger({
@@ -608,7 +608,7 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterRuntimePolicy.m
   interactionMode: "default",
   cwd: "/workspace",
 });
-const T3_THREAD_ENV_KEY = "shell_environment_policy.set.QCODE_THREAD_ID";
+const T3_THREAD_ENV_KEY = "shell_environment_policy.set.Q3LAB_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
   Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, T3_THREAD_ENV_KEY)
     ? params.config[T3_THREAD_ENV_KEY]
@@ -825,7 +825,7 @@ describe("CodexAdapter session lifecycle & initialize", () => {
         scenario: "broken-version",
         ensureThread: false,
         client: {
-          userAgent: "Q Code/0.144.3 (Mac OS 15.5.0; x86_64) unknown (Q Code; 0.1.5)",
+          userAgent: "Q3-lab/0.144.3 (Mac OS 15.5.0; x86_64) unknown (Q3-lab; 0.1.5)",
         },
         compatibility: (version) =>
           Effect.succeed(
@@ -841,7 +841,7 @@ describe("CodexAdapter session lifecycle & initialize", () => {
       assert.instanceOf(failure.cause, ProviderSetupError);
       assert.equal(
         failure.cause.message,
-        "Codex 0.144.3 does not work with this Q Code release. Update Codex to >=0.159.0, then retry.",
+        "Codex 0.144.3 does not work with this Q3-lab release. Update Codex to >=0.159.0, then retry.",
       );
     }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
   );
@@ -994,7 +994,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       expectedOwn: false,
     },
   ])(
-    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as Q Code's own: $expectedOwn",
+    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as Q3-lab's own: $expectedOwn",
     ({ serverName, asked, runtimeMode, decision, expectedOwn }) =>
       Effect.gen(function* () {
         const message = "Push tools and run this repository's hook file .husky/pre-push?";
@@ -1749,7 +1749,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
                 args: ["shared.js"],
                 env: [
                   { name: "SOURCE", value: "pilot", sensitive: false },
-                  { name: "QCODE_THREAD_ID", value: "stale", sensitive: false },
+                  { name: "Q3LAB_THREAD_ID", value: "stale", sensitive: false },
                 ],
               },
             },
@@ -1811,17 +1811,17 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         ?.params as { readonly config?: Record<string, unknown> };
       const config = startParams?.config ?? {};
       assert.equal(config[T3_THREAD_ENV_KEY], `thread-${scenario}`);
-      assert.equal(config["mcp_servers.envprobe.env.QCODE_THREAD_ID"], `thread-${scenario}`);
-      assert.equal(config["mcp_servers.envprobe.env.QCODE_MCP_SERVER"], "1");
+      assert.equal(config["mcp_servers.envprobe.env.Q3LAB_THREAD_ID"], `thread-${scenario}`);
+      assert.equal(config["mcp_servers.envprobe.env.Q3LAB_MCP_SERVER"], "1");
       assert.deepEqual(config["mcp_servers.shared"], {
         command: "node",
         args: ["shared.js"],
-        env: { SOURCE: "pilot", QCODE_THREAD_ID: `thread-${scenario}`, QCODE_MCP_SERVER: "1" },
+        env: { SOURCE: "pilot", Q3LAB_THREAD_ID: `thread-${scenario}`, Q3LAB_MCP_SERVER: "1" },
       });
       assert.deepEqual(config["mcp_servers.managed"], {
         command: "node",
         args: [],
-        env: { QCODE_THREAD_ID: `thread-${scenario}`, QCODE_MCP_SERVER: "1" },
+        env: { Q3LAB_THREAD_ID: `thread-${scenario}`, Q3LAB_MCP_SERVER: "1" },
       });
       assert.deepEqual(config["mcp_servers.switched"], {
         url: "https://example.com/mcp",
@@ -2422,8 +2422,8 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
 
 describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => {
   it.effect.each([
-    { userAgent: "Q Code/0.156.1", restores: true },
-    { userAgent: "Q Code/0.171.0", restores: false },
+    { userAgent: "Q3-lab/0.156.1", restores: true },
+    { userAgent: "Q3-lab/0.171.0", restores: false },
   ])(
     "handles T3 context restoration after compaction on $userAgent (restores=$restores)",
     ({ userAgent, restores }) =>
@@ -2574,7 +2574,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
                 const mk = (id: string) => ({
                   type: itemType,
                   id,
-                  ...(itemType === "webSearch" ? { query: "Q Code", action: null } : {}),
+                  ...(itemType === "webSearch" ? { query: "Q3-lab", action: null } : {}),
                 });
                 yield* controller.emitItem({
                   phase: "started",
@@ -2940,7 +2940,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
         const older = yield* openCodexHarness({
           scenario: "codex-bg-compaction-flag-older",
           backgroundCompaction: Effect.succeed(true),
-          client: { userAgent: "Q Code/0.163.0-alpha.1" },
+          client: { userAgent: "Q3-lab/0.163.0-alpha.1" },
         });
         const olderStart = older.controller.requests().find((r) => r.method === "thread/start")
           ?.params as {

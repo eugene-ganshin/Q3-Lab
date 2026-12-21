@@ -61,7 +61,7 @@ export function ListSearchToolbar(props: {
   }, [searching, closeSearch, navigation, isTabActive, section]);
   return (
     <AppBar
-      title="Q Code"
+      title="Q3-lab"
       titleContent={
         <WorkspaceConnectionTitle
           grow

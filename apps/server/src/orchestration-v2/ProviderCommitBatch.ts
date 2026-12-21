@@ -22,7 +22,7 @@ const STARVATION_MILLIS = 30_000;
 // Bounds snapshots held across stream queues; a full backlog makes streams wait to read more.
 const MAX_QUEUED = 4 * MAX_EVENTS;
 
-export const enabled = Config.Boolean("QCODE_PROVIDER_COMMIT_BATCHING").pipe(
+export const enabled = Config.Boolean("Q3LAB_PROVIDER_COMMIT_BATCHING").pipe(
   Config.withDefault(true),
   Effect.orDie,
 );

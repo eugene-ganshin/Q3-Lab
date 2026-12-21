@@ -763,7 +763,7 @@ describe("PiAdapter", () => {
         T3_MCP_URL: "http://127.0.0.1:43123/mcp",
         T3_MCP_BEARER_TOKEN: "secret-pi-token",
         T3_PI_RUNTIME_MODE: "full-access",
-        QCODE_THREAD_ID: THREAD_ID,
+        Q3LAB_THREAD_ID: THREAD_ID,
       });
     }),
   );

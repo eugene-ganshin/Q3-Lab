@@ -59,8 +59,8 @@ export class DesktopPreReadyElectronOptions extends Context.Service<
 
 const LinuxDesktopEntryConfig = Config.all({
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  t3Home: trimmedString("QCODE_HOME"),
-  launcherPath: trimmedString("QCODE_DESKTOP_LAUNCHER_PATH"),
+  t3Home: trimmedString("Q3LAB_HOME"),
+  launcherPath: trimmedString("Q3LAB_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
   // electron-updater sets this on the AppImage it relaunches after installing an update.
   relaunchedByUpdater: trimmedString("APPIMAGE_SILENT_INSTALL"),

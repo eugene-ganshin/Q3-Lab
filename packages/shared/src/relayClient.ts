@@ -32,7 +32,7 @@ import * as HostProcess from "./HostProcess.ts";
 export const CLOUDFLARED_VERSION = "2026.10.4";
 // Minimum for --output support and the eMudhra fix, which 2026.10.2 macOS builds lack.
 export const CLOUDFLARED_MIN_VERSION = "2026.10.3";
-const CLOUDFLARED_PATH_ENV_NAME = "QCODE_CLOUDFLARED_PATH";
+const CLOUDFLARED_PATH_ENV_NAME = "Q3LAB_CLOUDFLARED_PATH";
 
 const CLOUDFLARED_DOWNLOAD_TIMEOUT = "10 minutes";
 
@@ -619,7 +619,7 @@ export const makeCloudflaredRelayClient = Effect.fn("cloudflared.make")(function
     if (!releaseAsset) {
       return yield* new RelayClientInstallError({
         reason: "unsupported_platform",
-        message: `Q Code does not provide a managed relay client binary for ${platform}-${arch}.`,
+        message: `Q3-lab does not provide a managed relay client binary for ${platform}-${arch}.`,
       });
     }
 

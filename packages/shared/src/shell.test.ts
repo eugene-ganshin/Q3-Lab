@@ -82,12 +82,12 @@ describe("readEnvironmentFromLoginShell", () => {
       ) => string
     >(() =>
       [
-        "__QCODE_ENV_PATH_START__",
+        "__Q3LAB_ENV_PATH_START__",
         "/a:/b",
-        "__QCODE_ENV_PATH_END__",
-        "__QCODE_ENV_SSH_AUTH_SOCK_START__",
+        "__Q3LAB_ENV_PATH_END__",
+        "__Q3LAB_ENV_SSH_AUTH_SOCK_START__",
         "/tmp/secretive.sock",
-        "__QCODE_ENV_SSH_AUTH_SOCK_END__",
+        "__Q3LAB_ENV_SSH_AUTH_SOCK_END__",
       ].join("\n"),
     );
 
@@ -137,7 +137,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__QCODE_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__QCODE_ENV_PATH_END__\n",
+          "__Q3LAB_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__Q3LAB_ENV_PATH_END__\n",
       );
 
       expect(
@@ -168,7 +168,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__QCODE_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__QCODE_ENV_FNM_DIR_END__\r\n",
+          "__Q3LAB_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__Q3LAB_ENV_FNM_DIR_END__\r\n",
       );
 
       expect(
@@ -185,7 +185,7 @@ describe("readEnvironmentFromWindowsShell", () => {
     "reads a non-ASCII value from the real shell",
     () =>
       Effect.gen(function* () {
-        const name = "QCODE_TEST_NON_ASCII_PATH";
+        const name = "Q3LAB_TEST_NON_ASCII_PATH";
         const value = "C:\\Users\\Jürgen\\Grüße";
         vi.stubEnv(name, value);
         try {
@@ -208,7 +208,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         if (file === "pwsh.exe") {
           throw new Error("spawn pwsh.exe ENOENT");
         }
-        return "__QCODE_ENV_PATH_START__\nC:\\Tools\n__QCODE_ENV_PATH_END__\n";
+        return "__Q3LAB_ENV_PATH_START__\nC:\\Tools\n__Q3LAB_ENV_PATH_END__\n";
       });
 
       expect(
@@ -229,7 +229,7 @@ describe("readEnvironmentFromWindowsShell", () => {
     }),
   );
 
-  const powerShellPath = "__QCODE_ENV_PATH_START__\nC:\\PowerShell\n__QCODE_ENV_PATH_END__\n";
+  const powerShellPath = "__Q3LAB_ENV_PATH_START__\nC:\\PowerShell\n__Q3LAB_ENV_PATH_END__\n";
 
   effectIt.effect(
     "expands only expandable registry entries against the inherited Windows environment",

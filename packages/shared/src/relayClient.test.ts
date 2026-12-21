@@ -397,7 +397,7 @@ describe("RelayClient", () => {
         Effect.provideService(
           ConfigProvider.ConfigProvider,
           ConfigProvider.fromEnv({
-            env: { PATH: "", QCODE_CLOUDFLARED_PATH: executablePath },
+            env: { PATH: "", Q3LAB_CLOUDFLARED_PATH: executablePath },
           }),
         ),
         Effect.provideService(HostProcess.Environment, { PATH: "" }),

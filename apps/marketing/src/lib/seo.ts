@@ -1,7 +1,7 @@
 import { GITHUB_REPOSITORY_URL } from "./site";
 
 export const SITE_ORIGIN = import.meta.env.SITE ?? "https://t3.codes";
-export const SITE_NAME = "Q Code";
+export const SITE_NAME = "Q3-lab";
 export const SITE_TAGLINE = "The open-source control plane for coding agents";
 
 // The canonical set of official properties. Search engines and AI answer engines read `sameAs`
@@ -19,7 +19,7 @@ export const absoluteUrl = (pathname: string): string => new URL(pathname, SITE_
 export const organizationJsonLd = (): JsonLd => ({
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
-  name: "Q Code contributors",
+  name: "Q3-lab contributors",
   url: SITE_ORIGIN,
   logo: absoluteUrl("/apple-touch-icon.png"),
   sameAs: [GITHUB_REPOSITORY_URL],

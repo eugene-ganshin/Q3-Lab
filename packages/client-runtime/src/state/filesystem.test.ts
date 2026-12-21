@@ -186,7 +186,7 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-t3code", "t3code", "cotton", "T3Code-old", ".qcode", "docs"].map((name) => ({
+  const entries = ["my-t3code", "t3code", "cotton", "T3Code-old", ".q3lab", "docs"].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));

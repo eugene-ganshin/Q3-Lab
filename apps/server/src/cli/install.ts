@@ -35,7 +35,7 @@ export class CliInstallError extends Schema.TaggedError<CliInstallError>()("CliI
   }
 }
 
-/** `<T3 home>/runtime/versions/<version>/qcode`: the layout the install scripts and npm launcher share. */
+/** `<T3 home>/runtime/versions/<version>/q3lab`: the layout the install scripts and npm launcher share. */
 const standaloneRuntime = Effect.gen(function* () {
   const path = yield* Path.Path;
   if (!(yield* HostProcess.IsExecutable)) return Option.none();
@@ -48,7 +48,7 @@ const standaloneRuntime = Effect.gen(function* () {
   return Option.some({ executable, versionsDir, runtimeDir });
 });
 
-/** Installs this runtime as the `qcode` command the way the install scripts do, replacing only our own launcher. */
+/** Installs this runtime as the `q3lab` command the way the install scripts do, replacing only our own launcher. */
 export const installCli = Effect.fn("cli.install.install")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -59,24 +59,24 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
     const script = windows
-      ? "irm https://raw.githubusercontent.com/eugene-ganshin/q-code/main/scripts/install.ps1 | iex"
-      : "curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q-code/main/scripts/install.sh | sh";
+      ? "irm https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.ps1 | iex"
+      : "curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | sh";
     return yield* new CliInstallError({
-      reason: `Only the standalone qcode can install itself. Use \`${script}\`, or Settings in the desktop app.`,
+      reason: `Only the standalone q3lab can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });
   }
   const { executable, versionsDir, runtimeDir } = runtime.value;
   // cmd.exe expands `%` and reads the shim in the OEM code page, so such a path would not run.
   if (windows && /[%\u0080-\uffff]/.test(executable)) {
     return yield* new CliInstallError({
-      reason: `A qcode.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx @eugene-ganshin/q-code.`,
+      reason: `A q3lab.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx @eugene-ganshin/q3-lab.`,
     });
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.
   const binDir = path.resolve(
-    environment.QCODE_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
+    environment.Q3LAB_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
   );
-  const name = windows ? "qcode.cmd" : "qcode";
+  const name = windows ? "q3lab.cmd" : "q3lab";
   const link = path.join(binDir, name);
   const failed = (reason: string) => (cause: unknown) => new CliInstallError({ reason, cause });
 
@@ -129,7 +129,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
     )
   ) {
     return yield* new CliInstallError({
-      reason: `Another qcode is already at ${link}. Remove it, then run this again.`,
+      reason: `Another q3lab is already at ${link}. Remove it, then run this again.`,
     });
   }
 
@@ -170,7 +170,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const rawPath = environment.PATH ?? environment.Path ?? "";
   const entries = rawPath === "" ? [] : rawPath.split(windows ? ";" : ":");
   let cwd = yield* Effect.catchDefect(HostProcess.WorkingDirectory, () => Effect.undefined);
-  // A qcode earlier on PATH runs instead, and an added folder goes last. Runner caches (npx's own
+  // A q3lab earlier on PATH runs instead, and an added folder goes last. Runner caches (npx's own
   // .bin) are not installs.
   const firstOther = Effect.gen(function* () {
     for (const entry of entries) {
@@ -178,7 +178,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
       if ((windows || absolute) && same(entry)) return null;
       const dir = absolute ? entry : windows || !cwd ? undefined : path.resolve(cwd, entry);
       if (dir === undefined || detectCliRunner(`${dir}/`) !== null) continue;
-      for (const name of windows ? ["qcode.cmd", "qcode.exe"] : ["qcode"]) {
+      for (const name of windows ? ["q3lab.cmd", "q3lab.exe"] : ["q3lab"]) {
         const candidate = path.join(dir, name);
         if (!(yield* resolveCommandPath(candidate, { env: environment }))) continue;
         if (windows) return candidate;
@@ -190,7 +190,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
     }
     return undefined;
   });
-  // null: this launcher runs first; a path: another qcode does; undefined: no qcode on PATH.
+  // null: this launcher runs first; a path: another q3lab does; undefined: no q3lab on PATH.
   const found = yield* firstOther;
   return {
     link,
@@ -220,34 +220,34 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
 const reportInstalled = Effect.fn("cli.install.report")(function* (
   installed: Effect.Success<ReturnType<typeof installCli>>,
 ) {
-  yield* Console.log(`Installed qcode ${packageJson.version} at ${installed.link}.`);
+  yield* Console.log(`Installed q3lab ${packageJson.version} at ${installed.link}.`);
   if (installed.shadowedBy !== undefined) {
     const platform = yield* HostProcess.Platform;
     // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
     const launcher =
       platform === "win32" ? installed.link : hostShellWord(platform, installed.link);
     return yield* Console.log(
-      `Another qcode at ${installed.shadowedBy} runs first, so run ${launcher} to use this one.`,
+      `Another q3lab at ${installed.shadowedBy} runs first, so run ${launcher} to use this one.`,
     );
   }
-  if (installed.onPath) return yield* Console.log("Run `qcode` to get started.");
+  if (installed.onPath) return yield* Console.log("Run `q3lab` to get started.");
   if (installed.pathCommand === undefined) {
-    return yield* Console.log(`Add ${installed.binDir} to your PATH, then run \`qcode\`.`);
+    return yield* Console.log(`Add ${installed.binDir} to your PATH, then run \`q3lab\`.`);
   }
   if ((yield* HostProcess.Platform) === "win32") {
     yield* Console.log(
       `${installed.binDir} is not on your PATH yet. In this PowerShell window, run:`,
     );
     yield* Console.log(`  ${installed.pathCommand}`);
-    return yield* Console.log("Then run `qcode`. For new windows, add the folder to your PATH.");
+    return yield* Console.log("Then run `q3lab`. For new windows, add the folder to your PATH.");
   }
   yield* Console.log(`${installed.binDir} is not on your PATH yet. Add it with:`);
   yield* Console.log(`  ${installed.pathCommand}`);
-  yield* Console.log("Then open a new terminal and run `qcode`.");
+  yield* Console.log("Then open a new terminal and run `q3lab`.");
 });
 
 export const installCommand = Command.make("install").pipe(
-  Command.withDescription("Install this version as the `qcode` command."),
+  Command.withDescription("Install this version as the `q3lab` command."),
   Command.withHandler(() => installCli().pipe(Effect.flatMap(reportInstalled))),
 );
 
@@ -294,7 +294,7 @@ const isForegroundPs = (output: string) => {
 };
 
 /**
- * A background job (`npx @eugene-ganshin/q-code serve &`) that reads the terminal is stopped by the shell, so only
+ * A background job (`npx @eugene-ganshin/q3-lab serve &`) that reads the terminal is stopped by the shell, so only
  * the terminal's foreground process group may prompt. Unknown counts as background.
  */
 export const inTerminalForeground = Effect.gen(function* () {
@@ -321,7 +321,7 @@ export const inTerminalForeground = Effect.gen(function* () {
 });
 
 /**
- * Before a command run through npx, pnpm dlx, or bunx at a terminal, asks to install the `qcode`
+ * Before a command run through npx, pnpm dlx, or bunx at a terminal, asks to install the `q3lab`
  * command. Yes is the default. No, no answer, or a failed install is saved in the T3 home until
  * the next minor release. Returns false when the user quits the prompt, so the command does not run.
  */
@@ -349,16 +349,16 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
   if (Option.isNone(runtime)) return true;
   const { runtimeDir } = runtime.value;
 
-  // Any qcode already installed means no prompt: ours (even when off PATH) or another on PATH.
+  // Any q3lab already installed means no prompt: ours (even when off PATH) or another on PATH.
   // Runners put their own cache's node_modules/.bin on PATH, so skip those.
   const windows = platform === "win32";
-  const names = windows ? ["qcode.cmd", "qcode.exe"] : ["qcode"];
+  const names = windows ? ["q3lab.cmd", "q3lab.exe"] : ["q3lab"];
   const launchers = yield* fs
     .readFileString(path.join(runtimeDir, "launchers"))
     .pipe(Effect.orElseSucceed(() => ""));
   const candidates = [
     ...launchers.split(/\r?\n/).filter((launcher) => path.isAbsolute(launcher)),
-    path.join(path.dirname(runtimeDir), "bin", windows ? "qcode.cmd" : "qcode"),
+    path.join(path.dirname(runtimeDir), "bin", windows ? "q3lab.cmd" : "q3lab"),
     ...(environment.PATH ?? environment.Path ?? "")
       .split(windows ? ";" : ":")
       .filter(
@@ -381,7 +381,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
   const answer = yield* input.confirm.pipe(Effect.timeoutOption(PROMPT_TIMEOUT));
   if (Option.isNone(answer)) {
     yield* saveDecline;
-    yield* Console.log(`\nNo answer, so qcode was not installed. ${installHint}\n`);
+    yield* Console.log(`\nNo answer, so q3lab was not installed. ${installHint}\n`);
     return true;
   }
   if (answer.value === undefined) return false;
@@ -393,7 +393,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
   yield* installCli().pipe(
     Effect.flatMap(reportInstalled),
     Effect.catch((error) =>
-      Effect.andThen(saveDecline, Console.error(`Could not install qcode: ${error.message}`)),
+      Effect.andThen(saveDecline, Console.error(`Could not install q3lab: ${error.message}`)),
     ),
   );
   yield* Console.log("");
@@ -402,7 +402,7 @@ export const offerCliInstall = Effect.fn("cli.install.offer")(function* <E, R, E
 
 export const confirmCliInstall = Prompt.run(
   Prompt.Confirm({
-    message: "Install the qcode command? Then you can run `qcode` directly.",
+    message: "Install the q3lab command? Then you can run `q3lab` directly.",
     initial: true,
   }),
 ).pipe(Effect.catchTags({ QuitError: () => Effect.void }));

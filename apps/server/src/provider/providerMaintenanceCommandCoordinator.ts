@@ -110,7 +110,7 @@ export const workLease = Effect.fn("providerMaintenanceCommandCoordinator.workLe
 });
 
 /**
- * Whether any Q Code server on this machine, this one included, holds a live work lease. A missing
+ * Whether any Q3-lab server on this machine, this one included, holds a live work lease. A missing
  * directory means none has published work; a lease or directory that cannot be read counts as work.
  */
 export const machineHasWork = (directory = lockDirectory()) =>

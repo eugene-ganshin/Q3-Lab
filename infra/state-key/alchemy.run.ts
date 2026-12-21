@@ -32,7 +32,7 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     // Losing the key loses every sealed secret, so it can never be planned away.
     const key = yield* AWS.KMS.Key("StateKey", {
-      description: "Encrypts secrets in Q Code's Alchemy state (client-side, per-stage data keys)",
+      description: "Encrypts secrets in Q3-lab's Alchemy state (client-side, per-stage data keys)",
       enableKeyRotation: true,
       deletionWindow: "30 days",
     }).pipe(RemovalPolicy.protect());

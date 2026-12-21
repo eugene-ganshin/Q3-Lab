@@ -284,7 +284,7 @@ it.effect(
             scenario,
           );
         }
-        assert.equal(yield* branchConfig("qcode-merge-base"), expected.base, scenario);
+        assert.equal(yield* branchConfig("q3lab-merge-base"), expected.base, scenario);
       }
     }).pipe(Effect.provide(layerTest)),
 );

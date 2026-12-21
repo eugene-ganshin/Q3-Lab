@@ -6,11 +6,11 @@ import { markedTextEnglish, type MarkedText } from "@t3tools/client-runtime/erro
 
 const MOBILE_PAIRING_URL_PARAM = "pairingUrl";
 const MOBILE_PAIRING_DEEP_LINK_PROTOCOLS = new Set([
-  "qcode:",
-  "qcode-dev:",
-  "qcode-preview:",
-  "qcodenitro:",
-  "qcodenitro-dev:",
+  "q3lab:",
+  "q3lab-dev:",
+  "q3lab-preview:",
+  "q3labnitro:",
+  "q3labnitro-dev:",
 ]);
 
 function isIpLiteral(host: string): boolean {

@@ -71,7 +71,7 @@ test(
             threadId,
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { QCODE_TERMINAL_SHELL: shell },
+            env: { Q3LAB_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,

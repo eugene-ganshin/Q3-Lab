@@ -4,11 +4,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/eugene-ganshin/q-code",
+    "url": "https://github.com/eugene-ganshin/q3-lab",
     "directory": "apps/server"
   },
   "bin": {
-    "qcode": "./dist/bin.mjs"
+    "q3lab": "./dist/bin.mjs"
   },
   "files": [
     "dist"

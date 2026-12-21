@@ -140,19 +140,19 @@ describe("DesktopClerk", () => {
       name: "packaged macOS",
       isDevelopment: false,
       platform: "darwin" as const,
-      userData: "/tmp/app-data/qcode-v2",
+      userData: "/tmp/app-data/q3lab-v2",
     },
     {
       name: "packaged Windows",
       isDevelopment: false,
       platform: "win32" as const,
-      userData: "/tmp/app-data/qcode-v2",
+      userData: "/tmp/app-data/q3lab-v2",
     },
     {
       name: "development",
       isDevelopment: true,
       platform: "win32" as const,
-      userData: "/tmp/app-data/qcode-dev",
+      userData: "/tmp/app-data/q3lab-dev",
     },
   ])(
     "creates the bridge before startup can yield to the event loop ($name)",
@@ -249,7 +249,7 @@ describe("DesktopClerk", () => {
           revealed.resolve();
         }),
     } as unknown as ElectronWindow.ElectronWindow["Service"];
-    const launcher = { stageLabel: "Dev", execPath: "/opt/Q Code/qcode" };
+    const launcher = { stageLabel: "Dev", execPath: "/opt/Q3-lab/q3lab" };
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
@@ -257,14 +257,14 @@ describe("DesktopClerk", () => {
       yield* clerk.configure();
       // A restart or update install also sets quitting, but keeps the window and owns the exit.
       yield* Ref.set(state.quitting, true);
-      listeners.get("second-instance")!({}, ["qcode"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["q3lab"], "/tmp", launcher);
       yield* Effect.promise(() => revealed.promise);
       assert.deepEqual(relaunches, []);
       assert.equal(reveal.mock.calls.length, 1);
 
       yield* Ref.set(state.quitClosedWindows, true);
-      listeners.get("second-instance")!({}, ["qcode", "--flag"], "/tmp", launcher);
-      listeners.get("second-instance")!({}, ["qcode", "--again"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["q3lab", "--flag"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["q3lab", "--again"], "/tmp", launcher);
 
       assert.deepEqual(relaunches, [{ execPath: launcher.execPath, args: ["--flag"] }]);
       assert.equal(reveal.mock.calls.length, 1);
@@ -284,10 +284,10 @@ describe("DesktopClerk", () => {
     createClerkBridgeMock.mockReturnValue({ cleanup: vi.fn(), isPrimaryInstance: true });
     const listeners = new Map<string, (...args: unknown[]) => void>();
     const received: string[] = [];
-    const first = "qcode://new?prompt=first";
-    const second = "qcode://threads/env-1/thread-1";
-    const later = "qcode://new?prompt=later";
-    const launchPair = "qcode://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const first = "q3lab://new?prompt=first";
+    const second = "q3lab://threads/env-1/thread-1";
+    const later = "q3lab://new?prompt=later";
+    const launchPair = "q3lab://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     const delivered = Promise.withResolvers<void>();
     const electronApp = {
       on: (name: string, listener: (...args: unknown[]) => void) =>
@@ -352,7 +352,7 @@ describe("DesktopClerk", () => {
 
         assert.isTrue(Exit.hasInterrupts(exit));
         assert.deepEqual(events, [
-          "setPath:userData:/tmp/app-data/qcode-v2",
+          "setPath:userData:/tmp/app-data/q3lab-v2",
           "requestSingleInstanceLock",
           "quit",
         ]);
@@ -392,7 +392,7 @@ describe("DesktopClerk", () => {
     } as unknown as ElectronWindow.ElectronWindow["Service"];
     const nightly = {
       stageLabel: "Nightly",
-      execPath: NodePath.join(clerkStateDir, "Q Code (Nightly)"),
+      execPath: NodePath.join(clerkStateDir, "Q3-lab (Nightly)"),
     };
 
     return Effect.gen(function* () {
@@ -405,7 +405,7 @@ describe("DesktopClerk", () => {
       // Clerk OAuth callbacks on the app scheme never trigger a channel-switch prompt.
       listeners.get("second-instance")!(
         {},
-        ["nightly", "qcode://app/?__clerk_oauth_attempt=abc"],
+        ["nightly", "q3lab://app/?__clerk_oauth_attempt=abc"],
         "/tmp",
         nightly,
       );
@@ -480,19 +480,19 @@ it.effect(
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure();
       const event = { preventDefault: vi.fn() };
-      listeners.get("open-url")!(event, "qcode-dev://app/auth/callback?code=clerk-code");
-      listeners.get("open-url")!(event, "qcode://app/welcome");
+      listeners.get("open-url")!(event, "q3lab-dev://app/auth/callback?code=clerk-code");
+      listeners.get("open-url")!(event, "q3lab://app/welcome");
       assert.equal(loadURL.mock.calls.length, 0);
       assert.equal(event.preventDefault.mock.calls.length, 0);
       listeners.get("second-instance")!({}, [
         "t3",
-        "qcode-dev://app/settings/providers?instanceId=work&code=never-forward",
+        "q3lab-dev://app/settings/providers?instanceId=work&code=never-forward",
       ]);
       yield* Effect.promise(() => revealed.promise);
       assert.deepEqual(loadURL.mock.calls, [
-        ["qcode-dev://app/settings/providers?instanceId=work"],
+        ["q3lab-dev://app/settings/providers?instanceId=work"],
       ]);
-      listeners.get("open-url")!(event, "qcode-dev://app/welcome#agents:machine-id");
+      listeners.get("open-url")!(event, "q3lab-dev://app/welcome#agents:machine-id");
       assert.equal(event.preventDefault.mock.calls.length, 1);
     }).pipe(
       Effect.scoped,
@@ -608,7 +608,7 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
         }),
     } as unknown as ElectronApp.ElectronApp["Service"];
     const received: Array<string> = [];
-    const pairLink = "qcode://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const pairLink = "q3lab://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     yield* Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure();
@@ -619,18 +619,18 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
       };
       assert.strictEqual(open("https://example.com/page"), 1);
       assert.strictEqual(open("http://localhost:3000/"), 1);
-      assert.strictEqual(open("qcode://new?prompt=hi"), 1);
-      assert.strictEqual(open("qcode://threads/env-1/thread-1"), 1);
+      assert.strictEqual(open("q3lab://new?prompt=hi"), 1);
+      assert.strictEqual(open("q3lab://threads/env-1/thread-1"), 1);
       assert.strictEqual(open(pairLink), 1);
-      assert.strictEqual(open("qcode://pair"), 0);
+      assert.strictEqual(open("q3lab://pair"), 0);
       assert.strictEqual(open("mailto:hello@example.com"), 0);
-      assert.strictEqual(open("qcode://somewhere-else"), 0);
+      assert.strictEqual(open("q3lab://somewhere-else"), 0);
       yield* Effect.yieldNow;
       assert.deepStrictEqual(received, [
         "https://example.com/page",
         "http://localhost:3000/",
-        "qcode://new?prompt=hi",
-        "qcode://threads/env-1/thread-1",
+        "q3lab://new?prompt=hi",
+        "q3lab://threads/env-1/thread-1",
         pairLink,
       ]);
     }).pipe(

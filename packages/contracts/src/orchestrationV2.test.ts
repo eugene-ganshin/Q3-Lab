@@ -621,7 +621,7 @@ describe("withMessageSenderNote", () => {
     [
       thread,
       "Hi",
-      '[Q Code: the agent in Q Code thread "t" sent this message, not the user.]\n\nHi',
+      '[Q3-lab: the agent in Q3-lab thread "t" sent this message, not the user.]\n\nHi',
     ],
     [thread, " /git/review staged", " /git/review staged"],
     [thread, "$deploy ship it", "$deploy ship it"],
@@ -636,17 +636,17 @@ describe("withMessageSenderNote", () => {
         },
       },
       "Hi",
-      '[Q Code: the agent in Q Code thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
+      '[Q3-lab: the agent in Q3-lab thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
     ],
     [
       { createdBy: "user", creationSource: "web", scheduledTaskId: ScheduledTaskId.make("s") },
       "Hi",
-      '[Q Code: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
+      '[Q3-lab: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
     ],
     [
       { createdBy: "agent", creationSource: "mcp" },
       "Hi",
-      "[Q Code: this message came through Q Code's tools, not from the user typing in this chat.]\n\nHi",
+      "[Q3-lab: this message came through Q3-lab's tools, not from the user typing in this chat.]\n\nHi",
     ],
     [{ createdBy: "user", creationSource: "web" }, "Hi", "Hi"],
   ] as const)("labels %j's message %j for the provider", (message, text, expected) => {

@@ -19,15 +19,15 @@ const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-install-" });
-  const runtimeDir = path.join(root, ".qcode/runtime");
-  const executable = path.join(runtimeDir, "versions", VERSION, "qcode");
+  const runtimeDir = path.join(root, ".q3lab/runtime");
+  const executable = path.join(runtimeDir, "versions", VERSION, "q3lab");
   yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
   yield* fs.writeFileString(executable, "");
-  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/@eugene-ganshin/q-code");
+  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/@eugene-ganshin/q3-lab");
   yield* fs.makeDirectory(path.join(npmPackage, "bin"), { recursive: true });
   yield* fs.writeFileString(
     path.join(npmPackage, "package.json"),
-    JSON.stringify({ name: "@eugene-ganshin/q-code", version: VERSION }),
+    JSON.stringify({ name: "@eugene-ganshin/q3-lab", version: VERSION }),
   );
   const binDir = path.join(root, "bin");
   const provide = <A, E, R>(effect: Effect.Effect<A, E, R>, env: NodeJS.ProcessEnv = {}) =>
@@ -39,22 +39,22 @@ const setup = Effect.gen(function* () {
       Effect.provideService(HostProcess.Environment, {
         PATH: "/usr/bin",
         SHELL: "/bin/zsh",
-        QCODE_INSTALL_BIN_DIR: binDir,
-        QCODE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/qcode.mjs"),
+        Q3LAB_INSTALL_BIN_DIR: binDir,
+        Q3LAB_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/q3lab.mjs"),
         ...env,
       }),
     );
-  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "qcode"), provide };
+  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "q3lab"), provide };
 });
 
-it.layer(NodeServices.layer)("qcode install", (it) => {
-  it.effect("installs the running runtime, records it, and never replaces another qcode", () =>
+it.layer(NodeServices.layer)("q3lab install", (it) => {
+  it.effect("installs the running runtime, records it, and never replaces another q3lab", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { root, runtimeDir, executable, link, provide } = yield* setup;
 
-      const older = path.join(runtimeDir, "versions/0.0.1/qcode");
+      const older = path.join(runtimeDir, "versions/0.0.1/q3lab");
       yield* fs.makeDirectory(path.dirname(link), { recursive: true });
       yield* fs.symlink(older, link);
       const installed = yield* provide(installCli());
@@ -64,23 +64,23 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
 
       // A link written through a symlinked T3 home is still ours.
       const alias = path.join(root, "alias");
-      yield* fs.symlink(path.join(root, ".qcode"), alias);
+      yield* fs.symlink(path.join(root, ".q3lab"), alias);
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "qcode"), link);
+      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "q3lab"), link);
       const onPath = yield* provide(installCli(), { PATH: `/usr/bin:${path.join(root, "bin")}/` });
       assert.isTrue(onPath.onPath);
-      // Another qcode earlier on PATH still runs first, so `qcode` would not run this one.
+      // Another q3lab earlier on PATH still runs first, so `q3lab` would not run this one.
       const binDir = path.join(root, "bin");
       const otherBin = path.join(root, "other-bin");
       yield* fs.makeDirectory(otherBin);
-      yield* fs.writeFileString(path.join(otherBin, "qcode"), "", { mode: 0o755 });
+      yield* fs.writeFileString(path.join(otherBin, "q3lab"), "", { mode: 0o755 });
       const installIn = (cwd: string, PATH: string) =>
         provide(installCli().pipe(Effect.provideService(HostProcess.WorkingDirectory, cwd)), {
           PATH,
         });
       const assertShadowed = (result: Effect.Success<ReturnType<typeof installCli>>) => {
         assert.isFalse(result.onPath);
-        assert.equal(result.shadowedBy, path.join(otherBin, "qcode"));
+        assert.equal(result.shadowedBy, path.join(otherBin, "q3lab"));
         assert.isUndefined(result.pathCommand);
       };
       assertShadowed(yield* provide(installCli(), { PATH: `${otherBin}:${binDir}` }));
@@ -100,30 +100,30 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
         assert.isUndefined(installedOnPath.shadowedBy);
       }
       yield* fs.remove(alias);
-      yield* fs.remove(path.join(otherBin, "qcode"));
-      yield* fs.makeDirectory(path.join(otherBin, "qcode"));
+      yield* fs.remove(path.join(otherBin, "q3lab"));
+      yield* fs.makeDirectory(path.join(otherBin, "q3lab"));
       const directory = yield* provide(installCli(), {
         PATH: `${otherBin}:${path.join(root, "bin")}`,
       });
       assert.isTrue(directory.onPath);
       assert.isUndefined(directory.shadowedBy);
       const recorded = yield* fs.readFileString(path.join(runtimeDir, "launchers"));
-      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/qcode\n`);
+      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/q3lab\n`);
 
       yield* fs.remove(link);
       yield* fs.writeFileString(link, "#!/bin/sh\n");
       const error = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(error.message, "Another qcode is already at");
+      assert.include(error.message, "Another q3lab is already at");
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\n");
 
-      // Only `<version>/qcode` is ours, not another program inside a version.
+      // Only `<version>/q3lab` is ours, not another program inside a version.
       yield* fs.remove(link);
       yield* fs.symlink(path.join(runtimeDir, "versions/0.0.1/node"), link);
       const sibling = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(sibling.message, "Another qcode is already at");
+      assert.include(sibling.message, "Another q3lab is already at");
       // This home's desktop launcher is replaced, as install.sh does.
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(root, ".qcode/bin/qcode"), link);
+      yield* fs.symlink(path.join(root, ".q3lab/bin/q3lab"), link);
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
@@ -132,13 +132,13 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
-      // install.sh can have written the script through a symlinked QCODE_HOME.
+      // install.sh can have written the script through a symlinked Q3LAB_HOME.
       yield* fs.makeDirectory(path.dirname(older));
       yield* fs.writeFileString(older, "", { mode: 0o755 });
-      yield* fs.symlink(path.join(root, ".qcode"), alias);
+      yield* fs.symlink(path.join(root, ".q3lab"), alias);
       yield* fs.writeFileString(
         link,
-        posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/qcode")),
+        posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/q3lab")),
       );
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
@@ -158,18 +158,18 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\necho raced\n");
       yield* fs.remove(link);
 
-      // Windows writes a qcode.cmd: only over its own, and only for paths cmd can run.
-      const shim = path.join(root, "bin", "qcode.cmd");
+      // Windows writes a q3lab.cmd: only over its own, and only for paths cmd can run.
+      const shim = path.join(root, "bin", "q3lab.cmd");
       const windows = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
         provide(effect.pipe(Effect.provideService(HostProcess.Platform, "win32")));
       const desktopShim =
-        '@echo off\r\nrem Written by Q Code\r\n"C:\\Q Code\\Q Code.exe" "x" %*\r\n';
+        '@echo off\r\nrem Written by Q3-lab\r\n"C:\\Q3-lab\\Q3-lab.exe" "x" %*\r\n';
       yield* fs.writeFileString(shim, desktopShim);
       const foreignShim = yield* windows(installCli()).pipe(Effect.flip);
-      assert.include(foreignShim.message, "Another qcode is already at");
+      assert.include(foreignShim.message, "Another q3lab is already at");
       assert.equal(yield* fs.readFileString(shim), desktopShim);
-      // A user's wrapper that also runs a managed qcode.exe is still theirs.
-      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/qcode.exe")}" %*`;
+      // A user's wrapper that also runs a managed q3lab.exe is still theirs.
+      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/q3lab.exe")}" %*`;
       yield* fs.writeFileString(shim, wrapper);
       yield* windows(installCli()).pipe(Effect.flip);
       assert.equal(yield* fs.readFileString(shim), wrapper);
@@ -182,20 +182,20 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
       yield* fs.remove(shim);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/qcode.exe")}" %*`,
+        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/q3lab.exe")}" %*`,
       );
       const windowsInstalled = yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
       // A PowerShell command for this window; the saved PATH is left to the user.
       assert.equal(windowsInstalled.pathCommand, `$env:Path += ';${path.join(root, "bin")}'`);
-      // A shim written through a junctioned Q Code home is still ours.
-      const olderExe = path.join(runtimeDir, "versions/0.0.1/qcode.exe");
+      // A shim written through a junctioned Q3-lab home is still ours.
+      const olderExe = path.join(runtimeDir, "versions/0.0.1/q3lab.exe");
       yield* fs.writeFileString(olderExe, "");
       const junction = path.join(root, "junction");
-      yield* fs.symlink(path.join(root, ".qcode"), junction);
+      yield* fs.symlink(path.join(root, ".q3lab"), junction);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(junction, "runtime/versions/0.0.1/qcode.exe")}" %*`,
+        `@echo off\r\n"${path.join(junction, "runtime/versions/0.0.1/q3lab.exe")}" %*`,
       );
       yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
@@ -203,7 +203,7 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
         installCli().pipe(
           Effect.provideService(
             HostProcess.ExecutablePath,
-            path.join(runtimeDir, "versions/100%/qcode"),
+            path.join(runtimeDir, "versions/100%/q3lab"),
           ),
         ),
       ).pipe(Effect.flip);
@@ -212,7 +212,7 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
   );
 
   it.effect(
-    "asks npx users without a qcode command once per minor release and installs on yes",
+    "asks npx users without a q3lab command once per minor release and installs on yes",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -257,39 +257,39 @@ it.layer(NodeServices.layer)("qcode install", (it) => {
         yield* offer(false, { args: ["auth", "session", "issue", "--token-only"] });
         const globalBin = path.join(root, "global-bin");
         yield* fs.makeDirectory(globalBin);
-        yield* fs.writeFileString(path.join(globalBin, "qcode"), "");
-        yield* fs.chmod(path.join(globalBin, "qcode"), 0o755);
+        yield* fs.writeFileString(path.join(globalBin, "q3lab"), "");
+        yield* fs.chmod(path.join(globalBin, "q3lab"), 0o755);
         yield* offer(false, { env: { PATH: globalBin } });
         assert.equal(asked, 0);
         assert.isFalse(yield* fs.exists(link));
 
-        // A directory or non-executable file named `qcode` on PATH is not an installed qcode.
+        // A directory or non-executable file named `q3lab` on PATH is not an installed q3lab.
         const dirBin = path.join(root, "dir-bin");
-        yield* fs.makeDirectory(path.join(dirBin, "qcode"), { recursive: true });
+        yield* fs.makeDirectory(path.join(dirBin, "q3lab"), { recursive: true });
         const nonExecBin = path.join(root, "non-exec-bin");
         yield* fs.makeDirectory(nonExecBin);
-        yield* fs.writeFileString(path.join(nonExecBin, "qcode"), "");
+        yield* fs.writeFileString(path.join(nonExecBin, "q3lab"), "");
         assert.isFalse(yield* offer(undefined, { env: { PATH: dirBin } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* offer(undefined, { env: { PATH: nonExecBin } }));
         assert.equal(asked, 2);
         asked = 0;
 
-        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed qcode.
+        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed q3lab.
         const npxBin = path.join(npmPackage, "../.bin");
         const pnpmBin = path.join(root, ".cache/pnpm/dlx/abc/node_modules/.bin");
         for (const bin of [npxBin, pnpmBin]) {
           yield* fs.makeDirectory(bin, { recursive: true });
-          yield* fs.writeFileString(path.join(bin, "qcode"), "");
-          yield* fs.chmod(path.join(bin, "qcode"), 0o755);
+          yield* fs.writeFileString(path.join(bin, "q3lab"), "");
+          yield* fs.chmod(path.join(bin, "q3lab"), 0o755);
         }
-        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "qcode\n");
+        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "q3lab\n");
         assert.isFalse(yield* offer(undefined, { env: { PATH: `${npxBin}:${pnpmBin}` } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* fs.exists(path.join(runtimeDir, "install-prompt-declined")));
         asked = 0;
 
-        // `service install` is not `qcode install`; it still leaves the command unlinked.
+        // `service install` is not `q3lab install`; it still leaves the command unlinked.
         yield* offer(false, { args: ["service", "install"] });
         assert.equal(asked, 1);
         yield* offer(false);

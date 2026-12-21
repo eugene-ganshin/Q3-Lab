@@ -7,10 +7,10 @@ Deployment and client configuration for T3 Connect. See [T3 Connect](../internal
 T3 Connect is disabled in a fresh clone. Copy `.env.example` to `.env` for production, or set these public identifiers in `.env` / `.env.local` (process env > `.env.local` > `.env`):
 
 ```dotenv
-QCODE_CLERK_PUBLISHABLE_KEY=<publishable key>
-QCODE_CLERK_JWT_TEMPLATE=<JWT template name>
-QCODE_CLERK_CLI_OAUTH_CLIENT_ID=<public OAuth application client ID>
-QCODE_RELAY_URL=https://relay.example.com
+Q3LAB_CLERK_PUBLISHABLE_KEY=<publishable key>
+Q3LAB_CLERK_JWT_TEMPLATE=<JWT template name>
+Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID=<public OAuth application client ID>
+Q3LAB_RELAY_URL=https://relay.example.com
 ```
 
 `CLERK_SECRET_KEY` belongs only in relay secrets, never in client config. Client and bundled-server builds embed these values at build time; EAS preview/production environments need the publishable key, JWT template, and relay URL.
@@ -24,15 +24,15 @@ Create a public OAuth application in Clerk (authorization code + PKCE):
 1. Redirect URI: `http://127.0.0.1:34338/callback`
 2. Scopes: `openid`, `profile`, `email`, `offline_access`
 3. Enable **Device authorization grant** (required for headless/SSH login; Clerk enables it per account on request).
-4. Set `QCODE_CLERK_CLI_OAUTH_CLIENT_ID` to its public client ID.
+4. Set `Q3LAB_CLERK_CLI_OAUTH_CLIENT_ID` to its public client ID.
 
 ### JWT template
 
-Create a Clerk JWT template named `t3-relay` with `{ "aud": "t3-code-relay" }`. Set `QCODE_CLERK_JWT_TEMPLATE=t3-relay` on clients and `CLERK_JWT_AUDIENCE=t3-code-relay` on the relay.
+Create a Clerk JWT template named `t3-relay` with `{ "aud": "t3-code-relay" }`. Set `Q3LAB_CLERK_JWT_TEMPLATE=t3-relay` on clients and `CLERK_JWT_AUDIENCE=t3-code-relay` on the relay.
 
 ### Desktop OAuth redirects
 
-Enable Clerk's Native API, add `qcode-dev://app/` and `qcode://app/` to the SSO redirect allowlist, and add `qcode-dev://app` and `qcode://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
+Enable Clerk's Native API, add `q3lab-dev://app/` and `q3lab://app/` to the SSO redirect allowlist, and add `q3lab-dev://app` and `q3lab://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
 
 ### Android native sign-in redirects
 
@@ -40,9 +40,9 @@ In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each
 
 | Variant     | Callback                                      |
 | ----------- | --------------------------------------------- |
-| Development | `clerk://com.quantron.qcode.dev.callback`     |
-| Preview     | `clerk://com.quantron.qcode.preview.callback` |
-| Production  | `clerk://com.quantron.qcode.callback`         |
+| Development | `clerk://com.quantron.q3lab.dev.callback`     |
+| Preview     | `clerk://com.quantron.q3lab.preview.callback` |
+| Production  | `clerk://com.quantron.q3lab.callback`         |
 
 ### Restricting sign-ups
 
@@ -58,22 +58,22 @@ Each deletion whose `user.deleted` event carries the user's primary email addres
 
 The relay sends Android push notifications directly via FCM HTTP v1 (no Expo Push account required):
 
-1. Register each Android package (`com.quantron.qcode.{dev,preview}` / `com.quantron.qcode`) in Firebase and download `google-services.json`.
-2. Pass `QCODE_ANDROID_GOOGLE_SERVICES_FILE=/abs/path/google-services.json` when prebuilding/building locally or as an EAS file variable (available to fingerprint generation as well).
+1. Register each Android package (`com.quantron.q3lab.{dev,preview}` / `com.quantron.q3lab`) in Firebase and download `google-services.json`.
+2. Pass `Q3LAB_ANDROID_GOOGLE_SERVICES_FILE=/abs/path/google-services.json` when prebuilding/building locally or as an EAS file variable (available to fingerprint generation as well).
 3. Enable the FCM API and store the Firebase service-account JSON only in the relay's `FCM_SERVICE_ACCOUNT` secret (never in EAS app env or the repo). Set `APNS_ENABLED=false` for an Android-only relay stage.
 4. For local smoke/watch verification without deploying a relay, use `vp run push:android:smoke` and `vp run push:android:watch` from `infra/relay`.
 
 ## Desktop passkeys
 
-For a signed macOS build (`com.quantron.qcode`):
+For a signed macOS build (`com.quantron.q3lab`):
 
 1. Create an explicit macOS App ID with **Associated Domains** and a matching distribution provisioning profile.
-2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.com.quantron.qcode`.
-3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `QCODE_APPLE_TEAM_ID`, `QCODE_MACOS_PROVISIONING_PROFILE`, and optionally `QCODE_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
+2. In Clerk Native API settings, add an iOS app with the same Apple Team ID and bundle ID, and verify `https://<frontend-api>/.well-known/apple-app-site-association` includes `<TEAM_ID>.com.quantron.q3lab`.
+3. Configure signing per [Apple signing and notarization](./03_release.md#apple-signing-and-notarization-macos). Local signed builds use `Q3LAB_APPLE_TEAM_ID`, `Q3LAB_MACOS_PROVISIONING_PROFILE`, and optionally `Q3LAB_CLERK_PASSKEY_RP_DOMAINS`. Bump the build version after changing Associated Domains so macOS refreshes cached Shared Web Credentials.
 
 Unsigned `dev:desktop` cannot exercise passkeys. For renderer HMR with passkeys, launch an installed signed build against `vp run dev:web`:
 
 ```sh
-VITE_DEV_SERVER_URL=http://127.0.0.1:6733 QCODE_PORT=14773 \
+VITE_DEV_SERVER_URL=http://127.0.0.1:6733 Q3LAB_PORT=14773 \
   "/Applications/T3 Code (Alpha).app/Contents/MacOS/T3 Code (Alpha)"
 ```

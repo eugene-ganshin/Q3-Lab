@@ -19,7 +19,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
         nextWorktreePath: null,
-        currentWorktreePath: "/repo/.qcode/worktrees/feature-a",
+        currentWorktreePath: "/repo/.q3lab/worktrees/feature-a",
         effectiveEnvMode: "worktree",
       }),
     ).toBe("local");
@@ -28,7 +28,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
   it("uses worktree mode when selecting a ref already attached to a worktree", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
-        nextWorktreePath: "/repo/.qcode/worktrees/feature-a",
+        nextWorktreePath: "/repo/.q3lab/worktrees/feature-a",
         currentWorktreePath: null,
         effectiveEnvMode: "local",
       }),
@@ -139,15 +139,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.qcode/worktrees/feature-a",
+        activeWorktreePath: "/repo/.q3lab/worktrees/feature-a",
         refName: {
           isDefault: false,
-          worktreePath: "/repo/.qcode/worktrees/feature-b",
+          worktreePath: "/repo/.q3lab/worktrees/feature-b",
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.qcode/worktrees/feature-b",
-      nextWorktreePath: "/repo/.qcode/worktrees/feature-b",
+      checkoutCwd: "/repo/.q3lab/worktrees/feature-b",
+      nextWorktreePath: "/repo/.q3lab/worktrees/feature-b",
       reuseExistingWorktree: true,
       staysInActiveCheckout: false,
     });
@@ -157,10 +157,10 @@ describe("resolveBranchSelectionTarget", () => {
     // A subdirectory project's own checkout is reported at the repository root.
     // The checkout root is undefined until the project's status loads.
     for (const [activeProjectCwd, activeWorktreePath, activeProjectCheckoutRoot] of [
-      ["/repo", "/repo/.qcode/worktrees/feature-a", "/repo"],
-      ["/repo/packages/app", "/repo/.qcode/worktrees/feature-a", "/repo"],
+      ["/repo", "/repo/.q3lab/worktrees/feature-a", "/repo"],
+      ["/repo/packages/app", "/repo/.q3lab/worktrees/feature-a", "/repo"],
       ["/repo/packages/app", null, "/repo"],
-      ["/repo/packages/app", "/repo/.qcode/worktrees/feature-a", undefined],
+      ["/repo/packages/app", "/repo/.q3lab/worktrees/feature-a", undefined],
       ["/repo/packages/app", null, undefined],
     ] as const) {
       expect(
@@ -187,15 +187,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.qcode/worktrees/feature-a",
+        activeWorktreePath: "/repo/.q3lab/worktrees/feature-a",
         refName: {
           isDefault: false,
           worktreePath: null,
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.qcode/worktrees/feature-a",
-      nextWorktreePath: "/repo/.qcode/worktrees/feature-a",
+      checkoutCwd: "/repo/.q3lab/worktrees/feature-a",
+      nextWorktreePath: "/repo/.q3lab/worktrees/feature-a",
       reuseExistingWorktree: false,
       staysInActiveCheckout: true,
     });

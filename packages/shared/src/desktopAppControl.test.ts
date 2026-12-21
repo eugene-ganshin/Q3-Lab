@@ -16,7 +16,7 @@ describe("resolveDesktopAppControlAddress", () => {
       joinPath: (...segments) => segments.join("/"),
     });
     const second = resolveDesktopAppControlAddress({
-      stateDir: "/home/user/.qcode/other/userdata",
+      stateDir: "/home/user/.q3lab/other/userdata",
       platform,
       tempDir,
       userId: 1000,
@@ -30,7 +30,7 @@ describe("resolveDesktopAppControlAddress", () => {
 
   it("uses a Windows named pipe", () => {
     const result = resolveDesktopAppControlAddress({
-      stateDir: "C:\\Users\\user\\.qcode\\userdata",
+      stateDir: "C:\\Users\\user\\.q3lab\\userdata",
       platform: "win32",
       tempDir: "C:\\Temp",
       userId: undefined,

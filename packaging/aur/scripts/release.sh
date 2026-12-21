@@ -10,7 +10,7 @@ if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   pkgname='t3code-bin'
   asset_prefix='T3-Code'
 elif [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]{8}\.[0-9]+$ ]]; then
-  pkgname='qcode-nightly-bin'
+  pkgname='q3lab-nightly-bin'
   asset_prefix='T3-Code-Nightly'
 else
   echo "Release $tag does not publish an AUR package."

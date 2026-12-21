@@ -667,7 +667,7 @@ describe("AcpAdapter", () => {
       assert.equal(t2.terminal.status, "completed");
       assert.deepEqual(promptRuntimes, [1, 2], "the next turn runs on a fresh runtime");
       assert.include(promptTexts[1] ?? "", "<runtime_info>");
-      assert.include(promptTexts[1] ?? "", "Q Code interaction mode: Default");
+      assert.include(promptTexts[1] ?? "", "Q3-lab interaction mode: Default");
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
@@ -968,9 +968,9 @@ describe("AcpAdapter", () => {
 
         const firstDef = yield* runTurn("First default request.");
         assert.equal(firstDef.textBlockCount, 2);
-        assert.include(firstDef.prompt, "Q Code interaction mode: Default");
-        assert.notInclude(firstDef.prompt, "## Q Code browser");
-        assert.include(firstDef.prompt, "Q Code orchestration");
+        assert.include(firstDef.prompt, "Q3-lab interaction mode: Default");
+        assert.notInclude(firstDef.prompt, "## Q3-lab browser");
+        assert.include(firstDef.prompt, "Q3-lab orchestration");
         assert.include(firstDef.prompt, "<runtime_info>");
         assert.equal(firstDef.configWriteCount, 0);
 
@@ -981,7 +981,7 @@ describe("AcpAdapter", () => {
         const firstPlan = yield* runTurn("Plan this change.", {
           runtimePolicy: { interactionMode: "plan" },
         });
-        assert.include(firstPlan.prompt, "Q Code interaction mode: Plan");
+        assert.include(firstPlan.prompt, "Q3-lab interaction mode: Plan");
         assert.deepEqual(firstPlan.modeSets, [planModeId]);
         assert.include(
           (yield* runTurn("Continue planning.", { runtimePolicy: { interactionMode: "plan" } }))
@@ -992,7 +992,7 @@ describe("AcpAdapter", () => {
         const restored = yield* runTurn("Implement the change.", {
           runtimePolicy: { interactionMode: "default" },
         });
-        assert.include(restored.prompt, "Q Code interaction mode: Default");
+        assert.include(restored.prompt, "Q3-lab interaction mode: Default");
         assert.deepEqual(restored.modeSets, [buildModeId]);
 
         const switched = yield* runTurn("Switch models.", {
@@ -1008,9 +1008,9 @@ describe("AcpAdapter", () => {
     request: string,
   ) => {
     const text = blocks[0]?.text ?? "";
-    assert.include(text, "Q Code interaction mode: Default");
-    assert.include(text, "## Q Code browser");
-    assert.include(text, "Q Code orchestration");
+    assert.include(text, "Q3-lab interaction mode: Default");
+    assert.include(text, "## Q3-lab browser");
+    assert.include(text, "Q3-lab orchestration");
     assert.include(text, `<user_request>\n${request}\n</user_request>`);
     assert.include(blocks[1]?.text ?? "", "<runtime_info>");
   };
@@ -2418,7 +2418,7 @@ describe("AcpAdapter", () => {
             ),
           Array.from({ length: noticed }, () => ({
             message:
-              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so Q Code left them out of this session. Local command servers and signed-in servers routed through the Labs MCP gateway still work.",
+              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so Q3-lab left them out of this session. Local command servers and signed-in servers routed through the Labs MCP gateway still work.",
             level: "warning" as const,
           })),
         );
@@ -2507,12 +2507,12 @@ describe("AcpAdapter", () => {
           "structured-search-single-file",
           {
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "qcode",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "q3lab",\n3:  "version": "0.0.0",\n',
           },
           {
             pattern: "name",
             results: [
-              { fileName: "package.json", line: 2, preview: '  "name": "qcode",' },
+              { fileName: "package.json", line: 2, preview: '  "name": "q3lab",' },
               { fileName: "package.json", line: 3, preview: '  "version": "0.0.0",' },
             ],
           },
@@ -2641,9 +2641,9 @@ describe("AcpAdapter", () => {
                 rawInput: { variant: "WebFetch", url: "https://t3.codes" },
                 rawOutput: {
                   type: "WebFetch",
-                  Content: { url: "https://t3.codes", content: "Q Code page" },
+                  Content: { url: "https://t3.codes", content: "Q3-lab page" },
                 },
-                content: [{ type: "content", content: { type: "text", text: "Q Code page" } }],
+                content: [{ type: "content", content: { type: "text", text: "Q3-lab page" } }],
               }),
               u.done("antigravity-shell", {
                 title: "run_command",
@@ -2845,7 +2845,7 @@ describe("AcpAdapter", () => {
         (c) => c.type === "web_search" && c.nativeItemRef?.nativeId?.endsWith("grok-web-fetch"),
       );
       assert.deepEqual(fetchItem?.type === "web_search" ? fetchItem.results : null, [
-        { url: "https://t3.codes", snippet: "Q Code page" },
+        { url: "https://t3.codes", snippet: "Q3-lab page" },
       ]);
       assert.equal(fetchItem?.title, "Fetch: https://t3.codes");
 
@@ -3667,7 +3667,7 @@ describe("AcpAdapter", () => {
           name: "t3-code",
           command: process.execPath,
           args: [
-            process.argv[1] === undefined ? "qcode" : NodePath.resolve(process.argv[1]),
+            process.argv[1] === undefined ? "q3lab" : NodePath.resolve(process.argv[1]),
             "acp-mcp-bridge",
           ],
           env: [
@@ -3699,7 +3699,7 @@ describe("AcpAdapter", () => {
       assert.equal(
         yield* runEnvTerminal(
           `${SESSION_ID}-fork`,
-          "process.stdout.write(`${process.env.QCODE_THREAD_ID ?? ''}\n${process.env.T3_ACP_MCP_AUTHORIZATION ?? ''}`)",
+          "process.stdout.write(`${process.env.Q3LAB_THREAD_ID ?? ''}\n${process.env.T3_ACP_MCP_AUTHORIZATION ?? ''}`)",
         ),
         "thread-acp-native-fork-target\nBearer target-thread-token",
       );
@@ -4020,7 +4020,7 @@ describe("AcpAdapter", () => {
         "Bearer rollback-target-token",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.QCODE_THREAD_ID,
+        acp.runtimeInputs[1]?.processEnvironment?.Q3LAB_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       const mcp = acp.runtimeInputs[1]?.mcpServers?.[0];
@@ -5317,7 +5317,7 @@ describe("AcpAdapter", () => {
         command: process.execPath,
         args: [
           "-e",
-          "process.stdout.write(`${process.env.QCODE_THREAD_ID}|${process.env.T3_ACP_MCP_AUTHORIZATION}`)",
+          "process.stdout.write(`${process.env.Q3LAB_THREAD_ID}|${process.env.T3_ACP_MCP_AUTHORIZATION}`)",
         ],
       });
       yield* controller.terminalWaitForExit({

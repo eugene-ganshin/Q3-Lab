@@ -11,22 +11,22 @@ export interface WslCliCommandReport {
   readonly error: string | null;
 }
 
-const PATH_MARKER = "__QCODE_LOGIN_PATH__";
+const PATH_MARKER = "__Q3LAB_LOGIN_PATH__";
 
 const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 
 // The runtime folder changes with every app version, so the command follows the link the backend
-// moves at each start. It reads the same home the backend does: the login shell's QCODE_HOME, else ~/.qcode.
+// moves at each start. It reads the same home the backend does: the login shell's Q3LAB_HOME, else ~/.q3lab.
 const LAUNCHER = [
   "#!/bin/sh",
   `# ${MARKER}`,
   // Lets the CLI name this launcher, not the versioned runtime, in the commands it suggests.
-  'export QCODE_CLI_PATH="$0"',
+  'export Q3LAB_CLI_PATH="$0"',
   // Exec the resolved folder: pruning keeps a runtime only while a process names its real path.
-  `runtime_dir=$(cd -P "\${QCODE_HOME:-$HOME/.qcode}/wsl-runtime/${WSL_RUNTIME_CURRENT_LINK}" 2>/dev/null && pwd -P)`,
-  'runtime="$runtime_dir/qcode"',
+  `runtime_dir=$(cd -P "\${Q3LAB_HOME:-$HOME/.q3lab}/wsl-runtime/${WSL_RUNTIME_CURRENT_LINK}" 2>/dev/null && pwd -P)`,
+  'runtime="$runtime_dir/q3lab"',
   'if [ -z "$runtime_dir" ] || [ ! -x "$runtime" ]; then',
-  '  echo "Q Code has not started its server in WSL yet. Open the app once to set up this command." >&2',
+  '  echo "Q3-lab has not started its server in WSL yet. Open the app once to set up this command." >&2',
   "  exit 127",
   "fi",
   'exec "$runtime" "$@"',
@@ -59,7 +59,7 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
     '  [ -f "$1" ] && [ ! -L "$1" ] && [ "$(wc -c <"$1")" -le 16384 ] && grep -qF -- "$marker" "$1"',
     "}",
     "installed_at() {",
-    '  for candidate in "$local_bin/qcode" "$home_bin/qcode"; do',
+    '  for candidate in "$local_bin/q3lab" "$home_bin/q3lab"; do',
     '    if is_ours "$candidate"; then printf \'%s\\n\' "$candidate"; return 0; fi',
     "  done",
     "}",
@@ -72,8 +72,8 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
     "  IFS=:",
     "  set -f",
     "  for entry in $1; do",
-    '    if [ -n "$entry" ] && [ -f "$entry/qcode" ] && [ -x "$entry/qcode" ]; then',
-    "      IFS=$saved_ifs; set +f; printf '%s\\n' \"${entry%/}/qcode\"; return 0",
+    '    if [ -n "$entry" ] && [ -f "$entry/q3lab" ] && [ -x "$entry/q3lab" ]; then',
+    "      IFS=$saved_ifs; set +f; printf '%s\\n' \"${entry%/}/q3lab\"; return 0",
     "    fi",
     "  done",
     "  IFS=$saved_ifs",
@@ -102,20 +102,20 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
           "target=$(installed_at)",
           'first=$(first_t3 "$path")',
           'if [ -n "$first" ] && [ ! "$first" -ef "$target" ] && ! is_ours "$first"; then',
-          '  fail "Another qcode at $first runs first in a new terminal. Remove it, then install again."',
+          '  fail "Another q3lab at $first runs first in a new terminal. Remove it, then install again."',
           "fi",
-          // Prefer a folder a new terminal already searches; never replace a qcode the app did not write.
+          // Prefer a folder a new terminal already searches; never replace a q3lab the app did not write.
           'if [ -z "$target" ]; then',
           '  for dir in "$local_bin" "$home_bin"; do',
-          '    if on_path "$dir" "$path" && [ ! -e "$dir/qcode" ] && [ ! -L "$dir/qcode" ]; then target="$dir/qcode"; break; fi',
+          '    if on_path "$dir" "$path" && [ ! -e "$dir/q3lab" ] && [ ! -L "$dir/q3lab" ]; then target="$dir/q3lab"; break; fi',
           "  done",
           "fi",
           'if [ -z "$target" ]; then',
           '  for dir in "$local_bin" "$home_bin"; do',
-          '    if [ ! -e "$dir/qcode" ] && [ ! -L "$dir/qcode" ]; then target="$dir/qcode"; break; fi',
+          '    if [ ! -e "$dir/q3lab" ] && [ ! -L "$dir/q3lab" ]; then target="$dir/q3lab"; break; fi',
           "  done",
           "fi",
-          '[ -n "$target" ] || fail "Another qcode command is already in ~/.local/bin and ~/bin."',
+          '[ -n "$target" ] || fail "Another q3lab command is already in ~/.local/bin and ~/bin."',
           'staging="$target.$$.tmp"',
           'if ! { mkdir -p "${target%/*}" &&',
           `  printf '%s' ${shellQuote(LAUNCHER)} >"$staging" &&`,
@@ -126,7 +126,7 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
         ]
       : action === "uninstall"
         ? [
-            'for candidate in "$local_bin/qcode" "$home_bin/qcode"; do',
+            'for candidate in "$local_bin/q3lab" "$home_bin/q3lab"; do',
             '  if is_ours "$candidate"; then rm -f "$candidate" || fail "Could not remove $candidate."; fi',
             "done",
           ]

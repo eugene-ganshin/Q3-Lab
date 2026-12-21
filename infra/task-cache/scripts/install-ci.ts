@@ -5,7 +5,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 
 if (
-  process.env.GITHUB_REPOSITORY !== "eugene-ganshin/q-code" ||
+  process.env.GITHUB_REPOSITORY !== "eugene-ganshin/q3-lab" ||
   process.env.GITHUB_ACTIONS !== "true"
 )
   throw new Error("This setup is only for the maintainer repository's GitHub Actions.");
