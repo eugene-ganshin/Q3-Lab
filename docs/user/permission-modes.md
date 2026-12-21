@@ -13,15 +13,15 @@ Configure the default for new threads in **Settings → Threads → New threads 
 
 Permission modes never stop an agent from asking clarifying questions. Subagent approval requests appear in the parent conversation with the subagent's name so you can approve without switching threads.
 
-## Remembering Q3-lab tool approvals
+## Remembering Q3-Lab tool approvals
 
-When Codex asks to run a built-in Q3-lab tool, such as starting a delegate, choose **Always allow in this project** to remember your approval for that tool and Codex instance. New threads in the same project use the saved approval.
+When Codex asks to run a built-in Q3-Lab tool, such as starting a delegate, choose **Always allow in this project** to remember your approval for that tool and Codex instance. New threads in the same project use the saved approval.
 
-Open **Settings → Tools → Q3-lab tools** to revoke an approval. On mobile, open **Settings → Threads → Q3-lab tools**. **Reset all** clears the approvals shown by your current filters.
+Open **Settings → Tools → Q3-Lab tools** to revoke an approval. On mobile, open **Settings → Threads → Q3-Lab tools**. **Reset all** clears the approvals shown by your current filters.
 
 ## Git push hooks below Full access
 
-When an agent below **Full access** opens a PR using Q3-lab's built-in pull request tool and the push would execute local Git hooks (`pre-push`, `reference-transaction`, or `hook.<name>.command`), Q3-lab prompts you every time—naming the branch and hook files/commands—before pushing.
+When an agent below **Full access** opens a PR using Q3-Lab's built-in pull request tool and the push would execute local Git hooks (`pre-push`, `reference-transaction`, or `hook.<name>.command`), Q3-Lab prompts you every time—naming the branch and hook files/commands—before pushing.
 
 - Declining cancels the push. There is no "always allow" option, and Plan mode prompts too.
 - Providers that can't show this prompt push without running hooks and inform the agent.
@@ -40,6 +40,6 @@ Providers enforce permissions differently, and some read-only actions proceed ev
 - **Muse Code**: No **Auto-accept edits** (falls back to Supervised).
 - **Kiro**: Only **Supervised** and **Full access** (other modes fall back to Supervised). In Supervised, Kiro also asks you to review turn file changes; see [Kiro](./providers-kiro.md#permission-modes).
 - **Antigravity**: May still send native approval prompts in **Full access**.
-- **ACP Registry agents**: Q3-lab answers their approval requests according to the selected mode; see [ACP Registry permissions](./providers-acp.md#permissions-and-terminals).
+- **ACP Registry agents**: Q3-Lab answers their approval requests according to the selected mode; see [ACP Registry permissions](./providers-acp.md#permissions-and-terminals).
 
 See the [provider guides](./install.md#providers) for provider-specific setup and limits.

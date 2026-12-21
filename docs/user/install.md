@@ -1,20 +1,20 @@
-# Install Q3-lab
+# Install Q3-Lab
 
-> Q3-lab is available as [source code](https://github.com/eugene-ganshin/q3-lab). See the [development guide](../operations/00_development.md) to run it locally. The installers, package managers, app stores and hosted web client below distribute upstream T3 Code.
+> Q3-Lab is available as [source code](https://gitverse.ru/quantron/q3lab). See the [development guide](../operations/00_development.md) to run it locally. The installers, package managers, app stores and hosted web client below distribute upstream T3 Code.
 
-Q3-lab runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install Q3-lab on the machine where your agents will run first.
+Q3-Lab runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install Q3-Lab on the machine where your agents will run first.
 
 ## Requirements
 
-You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch Q3-lab first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
+You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch Q3-Lab first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
 
 ## Command line
 
-Run Q3-lab from source with [Vite+](../operations/00_development.md#first-checkout). The fork has no published installer or npm package yet.
+Run Q3-Lab from source with [Vite+](../operations/00_development.md#first-checkout). The fork has no published installer or npm package yet.
 
 ```sh
-git clone https://github.com/eugene-ganshin/q3-lab.git
-cd q3-lab
+git clone https://gitverse.ru/quantron/q3lab.git
+cd q3lab
 vp i
 vp run dev
 ```
@@ -38,8 +38,8 @@ If `q3lab` reports a server is already running, connect with `q3lab pair` or pas
 There is no standalone `q3lab` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](../operations/00_development.md#first-checkout)):
 
 ```bash
-git clone https://github.com/eugene-ganshin/q3-lab
-cd q3-lab && vp i && vp run build:desktop
+git clone https://gitverse.ru/quantron/q3lab
+cd q3lab && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
@@ -57,7 +57,7 @@ Choose your installer on the [download page](https://t3.codes/download) or insta
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
-- **Ubuntu and Debian**: Install the `.deb` package. Q3-lab asks for your password when it installs an update.
+- **Ubuntu and Debian**: Install the `.deb` package. Q3-Lab asks for your password when it installs an update.
 - **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 - **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `q3lab` is included). Update via Nix rather than the in-app updater.
@@ -70,7 +70,7 @@ The desktop app bundles `q3lab` and sets it up on first launch (manage anytime u
 
 ### Windows Subsystem for Linux
 
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Q3-lab manages its own server runtime inside WSL automatically. With **WSL only** on, the `q3lab` command installs inside that distro, where it uses the same server and data as the app.
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Q3-Lab manages its own server runtime inside WSL automatically. With **WSL only** on, the `q3lab` command installs inside that distro, where it uses the same server and data as the app.
 
 ## Mobile app
 
@@ -102,7 +102,7 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 
 ### Provider check timeouts
 
-If a working CLI times out during Q3-lab's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
+If a working CLI times out during Q3-Lab's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
 
 ```bash
 Q3LAB_CODEX_PROBE_TIMEOUT_MS=60000 Q3LAB_CLAUDE_PROBE_TIMEOUT_MS=60000 q3lab serve
@@ -123,8 +123,8 @@ Q3LAB_CODEX_PROBE_TIMEOUT_MS=60000 Q3LAB_CLAUDE_PROBE_TIMEOUT_MS=60000 q3lab ser
 
 ## Next steps
 
-- [User guide index](./README.md): overview of how Q3-lab works.
+- [User guide index](./README.md): overview of how Q3-Lab works.
 - [Working with threads](./thread-sidebar.md): start tasks and organize parallel work.
 - [Permission modes](./permission-modes.md): control when agents ask before acting.
 - [Remote access](./remote-access.md): connect from another device.
-- [Updating Q3-lab](./updating.md): keep apps, servers, and providers up to date.
+- [Updating Q3-Lab](./updating.md): keep apps, servers, and providers up to date.

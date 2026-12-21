@@ -2,16 +2,14 @@ import type { Messages } from "./en";
 
 export const fr: Messages = {
   layout: {
-    defaultTitle: "Q3-lab",
-    defaultDescription: "Q3-lab. Le poste de pilotage open source pour agents de codage.",
+    defaultTitle: "Q3-Lab",
+    defaultDescription: "Q3-Lab. Le poste de pilotage open source pour agents de codage.",
     socialImageAlt:
-      "Q3-lab : le poste de pilotage open source pour agents de codage, avec Claude Code, Codex, OpenCode, Grok Build, Muse Code et Antigravity.",
-    homeLabel: "Accueil Q3-lab",
+      "Q3-Lab : le poste de pilotage open source pour agents de codage, avec Claude Code, Codex, OpenCode, Grok Build, Muse Code et Antigravity.",
+    homeLabel: "Accueil Q3-Lab",
     docs: "Docs",
     webApp: "Appli web",
     download: "Télécharger",
-    starsLabel: "Mettre une étoile à Q3-lab sur GitHub, {stars} étoiles",
-    githubStars: "{stars} étoiles sur GitHub",
     language: "Langue",
     mitLicensed: "Licence MIT",
     iosApp: "App iOS",
@@ -21,8 +19,8 @@ export const fr: Messages = {
     security: "Sécurité",
   },
   home: {
-    title: "Q3-lab | Le poste de pilotage open source pour agents de codage",
-    description: "Q3-lab. Le poste de pilotage open source pour agents de codage.",
+    title: "Q3-Lab | Le poste de pilotage open source pour agents de codage",
+    description: "Q3-Lab. Le poste de pilotage open source pour agents de codage.",
     heroTitle: ["Le poste de pilotage", "open source", "pour agents de codage."],
     heroSub:
       "Orchestrez Claude Code, Codex, Antigravity, OpenCode, Grok Build et Muse Code depuis une seule interface. Utilisez votre propre abonnement. Forkez tout le projet.",
@@ -34,14 +32,14 @@ export const fr: Messages = {
     sourceLink: "Volez notre code (légalement)",
     alsoOnPhone: "Aussi sur votre téléphone :",
     screenshotAlt:
-      "Q3-lab exécutant des sous-agents Claude, Codex, Muse et Gemini dans un même fil",
+      "Q3-Lab exécutant des sous-agents Claude, Codex, Muse et Gemini dans un même fil",
     endorsementsTitle: "Toléré par plus de {users} devs",
     endorsementsSub: "Certains en ont même dit du bien sur X.",
     endorsementsLabel: "Avis de développeurs",
     readPost: "Lire le post de {handle} sur X",
     harnessTitle: "Apportez votre abonnement",
     harnessBody:
-      "Q3-lab ne revend pas de tokens. Branchez Claude Code, Codex, Antigravity, OpenCode, Grok Build ou Muse Code avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre abonnement.",
+      "Q3-Lab ne revend pas de tokens. Branchez Claude Code, Codex, Antigravity, OpenCode, Grok Build ou Muse Code avec les identifiants que vous avez déjà. Nous les orchestrons, vous gardez votre abonnement.",
     googleSignIn: "Connexion Google",
     harnessPoints: [
       "Aucune clé revendue. Aucun quota imposé.",
@@ -49,7 +47,7 @@ export const fr: Messages = {
       "De nouveaux agents chaque semaine.",
     ],
     gitVisualLabel:
-      "Illustration du flux Git de Q3-lab : relire un diff, commiter et pousser les modifications, puis ouvrir une pull request.",
+      "Illustration du flux Git de Q3-Lab : relire un diff, commiter et pousser les modifications, puis ouvrir une pull request.",
     prReady: "Prête",
     prCommits: "3 commits",
     viewDiff: "Voir le diff",
@@ -73,12 +71,10 @@ export const fr: Messages = {
         rest: "Hébergez-la vous-même ou distribuez-la sous votre nom.",
       },
     ],
-    stars: "{stars} étoiles",
-    forkOnGithub: "Forker sur GitHub",
     browseSource: "Parcourir le code",
     ctaTitle: "Vos agents méritent mieux qu'un terminal.",
     ctaSub:
-      "Q3-lab est gratuit, open source et rapide. Installez-le, branchez l'outil auquel vous êtes déjà abonné et laissez vos agents se mettre au travail.",
+      "Q3-Lab est gratuit, open source et rapide. Installez-le, branchez l'outil auquel vous êtes déjà abonné et laissez vos agents se mettre au travail.",
     otherPlatforms: "Autres plateformes",
   },
   download: {

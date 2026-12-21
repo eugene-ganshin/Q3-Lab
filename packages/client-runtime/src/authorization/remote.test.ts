@@ -100,7 +100,7 @@ describe("remote environment authorization", () => {
         credential: "one-time-credential",
         dpopProof: "token-proof",
         clientMetadata: {
-          label: "Q3-lab Mobile",
+          label: "Q3-Lab Mobile",
           deviceType: "mobile",
           os: "iOS",
         },

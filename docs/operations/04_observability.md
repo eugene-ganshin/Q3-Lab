@@ -53,7 +53,7 @@ On macOS and Linux (not Windows), send `SIGUSR2` to the server PID from `server-
 
 ```sh
 pid="$(jq .pid "${Q3LAB_HOME:-$HOME/.q3lab}/userdata/server-runtime.json")"
-ps -p "$pid" -o command=   # verify it is the Q3-lab server—never signal desktop or launcher
+ps -p "$pid" -o command=   # verify it is the Q3-Lab server—never signal desktop or launcher
 kill -USR2 "$pid"
 ```
 

@@ -328,7 +328,7 @@ export class ExternalLauncherNoDesktopSessionError extends Schema.TaggedError<Ex
   },
 ) {
   override get message(): string {
-    return "File Explorer cannot open because the Q3-lab server runs outside the Windows desktop session";
+    return "File Explorer cannot open because the Q3-Lab server runs outside the Windows desktop session";
   }
 }
 

@@ -342,7 +342,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling Q3-lab thread, so it needs an agent running inside Q3-lab. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling Q3-Lab thread, so it needs an agent running inside Q3-Lab. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

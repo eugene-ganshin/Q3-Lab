@@ -26,7 +26,7 @@ const LAUNCHER = [
   `runtime_dir=$(cd -P "\${Q3LAB_HOME:-$HOME/.q3lab}/wsl-runtime/${WSL_RUNTIME_CURRENT_LINK}" 2>/dev/null && pwd -P)`,
   'runtime="$runtime_dir/q3lab"',
   'if [ -z "$runtime_dir" ] || [ ! -x "$runtime" ]; then',
-  '  echo "Q3-lab has not started its server in WSL yet. Open the app once to set up this command." >&2',
+  '  echo "Q3-Lab has not started its server in WSL yet. Open the app once to set up this command." >&2',
   "  exit 127",
   "fi",
   'exec "$runtime" "$@"',

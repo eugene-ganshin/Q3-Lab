@@ -1,4 +1,4 @@
-# Merge a stable T3 Code release into Q3-lab
+# Merge a stable T3 Code release into Q3-Lab
 
 Use a normal merge of the [latest stable release](https://github.com/pingdotgg/t3code/releases/latest) into `main`. Keeping the tag as the second parent lets Git find the next common ancestor. Start with a clean checkout and check that `upstream` points to `pingdotgg/t3code`.
 
@@ -38,7 +38,7 @@ The helper writes a source file only when known branding substitutions explain e
 ## Check the result
 
 - Run `node scripts/q3-lab/merge.ts --check` before committing. It reports added source lines with known upstream names, including clean merges, and exits 1 on matches. Review each hit. After a merge commit use `--check HEAD^1`.
-- Use [shared product defaults](../../packages/shared/src/product.ts) for app identity, CLI releases and ports. Keep static translation keys, native manifests and standalone installers in sync. Check the home directory, update feeds, app links and service ownership. Q3-lab and T3 Code may run side by side.
+- Use [shared product defaults](../../packages/shared/src/product.ts) for app identity, CLI releases and ports. Keep static translation keys, native manifests and standalone installers in sync. Check the home directory, update feeds, app links and service ownership. Q3-Lab and T3 Code may run side by side.
 - Preserve upstream protocol values, package imports, MCP tool names, hosted domains, attribution, and arbitrary test data. Avoid global replacements of `t3` or `t3code`.
 - Run `vp i --frozen-lockfile` when dependencies change. After staging branding edits, run `vp staged` to format and lint them before checking translations. This is the same command the pre-commit hook runs. If wrapping moves a string away from its `oxlint-disable-next-line` comment, move the comment directly above the string and stage the fix.
 - Check all files that differ from the release, including fork changes carried over from earlier merges. Run this with no unstaged changes so the formatter reads what you intend to commit.

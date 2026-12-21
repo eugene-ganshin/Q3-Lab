@@ -25,7 +25,7 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
   expect(reason).toContain(
-    "curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | Q3LAB_VERSION=9.8.7 sh",
+    "curl -fsSL https://gitverse.ru/api/repos/quantron/q3lab/raw/branch/main/scripts/install.sh | Q3LAB_VERSION=9.8.7 sh",
   );
   expect(reason).toContain("~/.local/bin/q3lab service install");
   expect(reason).toContain("q3lab --version");

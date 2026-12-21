@@ -108,7 +108,7 @@ export class CaptureFeedback {
         check();
       }));
     if (this._owned(sender) !== session || !target)
-      throw new Error("Q3-lab's window is not available for activation.");
+      throw new Error("Q3-Lab's window is not available for activation.");
     session.target = target;
     Main.activateWindow(target, global.get_current_time());
   }

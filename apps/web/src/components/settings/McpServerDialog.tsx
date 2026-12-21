@@ -180,11 +180,11 @@ function McpServerForm({
             ? gt`Add an MCP server`
             : mode.kind === "edit"
               ? gt`Edit ${{ server: mode.name }}`
-              : gt`Add ${{ server: mode.name }} to Q3-lab`}
+              : gt`Add ${{ server: mode.name }} to Q3-Lab`}
         </DialogTitle>
         <DialogDescription>
           {mode.kind === "import" ? (
-            <T>Every agent gets it from Q3-lab. The agent's own config stays as it is.</T>
+            <T>Every agent gets it from Q3-Lab. The agent's own config stays as it is.</T>
           ) : (
             <T>Every agent in this environment gets it.</T>
           )}
@@ -212,7 +212,7 @@ function McpServerForm({
           </Field>
           {mode.kind === "add" ? (
             <ToggleGroup
-              aria-label={gt`How Q3-lab reaches it`}
+              aria-label={gt`How Q3-Lab reaches it`}
               value={[draft.kind]}
               onValueChange={(values) => {
                 const kind = values[0];
@@ -328,11 +328,11 @@ function McpServerForm({
                 {draft.oauth.manual ? (
                   <T>
                     Use a client you registered with the server, for servers such as Google's that
-                    don't let Q3-lab register one.
+                    don't let Q3-Lab register one.
                   </T>
                 ) : (
                   <T>
-                    Q3-lab registers a client itself when the server signs in with OAuth and allows
+                    Q3-Lab registers a client itself when the server signs in with OAuth and allows
                     it.
                   </T>
                 )}
@@ -407,7 +407,7 @@ function McpServerForm({
           ) : null}
           {mode.kind === "import" && mode.server.dropped.length > 0 ? (
             <p className="text-xs text-muted-foreground">
-              {gt`Q3-lab doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
+              {gt`Q3-Lab doesn't keep these settings: ${{ settings: mode.server.dropped.join(", ") }}.`}
             </p>
           ) : null}
           {removed ? (
@@ -457,7 +457,7 @@ function ProblemText({ problem }: { readonly problem: McpServerDraftProblem }) {
     switch (problem.field) {
       case "name":
         return problem.reason === "taken" ? (
-          <T>Q3-lab already has a server with this name.</T>
+          <T>Q3-Lab already has a server with this name.</T>
         ) : (
           <T>Use lowercase letters, digits, - and _, starting with a letter.</T>
         );

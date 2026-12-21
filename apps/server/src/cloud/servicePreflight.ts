@@ -51,7 +51,7 @@ export function runServicePreflight(input: {
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
         `The installed service launcher speaks protocol ${launcherProtocol}, but q3lab@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | Q3LAB_VERSION=${version} sh\`.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://gitverse.ru/api/repos/quantron/q3lab/raw/branch/main/scripts/install.sh | Q3LAB_VERSION=${version} sh\`.`,
         `Check that \`q3lab --version\` prints ${version} and that \`which -a q3lab\` lists no older q3lab (such as an npm or nvm install) first, then run \`~/.local/bin/q3lab service install\` (the installer's default path).`,
         "Updating the desktop app does not update this CLI, and `q3lab service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),

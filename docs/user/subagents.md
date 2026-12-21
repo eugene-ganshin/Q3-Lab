@@ -1,6 +1,6 @@
 # Subagents and delegation
 
-Q3-lab supports running parallel agents—either spawned natively by a provider or delegated through Q3-lab's orchestration tools—so a parent thread can split up research, implementation, or reviews across models, worktrees, or machines.
+Q3-Lab supports running parallel agents—either spawned natively by a provider or delegated through Q3-Lab's orchestration tools—so a parent thread can split up research, implementation, or reviews across models, worktrees, or machines.
 
 ## Two kinds of subagents
 

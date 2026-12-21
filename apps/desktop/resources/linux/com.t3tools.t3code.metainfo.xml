@@ -3,14 +3,14 @@
   <id>com.quantron.q3lab</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>Q3-lab</name>
+  <name>Q3-Lab</name>
   <summary>Desktop GUI for coding agents</summary>
   <developer id="com.quantron">
-    <name>Q3-lab contributors</name>
+    <name>Q3-Lab contributors</name>
   </developer>
   <description>
     <p>
-      Q3-lab is an open-source desktop app for coding agents. Work with your
+      Q3-Lab is an open-source desktop app for coding agents. Work with your
       existing agent subscriptions, review code changes, and run commands in
       your projects.
     </p>
@@ -26,7 +26,7 @@
   <categories>
     <category>Development</category>
   </categories>
-  <url type="homepage">https://github.com/eugene-ganshin/q3-lab</url>
-  <url type="bugtracker">https://github.com/eugene-ganshin/q3-lab/issues</url>
-  <url type="vcs-browser">https://github.com/eugene-ganshin/q3-lab</url>
+  <url type="homepage">https://gitverse.ru/quantron/q3lab</url>
+  <url type="bugtracker">https://gitverse.ru/quantron/q3lab/issues</url>
+  <url type="vcs-browser">https://gitverse.ru/quantron/q3lab</url>
 </component>

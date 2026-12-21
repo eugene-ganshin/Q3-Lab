@@ -128,7 +128,7 @@ export function renderAppImageUrlHandler(input: {
 }): string {
   return [
     "#!/bin/sh",
-    "# Written by Q3-lab: opens links in the AppImage without mounting it again.",
+    "# Written by Q3-Lab: opens links in the AppImage without mounting it again.",
     `app=${shellWord(input.appImagePath)}`,
     `exe=${shellWord(input.executablePath)}`,
     `pid=${input.pid}`,

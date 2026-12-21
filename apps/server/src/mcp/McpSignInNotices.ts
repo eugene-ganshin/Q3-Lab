@@ -77,7 +77,7 @@ const make = Effect.gen(function* () {
               type: "system_notice",
               message: requested
                 ? `Sign in to ${server} to finish setting it up.`
-                : `Sign in to ${server} in Q3-lab for the agent to use it.`,
+                : `Sign in to ${server} in Q3-Lab for the agent to use it.`,
               mcpSignIn: requested ? { server, requested: true } : { server },
             },
           },

@@ -267,7 +267,7 @@ export const renderTerminalQrCode = (value: string, margin = 2): string => {
 
 const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "Q3-lab server is ready.",
+    "Q3-Lab server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,
@@ -364,7 +364,7 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
       ? "q3lab pair"
       : `q3lab pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
   return [
-    "Q3-lab server is ready.",
+    "Q3-Lab server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
     `Run \`${pairCommand}\` on this machine to connect a device.`,
     "",

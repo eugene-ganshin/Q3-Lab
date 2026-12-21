@@ -197,7 +197,7 @@ describe("DesktopHomeOwner.awaitHomeAvailable", () => {
 });
 
 describe("DesktopHomeOwner.homeOwnedMessage", () => {
-  it("gives a background service owner a stop command that names the Q3-lab home", () => {
+  it("gives a background service owner a stop command that names the Q3-Lab home", () => {
     const message = DesktopHomeOwner.homeOwnedMessage(
       Option.some({ pid: 24684, port: 4773, serviceManaged: true, serverVersion: "0.1.16" }),
       "C:\\Users\\me\\.q3lab",

@@ -1,10 +1,15 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { CLI_NAME, ENV_PREFIX, REPOSITORY as CLI_RELEASE_REPOSITORY } from "./product.ts";
+import {
+  CLI_NAME,
+  ENV_PREFIX,
+  GITHUB_RELEASE_REPOSITORY as CLI_RELEASE_REPOSITORY,
+  REPOSITORY_URL,
+} from "./product.ts";
 import { compareSemverVersions } from "./semver.ts";
 
-export const CLI_RELEASES_PAGE_URL = `https://github.com/${CLI_RELEASE_REPOSITORY}/releases`;
+export const CLI_RELEASES_PAGE_URL = `${REPOSITORY_URL}/releases`;
 export const CLI_RELEASE_CHECKSUMS_FILE = "SHA256SUMS";
 export const CLI_RELEASE_BASE_URL_ENV = `${ENV_PREFIX}RELEASE_BASE_URL`;
 

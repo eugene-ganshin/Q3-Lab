@@ -129,7 +129,7 @@ const make = Effect.gen(function* () {
     if (threadId === undefined) {
       return yield* failure(
         "target_required",
-        "Pass threadId: this MCP client is not running inside a Q3-lab thread.",
+        "Pass threadId: this MCP client is not running inside a Q3-Lab thread.",
       );
     }
     const shell = yield* threadManagement

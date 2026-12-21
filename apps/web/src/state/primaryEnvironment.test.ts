@@ -28,7 +28,7 @@ function localEnvironmentId(input: {
 }
 
 describe("localEnvironmentIdAtom", () => {
-  it("uses the connected background service sharing the app's Q3-lab home when there is no primary", () => {
+  it("uses the connected background service sharing the app's Q3-Lab home when there is no primary", () => {
     expect(localEnvironmentId({ primary: null, host: "service", catalog: [REMOTE, SERVICE] })).toBe(
       SERVICE,
     );

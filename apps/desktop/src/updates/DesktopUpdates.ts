@@ -9,7 +9,7 @@ import {
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
 } from "@t3tools/contracts";
-import { REPOSITORY_NAME, REPOSITORY_OWNER } from "@t3tools/shared/product";
+import { GITHUB_RELEASE_REPOSITORY } from "@t3tools/shared/product";
 import { errorTag } from "@t3tools/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -390,7 +390,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Q3-lab updates are managed manually.";
+    return "Q3-Lab updates are managed manually.";
   }
   if (args.manualInstall) return null;
   if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
@@ -504,9 +504,7 @@ export const make = Effect.gen(function* () {
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
     (feed) =>
-      feed.provider === "github" &&
-      feed.owner === REPOSITORY_OWNER &&
-      feed.repo === REPOSITORY_NAME,
+      feed.provider === "github" && `${feed.owner}/${feed.repo}` === GITHUB_RELEASE_REPOSITORY,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;
@@ -1639,7 +1637,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages Q3-lab updates.",
+          policyMessage: policy.message ?? "Your administrator manages Q3-Lab updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

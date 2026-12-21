@@ -80,7 +80,7 @@ export function T3ConnectHostRequests() {
                   <h4 className="truncate text-sm font-medium text-foreground">{hostName}</h4>
                   <p className="mt-1">
                     <T>
-                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Q3-lab <Var>{version}</Var>
+                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Q3-Lab <Var>{version}</Var>
                     </T>
                   </p>
                   {observed ? (

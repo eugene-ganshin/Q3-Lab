@@ -3736,7 +3736,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`restart-${status}-${kind}-continuation`),
           threadId,
           messageId: MessageId.make(`restart-${status}-${kind}-continuation`),
-          text: "Note: the Q3-lab server restarted.",
+          text: "Note: the Q3-Lab server restarted.",
           attachments: [],
           modelSelection,
           dispatchMode: { type: "start_immediately" },

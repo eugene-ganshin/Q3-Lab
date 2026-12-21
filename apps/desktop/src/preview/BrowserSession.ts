@@ -200,10 +200,10 @@ const mediaRequestMessage = (devices: ReadonlyArray<MediaDevice>, origin: string
 
 const mediaBlockedMessage = (devices: ReadonlyArray<MediaDevice>): string =>
   devices.length === 2
-    ? m(msg("macOS blocked Q3-lab from using your camera and microphone"))
+    ? m(msg("macOS blocked Q3-Lab from using your camera and microphone"))
     : devices[0] === "microphone"
-      ? m(msg("macOS blocked Q3-lab from using your microphone"))
-      : m(msg("macOS blocked Q3-lab from using your camera"));
+      ? m(msg("macOS blocked Q3-Lab from using your microphone"))
+      : m(msg("macOS blocked Q3-Lab from using your camera"));
 
 /**
  * macOS gates capture devices per app and lists an app under Privacy & Security
@@ -601,7 +601,7 @@ ${{ url: truncateForPrompt(url) }}`),
                           m(msg`Could not trust the certificate for ${{ host }}`),
                           m(
                             msg(
-                              "Q3-lab could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
+                              "Q3-Lab could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
                             ),
                           ),
                         ),
@@ -823,7 +823,7 @@ ${{ url: truncateForPrompt(url) }}`),
                             message: mediaBlockedMessage(blocked),
                             detail: m(
                               msg(
-                                "Allow Q3-lab in System Settings › Privacy & Security, then restart Q3-lab.",
+                                "Allow Q3-Lab in System Settings › Privacy & Security, then restart Q3-Lab.",
                               ),
                             ),
                           },

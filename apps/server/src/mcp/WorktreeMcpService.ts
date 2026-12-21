@@ -93,7 +93,7 @@ const make = Effect.gen(function* () {
       ? Effect.fail(
           failure(
             "thread_credential_required",
-            "Worktree handoff and status act as the calling Q3-lab thread, so they need an agent running inside Q3-lab.",
+            "Worktree handoff and status act as the calling Q3-Lab thread, so they need an agent running inside Q3-Lab.",
           ),
         )
       : Effect.succeed(scope as McpThreadInvocationScope);

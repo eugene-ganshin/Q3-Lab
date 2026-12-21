@@ -69,6 +69,7 @@ import {
   collapseExpandedComposerCursor,
 } from "../../composer-logic";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
+import { REPOSITORY_URL } from "@t3tools/shared/product";
 import { recordPromptSent } from "../GitHubStarPrompt";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
@@ -1825,7 +1826,7 @@ export function useComposerSend(input: ComposerSendInput) {
           if (submissionIntent === "background") handleNewThreadInActiveProject();
           else advanceToNextThread?.();
         }
-        void recordPromptSent(environmentId);
+        if (REPOSITORY_URL.startsWith("https://github.com/")) void recordPromptSent(environmentId);
       }
     }
 

@@ -10,7 +10,7 @@ import { makeComponentLogger } from "./DesktopObservability.ts";
 // AppImage mounts change each run; the launcher must mount the image itself.
 const { logInfo, logWarning } = makeComponentLogger("desktop-cli-shim");
 
-export const MARKER = "Written by Q3-lab: runs the desktop app's bundled q3lab CLI.";
+export const MARKER = "Written by Q3-Lab: runs the desktop app's bundled q3lab CLI.";
 
 const SERVER_ENTRY = "apps/server/dist/bin.mjs";
 
@@ -19,7 +19,7 @@ const shellWord = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 const cmdText = (value: string) => value.replaceAll("%", "%%");
 const cmdWord = (value: string) => `"${cmdText(value)}"`;
 
-const MOVED = "Q3-lab has moved or been removed. Open the app once to update this command.";
+const MOVED = "Q3-Lab has moved or been removed. Open the app once to update this command.";
 
 export type CliShimTarget =
   | { readonly kind: "appimage"; readonly appImage: string; readonly executableName: string }

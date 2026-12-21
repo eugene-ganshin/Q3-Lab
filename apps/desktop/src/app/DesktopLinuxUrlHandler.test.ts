@@ -37,7 +37,7 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "Q3-lab (Alpha)",
+    displayName: "Q3-Lab (Alpha)",
     linuxDesktopEntryName: "com.quantron.Q3Lab.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
@@ -207,7 +207,7 @@ describe("DesktopLinuxUrlHandler", () => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "Q3-lab (Beta)",
+        displayName: "Q3-Lab (Beta)",
         execTarget: previous,
         scheme: "q3lab",
       });
@@ -284,7 +284,7 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "Q3-lab (Alpha)",
+          displayName: "Q3-Lab (Alpha)",
           execTarget: process.execPath,
           scheme: "q3lab",
           iconPath: "/home/alice/.local/share/icons/com.quantron.Q3Lab.desktop.png",

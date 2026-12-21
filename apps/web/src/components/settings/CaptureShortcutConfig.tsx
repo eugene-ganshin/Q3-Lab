@@ -222,7 +222,7 @@ export function CaptureShortcutConfig({
         <>
           <p className="text-muted-foreground">
             <T>
-              Allow Q3-lab to read your desktop settings. You'll review any changes here before
+              Allow Q3-Lab to read your desktop settings. You'll review any changes here before
               saving.
             </T>
           </p>
@@ -244,7 +244,7 @@ export function CaptureShortcutConfig({
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
             ? gt`Connecting to your desktop…`
-            : gt`Restart Q3-lab to finish connecting your shortcut.`}
+            : gt`Restart Q3-Lab to finish connecting your shortcut.`}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -271,7 +271,7 @@ export function CaptureShortcutConfig({
             </p>
             {niri ? (
               <p>
-                <T>Q3-lab also reads any files included by this file.</T>
+                <T>Q3-Lab also reads any files included by this file.</T>
               </p>
             ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
@@ -341,7 +341,7 @@ export function CaptureShortcutConfig({
           </Button>
           <p>
             <T>
-              Turn capture off in Q3-lab to stop it. Remove the shortcut from <Var>{desktop}</Var>{" "}
+              Turn capture off in Q3-Lab to stop it. Remove the shortcut from <Var>{desktop}</Var>{" "}
               to free up the keys.
             </T>
           </p>

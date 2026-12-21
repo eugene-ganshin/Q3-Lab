@@ -112,7 +112,7 @@ export interface McpClientSession {
 export const clientSessionLabel = (client: AuthClientMetadata | undefined): string =>
   client?.label ??
   ([client?.browser, client?.os].filter((part) => part !== undefined).join(" on ") ||
-    "Q3-lab client");
+    "Q3-Lab client");
 
 export interface AuthenticatedSession {
   readonly sessionId: AuthSessionId;

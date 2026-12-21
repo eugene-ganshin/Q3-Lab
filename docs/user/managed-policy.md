@@ -1,13 +1,13 @@
 # Managed policy
 
-A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers, or remote access) for every user on a machine. The Q3-lab server enforces the policy for all connected clients (desktop, web, and mobile).
+A managed policy lets an administrator set defaults, lock settings, and restrict capabilities (such as maximum permission mode, allowed providers, or remote access) for every user on a machine. The Q3-Lab server enforces the policy for all connected clients (desktop, web, and mobile).
 
 ## Roll out a policy
 
 1. Author a JSON policy (see [Write a policy](#write-a-policy)). Do **not** include secrets—all local users can read the policy.
 2. Validate it: `q3lab policy check policy.json`.
 3. Deploy via MDM/GPO or a file to [one supported location](#where-the-policy-goes).
-4. Restart Q3-lab on the machine (policies load at startup only).
+4. Restart Q3-Lab on the machine (policies load at startup only).
 5. Verify with `q3lab policy show`.
 
 ## Write a policy
@@ -33,7 +33,7 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 ## Where the policy goes
 
-Use **one** source per machine (having both a native policy and a policy file prevents Q3-lab from starting):
+Use **one** source per machine (having both a native policy and a policy file prevents Q3-Lab from starting):
 
 | OS          | Native policy                                                                     | Policy file (admin-writable only)                |
 | ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -42,14 +42,14 @@ Use **one** source per machine (having both a native policy and a policy file pr
 | **Linux**   | —                                                                                 | `/etc/q3lab/policy.json`                         |
 
 - **macOS profile**: Generate `macos/t3code.mobileconfig` with `q3lab policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o com.quantron.q3lab.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
-- **Windows GPO**: Generate `windows/t3code.admx` and `windows/en-US/t3code.adml` with `q3lab policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Q3-lab**, set **Organization**, run `gpupdate /target:computer /force`, and restart Q3-lab.
+- **Windows GPO**: Generate `windows/t3code.admx` and `windows/en-US/t3code.adml` with `q3lab policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Q3-Lab**, set **Organization**, run `gpupdate /target:computer /force`, and restart Q3-Lab.
 - **Windows registry**: Set `Policy` (`REG_SZ`) to single-line JSON (do not mix with GPO template values).
 
 ## Check what the server loaded
 
-Run `q3lab policy show` as the user running Q3-lab to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `q3lab service restart`. Removing a policy restores the user's own saved settings.
+Run `q3lab policy show` as the user running Q3-Lab to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `q3lab service restart`. Removing a policy restores the user's own saved settings.
 
-> Note: Q3-lab **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `q3lab policy check` and upgrade Q3-lab before deploying newer keys.
+> Note: Q3-Lab **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `q3lab policy check` and upgrade Q3-Lab before deploying newer keys.
 
 ## Settings
 
@@ -105,7 +105,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 
 `clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
 
-- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/T3 Connect, and refuses startup if a Tailscale Serve route still forwards to Q3-lab (or if a legacy service has LAN enabled—run `q3lab up --no-lan`).
+- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/T3 Connect, and refuses startup if a Tailscale Serve route still forwards to Q3-Lab (or if a legacy service has LAN enabled—run `q3lab up --no-lan`).
 - Set `"connect": false` to disable T3 Connect while allowing LAN/Tailscale remote access.
 
 ### Other capabilities
@@ -114,7 +114,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
 - `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
-- `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Q3-lab stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
+- `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Q3-Lab stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
 - `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.t3.codes` or mobile).
 
 ### Providers
@@ -132,4 +132,4 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 
 - **Provider CLIs**: Restrict underlying CLIs with their own managed settings (e.g., Claude Code managed settings).
 - **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/q3lab/policy.json` in that distro.
-- **Local admins / port forwarding**: Administrators can modify policies or Q3-lab binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.
+- **Local admins / port forwarding**: Administrators can modify policies or Q3-Lab binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.

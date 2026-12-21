@@ -1149,7 +1149,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "Q3-lab",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "Q3-Lab",
     });
   };
 
@@ -1431,7 +1431,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "Q3-lab",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "Q3-Lab",
     });
     navigation.dispatch(
       StackActions.replace("Thread", {

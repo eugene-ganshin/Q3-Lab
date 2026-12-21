@@ -2,16 +2,14 @@ import type { Messages } from "./en";
 
 export const sv: Messages = {
   layout: {
-    defaultTitle: "Q3-lab",
-    defaultDescription: "Q3-lab. Kontrollpanelen med öppen källkod för kodagenter.",
+    defaultTitle: "Q3-Lab",
+    defaultDescription: "Q3-Lab. Kontrollpanelen med öppen källkod för kodagenter.",
     socialImageAlt:
-      "Q3-lab: kontrollpanelen med öppen källkod för kodagenter, med Claude Code, Codex, OpenCode, Grok Build, Muse Code och Antigravity.",
-    homeLabel: "Q3-labs startsida",
+      "Q3-Lab: kontrollpanelen med öppen källkod för kodagenter, med Claude Code, Codex, OpenCode, Grok Build, Muse Code och Antigravity.",
+    homeLabel: "Q3-Labs startsida",
     docs: "Dokumentation",
     webApp: "Webbapp",
     download: "Ladda ned",
-    starsLabel: "Ge Q3-lab en stjärna på GitHub, {stars} stjärnor",
-    githubStars: "{stars} GitHub-stjärnor",
     language: "Språk",
     mitLicensed: "MIT-licensierad",
     iosApp: "App för iOS",
@@ -21,8 +19,8 @@ export const sv: Messages = {
     security: "Säkerhet",
   },
   home: {
-    title: "Q3-lab | Kontrollpanelen med öppen källkod för kodagenter",
-    description: "Q3-lab. Kontrollpanelen med öppen källkod för kodagenter.",
+    title: "Q3-Lab | Kontrollpanelen med öppen källkod för kodagenter",
+    description: "Q3-Lab. Kontrollpanelen med öppen källkod för kodagenter.",
     heroTitle: ["Kontrollpanelen", "med öppen källkod", "för kodagenter."],
     heroSub:
       "Styr Claude Code, Codex, Antigravity, OpenCode, Grok Build och Muse Code från ett och samma ställe. Använd ditt eget abonnemang. Forka hela grejen.",
@@ -33,14 +31,14 @@ export const sv: Messages = {
     downloadForAndroid: "Ladda ned för Android",
     sourceLink: "Sno koden (lagligt)",
     alsoOnPhone: "På mobilen:",
-    screenshotAlt: "Q3-lab kör subagenter från Claude, Codex, Muse och Gemini i samma tråd",
+    screenshotAlt: "Q3-Lab kör subagenter från Claude, Codex, Muse och Gemini i samma tråd",
     endorsementsTitle: "Tolererat av över {users} utvecklare",
     endorsementsSub: "Några har till och med tweetat om det.",
     endorsementsLabel: "Omdömen från utvecklare",
     readPost: "Läs inlägget från {handle} på X",
     harnessTitle: "Ta med eget abonnemang",
     harnessBody:
-      "Q3-lab säljer inte vidare tokens. Anslut Claude Code, Codex, Antigravity, OpenCode, Grok Build eller Muse Code med de inloggningsuppgifter du redan har. Vi orkestrerar dem, du behåller ditt abonnemang.",
+      "Q3-Lab säljer inte vidare tokens. Anslut Claude Code, Codex, Antigravity, OpenCode, Grok Build eller Muse Code med de inloggningsuppgifter du redan har. Vi orkestrerar dem, du behåller ditt abonnemang.",
     googleSignIn: "Inloggning med Google",
     harnessPoints: [
       "Inga vidaresålda nycklar. Inga kvottak.",
@@ -48,7 +46,7 @@ export const sv: Messages = {
       "Nya agenter tillkommer varje vecka.",
     ],
     gitVisualLabel:
-      "Illustration av Git-flödet i Q3-lab: granska en diff, committa och pusha ändringar och öppna en pull request.",
+      "Illustration av Git-flödet i Q3-Lab: granska en diff, committa och pusha ändringar och öppna en pull request.",
     prReady: "Klar",
     prCommits: "3 commits",
     viewDiff: "Visa diff",
@@ -72,20 +70,18 @@ export const sv: Messages = {
         rest: "Hosta det själv eller distribuera det som ditt eget.",
       },
     ],
-    stars: "{stars} stjärnor",
-    forkOnGithub: "Forka på GitHub",
     browseSource: "Visa källkoden",
     ctaTitle: "Dina agenter förtjänar bättre än en terminal.",
     ctaSub:
-      "Q3-lab är gratis, har öppen källkod och är snabbt. Installera det, anslut det abonnemang du redan betalar för och låt dina agenter sätta igång.",
+      "Q3-Lab är gratis, har öppen källkod och är snabbt. Installera det, anslut det abonnemang du redan betalar för och låt dina agenter sätta igång.",
     otherPlatforms: "Andra plattformar",
   },
   download: {
-    title: "Ladda ned Q3-lab för macOS, Windows och Linux | Q3-lab",
+    title: "Ladda ned Q3-Lab för macOS, Windows och Linux | Q3-Lab",
     description:
-      "Ladda ned den officiella skrivbordsappen Q3-lab för macOS, Windows eller Linux, eller hämta apparna för iOS och Android. t3.codes är den enda officiella webbplatsen för nedladdning.",
+      "Ladda ned den officiella skrivbordsappen Q3-Lab för macOS, Windows eller Linux, eller hämta apparna för iOS och Android. t3.codes är den enda officiella webbplatsen för nedladdning.",
     breadcrumb: "Ladda ned",
-    heading: "Ladda ned Q3-lab",
+    heading: "Ladda ned Q3-Lab",
     channelLabel: "Releasekanal",
     stable: "Stable",
     nightly: "Nightly",

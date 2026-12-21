@@ -1,8 +1,8 @@
 # CLI reference (`q3lab`)
 
-The `q3lab` command runs and manages Q3-lab servers, background services, remote access, threads, workflows, and diagnostics. Run `q3lab --help` or `q3lab <command> --help` for full flags.
+The `q3lab` command runs and manages Q3-Lab servers, background services, remote access, threads, workflows, and diagnostics. Run `q3lab --help` or `q3lab <command> --help` for full flags.
 
-See [Install Q3-lab](./install.md#command-line) to run the fork from source.
+See [Install Q3-Lab](./install.md#command-line) to run the fork from source.
 
 ## Running and connecting
 

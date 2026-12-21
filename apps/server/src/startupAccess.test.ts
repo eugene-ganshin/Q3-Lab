@@ -394,7 +394,7 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "Q3-lab server is ready.",
+          "Q3-Lab server is ready.",
           "Connection string: http://127.0.0.1:4773",
           "Run `q3lab pair` on this machine to connect a device.",
           "",
@@ -406,7 +406,7 @@ describe("headlessServeOutput", () => {
     ),
   );
 
-  it.effect("names the service's Q3-lab home in the pair command when it is not the default", () =>
+  it.effect("names the service's Q3-Lab home in the pair command when it is not the default", () =>
     Effect.gen(function* () {
       const { text } = yield* output(true, { baseDir: "/srv/t3 home" });
       expect(text).toContain("Run `q3lab pair --base-dir '/srv/t3 home'` on this machine");

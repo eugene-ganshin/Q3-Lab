@@ -131,10 +131,10 @@ it("does not activate T3 until requested, then matches PID and title", async () 
   const snapshot = await captureNiriWindow(socketPath);
   expect(calls.some((call) => typeof call !== "string" && call.Action.FocusWindow)).toBe(false);
   windows = [
-    { ...window, id: 1, pid: 999, title: "Q3-lab" },
+    { ...window, id: 1, pid: 999, title: "Q3-Lab" },
     { ...window, id: 2, pid: process.pid, title: "Other T3" },
-    { ...window, id: 3, pid: process.pid, title: "Q3-lab" },
+    { ...window, id: 3, pid: process.pid, title: "Q3-Lab" },
   ];
-  await snapshot.feedback!.activate("Q3-lab");
+  await snapshot.feedback!.activate("Q3-Lab");
   expect(calls).toContainEqual({ Action: { FocusWindow: { id: 3 } } });
 });

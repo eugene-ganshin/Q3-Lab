@@ -395,7 +395,7 @@ export function formatWireBenchmarkMarkdown(report: WireTransferBenchmarkReport)
   const violations = wireTransferBenchmarkViolations(report);
 
   const lines = [
-    "# Q3-lab Wire Transfer Benchmark (RX + TX)",
+    "# Q3-Lab Wire Transfer Benchmark (RX + TX)",
     "",
     violations.length === 0
       ? "All weighted session totals and per-scenario RX+TX wire and decoded budgets passed."

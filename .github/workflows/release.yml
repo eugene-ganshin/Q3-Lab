@@ -204,7 +204,7 @@ jobs:
             echo "release_channel=stable" >> "$GITHUB_OUTPUT"
             echo "version=$version" >> "$GITHUB_OUTPUT"
             echo "tag=v$version" >> "$GITHUB_OUTPUT"
-            echo "name=Q3-lab v$version" >> "$GITHUB_OUTPUT"
+            echo "name=Q3-Lab v$version" >> "$GITHUB_OUTPUT"
             echo "cli_dist_tag=latest" >> "$GITHUB_OUTPUT"
             if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
@@ -1110,7 +1110,7 @@ jobs:
           > [!WARNING]
           > **This is a preview build. Do not install it unless you know exactly why you are here.**
           >
-          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want Q3-lab, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
+          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want Q3-Lab, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
 
           Built from `${{ needs.preflight.outputs.ref }}`.
           EOF
@@ -1549,7 +1549,6 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
@@ -1558,14 +1557,6 @@ jobs:
             exit 1
           fi
 
-          # Vercel's shared build IPs hit GitHub's unauthenticated rate limit (403),
-          # so read the count here with the job token and pass only the number.
-          github_stars="$(
-            curl --fail --silent --show-error --retry 3 \
-              --header "Authorization: Bearer $GITHUB_TOKEN" \
-              "https://api.github.com/repos/pingdotgg/t3code" \
-              | jq --exit-status '.stargazers_count'
-          )"
 
           VERCEL_PROJECT_ID="$(
             curl --fail --silent --show-error \
@@ -1581,7 +1572,6 @@ jobs:
               --prod \
               --skip-domain \
               --yes \
-              --build-env "Q3LAB_GITHUB_STARS=$github_stars" \
               --token "$VERCEL_TOKEN" \
               --scope "${VERCEL_TEAM_SLUG:-$VERCEL_ORG_ID}"
           )"

@@ -59,8 +59,8 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
     const script = windows
-      ? "irm https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.ps1 | iex"
-      : "curl -fsSL https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.sh | sh";
+      ? "irm https://gitverse.ru/api/repos/quantron/q3lab/raw/branch/main/scripts/install.ps1 | iex"
+      : "curl -fsSL https://gitverse.ru/api/repos/quantron/q3lab/raw/branch/main/scripts/install.sh | sh";
     return yield* new CliInstallError({
       reason: `Only the standalone q3lab can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });

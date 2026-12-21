@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               },
             )}).`,
           )
-        : resolve(msg`Q3-lab on ${{ host: hostLabel }} was too busy to answer.`),
+        : resolve(msg`Q3-Lab on ${{ host: hostLabel }} was too busy to answer.`),
   };
 }

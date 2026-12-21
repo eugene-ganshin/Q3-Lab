@@ -488,7 +488,7 @@ const layerTest = (
           DesktopEnvironment.DesktopEnvironment,
           DesktopEnvironment.DesktopEnvironment.of({
             platform,
-            displayName: "Q3-lab (Dev)",
+            displayName: "Q3-Lab (Dev)",
             stateDir: "/state",
             linuxDesktopEntryName: "com.quantron.Q3Lab.desktop",
             appRoot: "/repo",
@@ -1232,7 +1232,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const revoked = yield* service.state;
       assert.equal(
         revoked.message,
-        "Allow Screen Recording in System Settings, then restart Q3-lab.",
+        "Allow Screen Recording in System Settings, then restart Q3-Lab.",
       );
       assert.deepEqual(revoked.macPermissions, { screenRecording: false, accessibility: true });
 
@@ -1245,7 +1245,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const blocked = yield* service.state;
       assert.equal(
         blocked.message,
-        "Allow Screen Recording in System Settings, then restart Q3-lab.",
+        "Allow Screen Recording in System Settings, then restart Q3-Lab.",
       );
       assert.isFalse(blocked.shortcutRegistered);
 
@@ -1513,7 +1513,7 @@ it.effect.each([false])(
       platform: "macos",
       id: 42,
       title: "Setup",
-      owner: { name: "Q3-lab", processId: 123, path: "/Applications/Q3-lab.app" },
+      owner: { name: "Q3-Lab", processId: 123, path: "/Applications/Q3-Lab.app" },
       bounds: { x: 0, y: 0, width: 800, height: 600 },
     };
     activeWindowMock.mockReset().mockResolvedValue(active);
@@ -1530,7 +1530,7 @@ it.effect.each([false])(
           assert.equal(error.reason, "setup-failed");
           assert.equal(
             error.message,
-            'Could not capture a test snapshot. Capturing the window failed. macOS grants Screen Recording and Accessibility to each app separately. In System Settings, open Privacy & Security and check that "Q3-lab (Dev)" is allowed for both.',
+            'Could not capture a test snapshot. Capturing the window failed. macOS grants Screen Recording and Accessibility to each app separately. In System Settings, open Privacy & Security and check that "Q3-Lab (Dev)" is allowed for both.',
           );
         } else yield* service.setup("test-mac-capture");
         assert.equal(macCaptureMock.mock.calls.length, 1);

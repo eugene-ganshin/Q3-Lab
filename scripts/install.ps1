@@ -1,13 +1,13 @@
-# Installs the Q3-lab CLI from a GitHub Release archive on Windows. Needs
+# Installs the Q3-Lab CLI from a GitHub Release archive on Windows. Needs
 # only PowerShell 5.1+; no Node, npm, or compiler.
 #
-#   irm https://raw.githubusercontent.com/eugene-ganshin/q3-lab/main/scripts/install.ps1 | iex
+#   irm https://gitverse.ru/api/repos/quantron/q3lab/raw/branch/main/scripts/install.ps1 | iex
 #
 # Environment:
 #   Q3LAB_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
 #   Q3LAB_VERSION           exact version to install (overrides Q3LAB_CHANNEL)
-#   Q3LAB_HOME              Q3-lab home directory (default: ~\.q3lab)
+#   Q3LAB_HOME              Q3-Lab home directory (default: ~\.q3lab)
 #   Q3LAB_INSTALL_BIN_DIR   where q3lab.exe is linked (default: ~\.local\bin)
 #   Q3LAB_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
@@ -129,7 +129,7 @@ if ($interactive) {
   [Console]::Error.WriteLine()
   for ($i = 0; $i -lt $mark.Length; $i++) {
     $row = $mark[$i].Replace('#', [char]0x2588).Replace('^', [char]0x2580).Replace('_', [char]0x2584)
-    $label = if ($i -eq 1) { "     ${bold}Q3-lab$reset" } elseif ($i -eq 2) { "     ${muted}CLI installer$reset" } else { "" }
+    $label = if ($i -eq 1) { "     ${bold}Q3-Lab$reset" } elseif ($i -eq 2) { "     ${muted}CLI installer$reset" } else { "" }
     [Console]::Error.WriteLine("  $bold$row$reset$label")
   }
   [Console]::Error.WriteLine()
@@ -190,7 +190,7 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
   New-Item -ItemType Directory -Path $staging | Out-Null
   try {
     if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-    [Console]::Error.WriteLine("  ${muted}Installing$reset Q3-lab $bold$version$reset`n")
+    [Console]::Error.WriteLine("  ${muted}Installing$reset Q3-Lab $bold$version$reset`n")
     Step "Downloading..."
     try {
       Fetch "$baseUrl/v$version/SHA256SUMS" (Join-Path $staging "SHA256SUMS")
@@ -211,7 +211,7 @@ if ((Test-Path $marker) -and ((Get-Content $marker -Raw).Trim() -eq $version)) {
     $actual = (Get-FileHash -Algorithm SHA256 (Join-Path $staging $archive)).Hash.ToLowerInvariant()
     if ($actual -ne $expected) { Fail "checksum mismatch for $archive" }
 
-    Step "Extracting Q3-lab..."
+    Step "Extracting Q3-Lab..."
     # The archive module reads the global preference, not the caller's local scope.
     $savedProgress = $global:ProgressPreference
     try {
@@ -263,7 +263,7 @@ if (-not ((Test-Path $launchers) -and ((Get-Content $launchers) -contains $shimP
   [System.IO.File]::AppendAllText($launchers, "$shimPath`r`n", (New-Object System.Text.UTF8Encoding $false))
 }
 if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-[Console]::Error.WriteLine("  ${green}Installed Q3-lab $version$reset`n")
+[Console]::Error.WriteLine("  ${green}Installed Q3-Lab $version$reset`n")
 if ($binDir.Contains(";")) {
   # PATH would split the folder at the `;`, so name the command in full instead.
   Write-Host "  Run ${bold}& '$($shim.Replace("'", "''"))'$reset to get started.`n"
@@ -280,6 +280,6 @@ if ($binDir.Contains(";")) {
   } elseif ($added) {
     Write-Host "  Run ${bold}q3lab$reset to get started. For new windows, add $binDir to your PATH.`n"
   } else {
-    Write-Host "  Run ${bold}q3lab$reset to use Q3-lab here, or ${bold}q3lab up$reset to use it from your other devices.`n"
+    Write-Host "  Run ${bold}q3lab$reset to use Q3-Lab here, or ${bold}q3lab up$reset to use it from your other devices.`n"
   }
 }

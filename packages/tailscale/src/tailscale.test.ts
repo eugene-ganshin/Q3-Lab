@@ -103,7 +103,7 @@ function layerMockSpawner(
 }
 
 describe("tailscale", () => {
-  it.effect("does not treat another Q3-lab server behind the Serve URL as this server", () =>
+  it.effect("does not treat another Q3-Lab server behind the Serve URL as this server", () =>
     Effect.gen(function* () {
       const answer = (environmentId: string) =>
         HttpClient.make((request) =>
@@ -112,7 +112,7 @@ describe("tailscale", () => {
               request,
               Response.json({
                 environmentId,
-                label: "Q3-lab server",
+                label: "Q3-Lab server",
                 platform: { os: "linux", arch: "x64" },
                 serverVersion: "0.1.9",
                 capabilities: { repositoryIdentity: true },

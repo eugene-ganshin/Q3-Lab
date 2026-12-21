@@ -65,7 +65,7 @@ export const make = Effect.gen(function* () {
     }
     return yield* new CliError.UserError({
       cause:
-        "Windows is already using every port Q3-lab tried. Pass --port or set Q3LAB_PORT to a port Windows is not using.",
+        "Windows is already using every port Q3-Lab tried. Pass --port or set Q3LAB_PORT to a port Windows is not using.",
     });
   });
 });

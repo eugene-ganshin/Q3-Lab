@@ -128,7 +128,7 @@ export const layer = Layer.effect(
             failure.kind === "incompatible-database" ? recordRefusal(failure.reason) : Effect.void,
           onStateDirOwned: () =>
             recordRefusal(
-              "Another Q3-lab server is using this distro's Q3-lab home, or an older background service is set up for it. Stop that server or pair with it, or try `q3lab update` in the distro. If the older launcher cannot update, run `q3lab service uninstall` and optionally reinstall with `q3lab service install` from a current CLI in the distro. Use `npx @eugene-ganshin/q3-lab@latest` if `q3lab` is missing or outdated, and pass `--base-dir` with the service's Q3-lab home to each command.",
+              "Another Q3-Lab server is using this distro's Q3-Lab home, or an older background service is set up for it. Stop that server or pair with it, or try `q3lab update` in the distro. If the older launcher cannot update, run `q3lab service uninstall` and optionally reinstall with `q3lab service install` from a current CLI in the distro. Use `npx @eugene-ganshin/q3-lab@latest` if `q3lab` is missing or outdated, and pass `--base-dir` with the service's Q3-Lab home to each command.",
             ),
           onReady: () =>
             Ref.set(refusedInstanceRef, Option.none()).pipe(

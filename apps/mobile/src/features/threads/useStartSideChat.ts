@@ -172,7 +172,7 @@ export function useStartSideChat() {
       threadTitle: titleSeed || sideChat.title,
       projectTitle:
         appAtomRegistry.get(environmentServerConfigsAtom).get(source.environmentId)?.environment
-          .label ?? "Q3-lab",
+          .label ?? "Q3-Lab",
     });
     openLinkedThread({ environmentId: source.environmentId, threadId: targetThreadId });
     return true;

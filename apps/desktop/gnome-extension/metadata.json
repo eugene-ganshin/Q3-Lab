@@ -1,8 +1,8 @@
 {
   "uuid": "snap-shot@q3lab.quantron",
-  "name": "Q3-lab SnapShots",
-  "description": "Allows Q3-lab to capture the focused window, identify it for optional accessibility text, and animate it into Q3-lab. Disable this extension to revoke access.",
+  "name": "Q3-Lab SnapShots",
+  "description": "Allows Q3-Lab to capture the focused window, identify it for optional accessibility text, and animate it into Q3-Lab. Disable this extension to revoke access.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "version": 3,
-  "url": "https://github.com/eugene-ganshin/q3-lab"
+  "url": "https://gitverse.ru/quantron/q3lab"
 }

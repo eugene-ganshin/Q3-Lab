@@ -601,9 +601,9 @@ describe("CursorAdapter", () => {
         notices = harness.turnItems(turn).filter((item) => item.type === "system_notice").length;
         const sent = sentMessages.at(-1)!;
         return [
-          sent.includes("## Q3-lab orchestration"),
-          sent.includes("## Q3-lab devices"),
-          sent.includes("## Q3-lab browser"),
+          sent.includes("## Q3-Lab orchestration"),
+          sent.includes("## Q3-Lab devices"),
+          sent.includes("## Q3-Lab browser"),
           sent.includes("<runtime_info>"),
         ] as const;
       });

@@ -306,7 +306,7 @@ export const make = Effect.gen(function* () {
 
   // PATH can reach the regular launcher directly; removal still requires isOurLink.
   const runsOurLauncher = Effect.fn("DesktopCliCommand.runsOurLauncher")(
-    // Another Q3-lab home's link is marked too, so compare where it leads, not the marker alone.
+    // Another Q3-Lab home's link is marked too, so compare where it leads, not the marker alone.
     function* (candidate: string) {
       const [resolved, ours] = yield* Effect.all([fs.realPath(candidate), fs.realPath(launcher)]);
       if (resolved !== ours) return false;
@@ -512,7 +512,7 @@ export const make = Effect.gen(function* () {
       );
     }
     const found = yield* installedAt;
-    // Our link into another Q3-lab home is not this app's command; Install updates it in place.
+    // Our link into another Q3-Lab home is not this app's command; Install updates it in place.
     const installed =
       windows || (Option.isSome(found) && (yield* leadsHere(found.value)))
         ? found
@@ -573,7 +573,7 @@ export const make = Effect.gen(function* () {
       // PATH would split the folder at the `;`, leaving two wrong entries behind.
       if (binDirectory.includes(";")) {
         return yield* fail(
-          `Q3-lab cannot put ${binDirectory} on PATH because it has a ";". Run ${launcher} directly.`,
+          `Q3-Lab cannot put ${binDirectory} on PATH because it has a ";". Run ${launcher} directly.`,
         );
       }
       const entries = pathEntries(yield* readUserPath, ";");
@@ -618,7 +618,7 @@ export const make = Effect.gen(function* () {
       if (Option.getOrUndefined(target) === launcher) return yield* state;
     }
     const shadowedBy = yield* foreignFirstOnPath;
-    // Our own link into another Q3-lab home runs first too; it is the one this install updates.
+    // Our own link into another Q3-Lab home runs first too; it is the one this install updates.
     if (Option.isSome(shadowedBy) && shadowedBy.value !== replaced) {
       return yield* fail(
         `Another q3lab at ${shadowedBy.value} runs first in a new terminal. Remove it, or run the launcher directly at ${launcher}.`,
@@ -701,17 +701,17 @@ export const make = Effect.gen(function* () {
       return yield* fail("Install the q3lab command first.");
     }
     const setup = startupLine(installed.value);
-    if (setup === undefined) return yield* fail("Q3-lab cannot add q3lab to this shell's PATH.");
+    if (setup === undefined) return yield* fail("Q3-Lab cannot add q3lab to this shell's PATH.");
     const shadowedBy = yield* foreignFirstOnPath;
     if (Option.isSome(shadowedBy)) {
       return yield* fail(
-        `Another q3lab at ${shadowedBy.value} runs first; Q3-lab leaves it in place.`,
+        `Another q3lab at ${shadowedBy.value} runs first; Q3-Lab leaves it in place.`,
       );
     }
     if (!(yield* folderOnPath(installed.value)) && !(yield* hasLine(setup))) {
       yield* fs.makeDirectory(path.dirname(setup.path), { recursive: true }).pipe(
         Effect.andThen(
-          fs.writeFileString(setup.path, `\n# Added by Q3-lab\n${setup.line}\n`, { flag: "a" }),
+          fs.writeFileString(setup.path, `\n# Added by Q3-Lab\n${setup.line}\n`, { flag: "a" }),
         ),
         Effect.mapError(() => fail(`Could not add q3lab to ${setup.file}.`)),
       );
@@ -727,12 +727,12 @@ export const make = Effect.gen(function* () {
       if (!freshInstall) {
         return yield* logInfo("left the q3lab command to Settings on an existing install");
       }
-      // Another Q3-lab home's app owns the existing link; only Install in Settings may take it over.
+      // Another Q3-Lab home's app owns the existing link; only Install in Settings may take it over.
       const existing = Option.getOrUndefined(yield* installedAt);
       if (existing !== undefined) {
         const target = yield* fs.readLink(existing).pipe(Effect.option);
         if (Option.getOrUndefined(target) !== launcher) {
-          return yield* logInfo("left another Q3-lab app's q3lab command in place", {
+          return yield* logInfo("left another Q3-Lab app's q3lab command in place", {
             existing,
           });
         }

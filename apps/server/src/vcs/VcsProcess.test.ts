@@ -149,7 +149,7 @@ describe("VcsProcess.run", () => {
       }),
   );
 
-  it("stops Git discovery at the Q3-lab home and keeps the user's own ceilings", () => {
+  it("stops Git discovery at the Q3-Lab home and keeps the user's own ceilings", () => {
     expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.q3lab", "linux")).toEqual({
       GIT_CEILING_DIRECTORIES: "/home/me/.q3lab",
     });

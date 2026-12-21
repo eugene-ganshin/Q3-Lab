@@ -201,7 +201,7 @@ export const serverGitConfigEnv = (env: NodeJS.ProcessEnv, platform: NodeJS.Plat
   gitConfigEntriesEnv(env, SERVER_GIT_CONFIG, platform);
 
 /**
- * Stops Git's repository discovery at the Q3-lab home, so No project folders under it never resolve
+ * Stops Git's repository discovery at the Q3-Lab home, so No project folders under it never resolve
  * to a repository around it (say, after `git init ~`). Inherited ceilings still apply.
  */
 export const ceilingDirectoriesEnv = (

@@ -11,7 +11,7 @@ export function T3Wordmark(props: {
 }) {
   return (
     <Svg
-      accessibilityLabel="Q3-lab"
+      accessibilityLabel="Q3-Lab"
       height={props.height}
       width={props.height}
       viewBox="21 19 88 88"

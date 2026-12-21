@@ -12,7 +12,7 @@ curl -fsSL https://vite.plus | bash
 On Windows, clone with long paths enabled so `.repos/` checks out cleanly:
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/eugene-ganshin/q3-lab.git
+git clone -c core.longpaths=true https://gitverse.ru/quantron/q3lab.git
 ```
 
 From the repository root:
@@ -26,7 +26,7 @@ Open the pairing URL printed by the dev runner (the bare origin does not authent
 
 ## Repository remotes
 
-Use [GitHub](https://github.com/eugene-ganshin/q3-lab) as `origin` for Q3-lab. Add [T3 Code](https://github.com/pingdotgg/t3code) as `upstream` when following the [stable merge workflow](./merge-upstream.md).
+Use [GitVerse](https://gitverse.ru/quantron/q3lab) as `origin` for Q3-Lab. Add [T3 Code](https://github.com/pingdotgg/t3code) as `upstream` when following the [stable merge workflow](./merge-upstream.md). Keep GitHub credentials and GitHub-specific release tooling separate from GitVerse.
 
 ## Running dev servers
 
@@ -40,7 +40,7 @@ Use [GitHub](https://github.com/eugene-ganshin/q3-lab) as `origin` for Q3-lab. A
 
 ### Measure history reads locally
 
-Set `Q3LAB_DEBUG_HISTORY_READS=1` in the **server process** environment and restart that server. For a managed service, put the line in `service.env` under its Q3-lab home. Only the exact value `1` enables the probe. Unset it and restart to stop. Existing files remain on disk.
+Set `Q3LAB_DEBUG_HISTORY_READS=1` in the **server process** environment and restart that server. For a managed service, put the line in `service.env` under its Q3-Lab home. Only the exact value `1` enables the probe. Unset it and restart to stop. Existing files remain on disk.
 
 Each minute and on clean shutdown, the server appends one aggregate to `debug/history-reads.ndjson` next to the database, with up to three numbered backups at 4 MiB per file. The probe has no upload path. It keeps source thread IDs in memory for a batched read-only lookup. It writes no IDs, titles, search terms, commands, tool names or content.
 

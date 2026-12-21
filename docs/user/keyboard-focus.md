@@ -1,6 +1,6 @@
 # Keyboard focus
 
-Navigate Q3-lab's workspace, sidebar, and settings entirely from the keyboard on web and desktop. See [Keybindings](./keybindings.md) to customize shortcuts.
+Navigate Q3-Lab's workspace, sidebar, and settings entirely from the keyboard on web and desktop. See [Keybindings](./keybindings.md) to customize shortcuts.
 
 ## Move between workspace areas
 

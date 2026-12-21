@@ -1,12 +1,12 @@
-# Updating Q3-lab
+# Updating Q3-Lab
 
-> The fork maintainer merges upstream releases manually. Desktop auto-updates are off by default. Q3-lab has no published releases yet. The release workflows below describe upstream behavior.
+> The fork maintainer merges upstream releases manually. Desktop auto-updates are off by default. Q3-Lab has no published releases yet. The release workflows below describe upstream behavior.
 
-Q3-lab clients and servers can run on different machines and must share a compatible orchestration protocol. When a server or provider is behind, the sidebar update button and **Settings → Environments** handle updates.
+Q3-Lab clients and servers can run on different machines and must share a compatible orchestration protocol. When a server or provider is behind, the sidebar update button and **Settings → Environments** handle updates.
 
 ## Update everything at once
 
-The desktop app and servers running as a Q3-lab background service download updates for their current track in advance. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day.
+The desktop app and servers running as a Q3-Lab background service download updates for their current track in advance. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day.
 
 Click the **Update** button at the bottom of the sidebar (web or desktop) to update outdated providers, behind servers, and the desktop app in one step.
 
@@ -23,11 +23,11 @@ In the desktop app, change **Settings → About → Update track** to switch con
 
 ## Continue threads after restarts
 
-**Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once Q3-lab starts again), supported active threads automatically resume—and threads waiting on subagents or monitors are woken and notified that background work stopped.
+**Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once Q3-Lab starts again), supported active threads automatically resume—and threads waiting on subagents or monitors are woken and notified that background work stopped.
 
 - Threads waiting for your approval/answer/secret—or archived, snoozed, or settled—are not auto-resumed.
 - After 3 consecutive crash recoveries of an unfinished turn, the thread waits for your next message.
-- Updating from V1? Read [Threads from older Q3-lab versions](./thread-migration.md).
+- Updating from V1? Read [Threads from older Q3-Lab versions](./thread-migration.md).
 
 ## Update a connected server manually
 
@@ -54,6 +54,6 @@ Turn on **Automatically update provider CLIs** in **Settings → Providers → A
 ## Troubleshooting
 
 - **Version mismatch**: Update whichever side (app or server) the connection notice names.
-- **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the Q3-lab home directory.
-- **macOS Alpha → Beta**: Open `/Applications/Q3-lab (Beta).app` manually and re-pin it to the Dock.
+- **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the Q3-Lab home directory.
+- **macOS Alpha → Beta**: Open `/Applications/Q3-Lab (Beta).app` manually and re-pin it to the Dock.
 - **Desktop won't start?** If the recovery window reports an incompatible migration history, use the build that last wrote to the database or install a compatible update. Select **Update** if available or **Copy details** for a bug report.

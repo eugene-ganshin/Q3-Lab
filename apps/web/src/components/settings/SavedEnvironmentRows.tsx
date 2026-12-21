@@ -409,7 +409,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Q3-lab server inside sentences such as {serverLabel} updated",
+            context: "names a Q3-Lab server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -421,7 +421,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a Q3-lab server inside sentences such as {serverLabel} updated",
+            context: "names a Q3-Lab server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -878,7 +878,7 @@ function ConfiguredCloudLinkRow({
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`q3lab connect link\` on the host, then restart Q3-lab there.`}
+          description={gt`Run \`q3lab connect link\` on the host, then restart Q3-Lab there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

@@ -64,7 +64,7 @@ async function download(url, file) {
         shown = step;
         const percent = total ? ` ${step}%` : "";
         process.stderr.write(
-          `\r\x1b[2Kq3lab: downloading Q3-lab ${version}${percent} (${(received / 1048576).toFixed(1)} MB)`,
+          `\r\x1b[2Kq3lab: downloading Q3-Lab ${version}${percent} (${(received / 1048576).toFixed(1)} MB)`,
         );
       }
     }
@@ -180,8 +180,8 @@ async function main() {
   const key = `${process.platform}-${process.arch}`;
   if (!SUPPORTED.includes(key)) {
     throw new Error(
-      `no Q3-lab CLI build is available for ${key} (supported: ${SUPPORTED.join(", ")}).\n` +
-        "The desktop app is at https://github.com/eugene-ganshin/q3-lab/releases",
+      `no Q3-Lab CLI build is available for ${key} (supported: ${SUPPORTED.join(", ")}).\n` +
+        "The desktop app is at https://gitverse.ru/quantron/q3lab/releases",
     );
   }
   const dir = path.join(t3Home(), "runtime", "versions", version);
@@ -191,7 +191,7 @@ async function main() {
   const ipc = process.send !== undefined;
   const child = spawn(executable(dir), process.argv.slice(2), {
     stdio: ipc ? ["inherit", "inherit", "inherit", "ipc"] : "inherit",
-    // The executable lives in the Q3-lab home, so this is how it knows npm launched it.
+    // The executable lives in the Q3-Lab home, so this is how it knows npm launched it.
     env: { ...process.env, Q3LAB_NPM_LAUNCHER_PATH: import.meta.filename },
   });
   if (ipc) {
@@ -238,7 +238,7 @@ function killTree(child) {
 
 function executableError(key, detail) {
   return new Error(
-    `could not run Q3-lab ${version} for ${key}: ${detail}` +
+    `could not run Q3-Lab ${version} for ${key}: ${detail}` +
       (process.platform === "linux"
         ? "\nThe Linux release requires glibc; musl-based systems such as Alpine are not supported. Use a glibc-based Linux environment."
         : ""),

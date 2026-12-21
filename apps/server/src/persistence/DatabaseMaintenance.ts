@@ -29,7 +29,7 @@ export class DatabaseMissingError extends Schema.TaggedError<DatabaseMissingErro
   { path: Schema.String },
 ) {
   override get message() {
-    return "No existing Q3-lab database was found in this data directory.";
+    return "No existing Q3-Lab database was found in this data directory.";
   }
 }
 
@@ -44,9 +44,9 @@ export class DatabaseInUseError extends Schema.TaggedError<DatabaseInUseError>()
 ) {
   override get message() {
     if (this.pid !== undefined) {
-      return `Stop Q3-lab server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
+      return `Stop Q3-Lab server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
     }
-    return "Stop the Q3-lab server and desktop app, including any version before 0.1.0, before repairing the database.";
+    return "Stop the Q3-Lab server and desktop app, including any version before 0.1.0, before repairing the database.";
   }
 }
 
@@ -513,7 +513,7 @@ const runRequestedReclaim = Effect.fn("DatabaseMaintenance.runRequestedReclaim")
             .writeFileString(
               failure,
               error._tag === "DatabaseInUseError"
-                ? "Another program kept the database open. Close other Q3-lab apps and t3 commands on this machine, then try again."
+                ? "Another program kept the database open. Close other Q3-Lab apps and t3 commands on this machine, then try again."
                 : error.message,
             )
             .pipe(

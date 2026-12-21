@@ -98,7 +98,7 @@ export function decodeRecording(uri: string) {
   if (!native?.decodeRecording)
     throw new VoiceTranscriptionError({
       code: "unavailable",
-      ...translatableMessage(msg("Update Q3-lab to transcribe on an environment.")),
+      ...translatableMessage(msg("Update Q3-Lab to transcribe on an environment.")),
     });
   return native.decodeRecording(uri);
 }

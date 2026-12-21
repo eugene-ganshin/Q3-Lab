@@ -443,7 +443,7 @@ function InstanceSessionManagement(
     <div className="grid gap-3">
       <SettingsRow
         title={gt`Native sessions`}
-        description={gt`Resume agent-owned conversations as Q3-lab threads.`}
+        description={gt`Resume agent-owned conversations as Q3-Lab threads.`}
         status={
           canList && props.projects.length === 0
             ? gt`Add a project before importing sessions.`

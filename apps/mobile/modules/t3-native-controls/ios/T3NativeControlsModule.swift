@@ -362,7 +362,7 @@ public final class T3NativeControlsModule: Module {
         promise.reject(NSError(
           domain: "T3NativePhotos",
           code: 1,
-          userInfo: [NSLocalizedDescriptionKey: "Allow Q3-lab to add photos in Settings."]
+          userInfo: [NSLocalizedDescriptionKey: "Allow Q3-Lab to add photos in Settings."]
         ))
         return
       }

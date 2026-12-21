@@ -1,6 +1,6 @@
-# Running Q3-lab in the background
+# Running Q3-Lab in the background
 
-Run Q3-lab as a background user service on Linux, macOS, or Windows so your host stays reachable without keeping a terminal open.
+Run Q3-Lab as a background user service on Linux, macOS, or Windows so your host stays reachable without keeping a terminal open.
 
 ## Manage the service
 
@@ -26,7 +26,7 @@ New services bind to localhost only. Run `q3lab up --lan` (sets `Q3LAB_LAN=true`
 
 ## Configure the service environment
 
-Add `KEY=VALUE` entries to `service.env` in your Q3-lab home directory (`~/.q3lab/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
+Add `KEY=VALUE` entries to `service.env` in your Q3-Lab home directory (`~/.q3lab/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
 
 ```dotenv
 Q3LAB_PORT=4773
@@ -38,7 +38,7 @@ Q3LAB_HOST=127.0.0.1
 
 ## Platform support
 
-- **Linux**: Requires systemd user services with lingering enabled so Q3-lab starts at boot and survives logout.
+- **Linux**: Requires systemd user services with lingering enabled so Q3-Lab starts at boot and survives logout.
 - **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `q3lab` path in `~/Library/LaunchAgents/com.quantron.q3lab.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
 - **Windows**: Runs windowless via Task Scheduler (`t3code-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
@@ -56,7 +56,7 @@ It previews system changes, asks for confirmation and `sudo`, and optionally pro
 
 When the host is in trouble, the sidebar (or a pill at the bottom of the thread
 list on mobile) says so: **Low on memory** (this can happen before
-memory runs out), **Almost out of disk space** (where Q3-lab keeps its data and
+memory runs out), **Almost out of disk space** (where Q3-Lab keeps its data and
 worktrees), **Machine overloaded** (work waiting for a CPU), or **Disk I/O waits**
 (some tasks are waiting for disk reads or writes).
 A machine that is merely busy shows nothing. With several machines in trouble,
@@ -79,7 +79,7 @@ Run `q3lab service status` on the host to see the log path and health checks:
 
 | Status                                 | Fix                                                                                                                                            |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run Q3-lab as root. |
+| `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run Q3-Lab as root. |
 | `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                          |
 | `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                               |
 | `service-disabled` / `service-stopped` | Check the log and `systemctl --user status q3lab.service`, then run `q3lab service install`.                                                   |
@@ -89,7 +89,7 @@ For T3 Connect issues, see [T3 Connect troubleshooting](./t3-connect-troubleshoo
 
 ## Reclaim database space
 
-Q3-lab automatically prunes old internal history while keeping conversations. Older databases that still hold freed space show a **Reclaim** button in **Settings → Maintenance** when at least 1 GiB is reclaimable (pauses the server/agents during repair).
+Q3-Lab automatically prunes old internal history while keeping conversations. Older databases that still hold freed space show a **Reclaim** button in **Settings → Maintenance** when at least 1 GiB is reclaimable (pauses the server/agents during repair).
 
 For manually started servers (or CLI use), stop any hand-started server or desktop app and run:
 

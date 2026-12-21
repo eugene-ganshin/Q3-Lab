@@ -3,16 +3,14 @@ import type { Messages } from "./en";
 
 export const pl: Messages = {
   layout: {
-    defaultTitle: "Q3-lab",
-    defaultDescription: "Q3-lab. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
+    defaultTitle: "Q3-Lab",
+    defaultDescription: "Q3-Lab. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
     socialImageAlt:
-      "Q3-lab: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build, Muse Code i Antigravity.",
-    homeLabel: "Strona główna Q3-lab",
+      "Q3-Lab: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build, Muse Code i Antigravity.",
+    homeLabel: "Strona główna Q3-Lab",
     docs: "Dokumentacja",
     webApp: "Wersja webowa",
     download: "Pobierz",
-    starsLabel: "Oznacz Q3-lab gwiazdką na GitHubie, {stars} gwiazdek",
-    githubStars: "{stars} gwiazdek na GitHubie",
     language: "Język",
     mitLicensed: "Licencja MIT",
     iosApp: "Aplikacja na iOS",
@@ -22,8 +20,8 @@ export const pl: Messages = {
     security: "Bezpieczeństwo",
   },
   home: {
-    title: "Q3-lab | Open source'owa płaszczyzna sterowania dla agentów kodujących",
-    description: "Q3-lab. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
+    title: "Q3-Lab | Open source'owa płaszczyzna sterowania dla agentów kodujących",
+    description: "Q3-Lab. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
     heroTitle: ["Open source'owa", "płaszczyzna sterowania", "dla agentów kodujących."],
     heroSub:
       "Orkiestruj Claude Code, Codex, Antigravity, OpenCode, Grok Build i Muse Code z jednego miejsca. Używaj własnej subskrypcji. Sforkuj całość.",
@@ -34,14 +32,14 @@ export const pl: Messages = {
     downloadForAndroid: "Pobierz na Androida",
     sourceLink: "Ukradnij nasz kod (legalnie)",
     alsoOnPhone: "Dostępne też na telefonie:",
-    screenshotAlt: "Q3-lab uruchamiający subagenty Claude, Codex, Muse i Gemini w jednym wątku",
+    screenshotAlt: "Q3-Lab uruchamiający subagenty Claude, Codex, Muse i Gemini w jednym wątku",
     endorsementsTitle: "Tolerowany przez ponad {users} programistów",
     endorsementsSub: "Niektórzy nawet tweetowali o tym.",
     endorsementsLabel: "Opinie programistów",
     readPost: "Przeczytaj post {handle} na X",
     harnessTitle: "Przynieś własną subskrypcję",
     harnessBody:
-      "Q3-lab nie odsprzedaje tokenów. Podłącz Claude Code, Codex, Antigravity, OpenCode, Grok Build lub Muse Code z danymi uwierzytelniającymi, które już masz. My nimi orkiestrujemy, a Ty zachowujesz swój plan.",
+      "Q3-Lab nie odsprzedaje tokenów. Podłącz Claude Code, Codex, Antigravity, OpenCode, Grok Build lub Muse Code z danymi uwierzytelniającymi, które już masz. My nimi orkiestrujemy, a Ty zachowujesz swój plan.",
     googleSignIn: "Logowanie Google",
     harnessPoints: [
       "Bez odsprzedaży kluczy. Bez limitów.",
@@ -49,7 +47,7 @@ export const pl: Messages = {
       "Kolejne harnessy wypuszczamy co tydzień.",
     ],
     gitVisualLabel:
-      "Ilustracja przepływu Git w Q3-lab: przegląd diffa, commit i push zmian oraz otwarcie pull requesta.",
+      "Ilustracja przepływu Git w Q3-Lab: przegląd diffa, commit i push zmian oraz otwarcie pull requesta.",
     prReady: "Gotowy",
     prCommits: "3 commity",
     viewDiff: "Zobacz diff",
@@ -73,12 +71,10 @@ export const pl: Messages = {
         rest: "Hostuj samodzielnie albo dystrybuuj jako swój produkt.",
       },
     ],
-    stars: "{stars} gwiazdek",
-    forkOnGithub: "Forkuj na GitHubie",
     browseSource: "Przeglądaj kod źródłowy",
     ctaTitle: "Twoi agenci zasługują na coś lepszego niż terminal.",
     ctaSub:
-      "Q3-lab jest darmowy, open source i szybki. Zainstaluj go, podłącz harness, za który już płacisz, i pozwól agentom zabrać się do pracy.",
+      "Q3-Lab jest darmowy, open source i szybki. Zainstaluj go, podłącz harness, za który już płacisz, i pozwól agentom zabrać się do pracy.",
     otherPlatforms: "Inne platformy",
   },
   download: {

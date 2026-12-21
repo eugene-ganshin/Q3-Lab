@@ -45,7 +45,7 @@ function RenameEnvironmentForm({
     serverConfig === null
       ? gt`Connect to this environment to rename it.`
       : serverConfig.environment.capabilities.environmentName !== true
-        ? gt`Update Q3-lab on this environment to rename it.`
+        ? gt`Update Q3-Lab on this environment to rename it.`
         : !canWriteSettings
           ? gt`Your session on this environment cannot change its settings.`
           : null;

@@ -1341,10 +1341,10 @@ describe("AntigravityAdapter silent prompts", () => {
             yield* ctrl.emitSessionUpdate(
               normalizeAntigravitySessionUpdate({
                 sessionId: SESSION_ID,
-                update: u.msg("The README describes Q3-lab."),
+                update: u.msg("The README describes Q3-Lab."),
               }).update,
             );
-            yield* profile.appendStep(15, 3, "The README describes Q3-lab.");
+            yield* profile.appendStep(15, 3, "The README describes Q3-Lab.");
             yield* Deferred.succeed(replied, undefined);
             return yield* Effect.never;
           }),

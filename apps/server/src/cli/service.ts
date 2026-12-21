@@ -196,15 +196,15 @@ function formatServiceStatus(
   protection?: ServiceProtection.ServiceProtectionState,
 ): string {
   if (!status.supported) {
-    return "Q3-lab service\n  Status: unavailable on this machine\n  Supported on: Linux with systemd, macOS with launchd, Windows with Task Scheduler";
+    return "Q3-Lab service\n  Status: unavailable on this machine\n  Supported on: Linux with systemd, macOS with launchd, Windows with Task Scheduler";
   }
   if (!status.installed) {
-    return `Q3-lab service\n  Status: not installed\n  Next: Run \`${commands.install}\`.`;
+    return `Q3-Lab service\n  Status: not installed\n  Next: Run \`${commands.install}\`.`;
   }
   if (status.otherBaseDir !== undefined) {
     return [
-      "Q3-lab service",
-      "  Status: installed for another Q3-lab home",
+      "Q3-Lab service",
+      "  Status: installed for another Q3-Lab home",
       `  Base dir: ${status.otherBaseDir}`,
       `  Next: Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -219,7 +219,7 @@ function formatServiceStatus(
     compareExactServiceVersions(status.installedVersion, cliVersion) > 0
   ) {
     return [
-      "Q3-lab service",
+      "Q3-Lab service",
       `  Status: installed · q3lab@${installedVersion} (newer than this q3lab@${cliVersion} CLI)`,
       `  Unit: ${status.unitPath}`,
       `  Logs: ${status.logPath}`,
@@ -229,7 +229,7 @@ function formatServiceStatus(
     ].join("\n");
   }
   return [
-    "Q3-lab service",
+    "Q3-Lab service",
     `  Status: ${status.current ? `installed · q3lab@${installedVersion}` : "needs an update or repair"}`,
     `  Unit: ${status.unitPath}`,
     `  Logs: ${status.logPath}`,
@@ -258,7 +258,7 @@ const serviceReconcileFlags = {
 
 const serviceInstallCommand = Command.make("install", serviceReconcileFlags).pipe(
   Command.withDescription(
-    "Install Q3-lab as a background service for this user. `q3lab up` also chooses how your other devices reach it.",
+    "Install Q3-Lab as a background service for this user. `q3lab up` also chooses how your other devices reach it.",
   ),
   Command.withHandler((flags) =>
     runServiceCommand(
@@ -271,7 +271,7 @@ const serviceInstallCommand = Command.make("install", serviceReconcileFlags).pip
         }).pipe(Effect.ensuring(Effect.sync(progress.finish)));
         if (!result.changed) {
           yield* Console.log(
-            `Q3-lab service is already installed with q3lab@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `Q3-Lab service is already installed with q3lab@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -298,7 +298,7 @@ const serviceUpdateCommand = Command.make("update", serviceReconcileFlags).pipe(
         const result = yield* reconcileService({ allowDowngrade: flags.allowDowngrade });
         if (!result.changed) {
           yield* Console.log(
-            `Q3-lab service is already using q3lab@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `Q3-Lab service is already using q3lab@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -323,14 +323,14 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
           status.installedVersion === undefined ? "" : ` on q3lab@${status.installedVersion}`;
         yield* Console.log(
           outcome === "restarted"
-            ? `Restarted the Q3-lab service${onVersion}.`
+            ? `Restarted the Q3-Lab service${onVersion}.`
             : outcome === "queued"
-              ? `Queued a restart of the Q3-lab service${onVersion}. This session runs inside the service and disconnects when it goes down.\nLogs: ${status.logPath}`
+              ? `Queued a restart of the Q3-Lab service${onVersion}. This session runs inside the service and disconnects when it goes down.\nLogs: ${status.logPath}`
               : status.otherBaseDir !== undefined
-                ? `The Q3-lab service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
+                ? `The Q3-Lab service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
                 : status.installed
-                  ? `A Q3-lab service definition was found, but its Q3-lab home could not be determined, so it was not restarted. Check ${status.unitPath}.`
-                  : "Q3-lab service is not installed.",
+                  ? `A Q3-Lab service definition was found, but its Q3-Lab home could not be determined, so it was not restarted. Check ${status.unitPath}.`
+                  : "Q3-Lab service is not installed.",
         );
       }),
     ),
@@ -338,7 +338,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
 );
 
 const serviceUninstallCommand = Command.make("uninstall", projectLocationFlags).pipe(
-  Command.withDescription("Stop and remove the Q3-lab background service."),
+  Command.withDescription("Stop and remove the Q3-Lab background service."),
   Command.withHandler((flags) =>
     runServiceCommand(
       flags,
@@ -351,13 +351,13 @@ const serviceUninstallCommand = Command.make("uninstall", projectLocationFlags).
         );
         if (otherBaseDir !== undefined) {
           yield* Console.log(
-            `The Q3-lab service serves ${otherBaseDir}, so it was not removed. Pass \`${BootService.formatBootServiceBaseDirOption(otherBaseDir)}\` to remove it.`,
+            `The Q3-Lab service serves ${otherBaseDir}, so it was not removed. Pass \`${BootService.formatBootServiceBaseDirOption(otherBaseDir)}\` to remove it.`,
           );
           return;
         }
         const removed = yield* service.uninstall;
         yield* Console.log(
-          removed ? "Removed the Q3-lab service." : "Q3-lab service is not installed.",
+          removed ? "Removed the Q3-Lab service." : "Q3-Lab service is not installed.",
         );
       }),
     ),
@@ -365,7 +365,7 @@ const serviceUninstallCommand = Command.make("uninstall", projectLocationFlags).
 );
 
 const serviceStatusCommand = Command.make("status", projectLocationFlags).pipe(
-  Command.withDescription("Show whether the Q3-lab background service is installed."),
+  Command.withDescription("Show whether the Q3-Lab background service is installed."),
   Command.withHandler((flags) =>
     runServiceCommand(
       flags,
@@ -412,7 +412,7 @@ const serviceProtectCommand = Command.make("protect", {
   ),
 }).pipe(
   Command.withDescription(
-    "Protect the Q3-lab server from agents under memory pressure (Linux with systemd). Asks for sudo.",
+    "Protect the Q3-Lab server from agents under memory pressure (Linux with systemd). Asks for sudo.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -421,7 +421,7 @@ const serviceProtectCommand = Command.make("protect", {
       // Before resolving config, which creates T3 directories that root would then own.
       if ((yield* HostProcess.UserId) === 0) {
         return yield* Console.log(
-          "Run `q3lab service protect` as the user that runs Q3-lab, without sudo. It asks for sudo when it needs root.",
+          "Run `q3lab service protect` as the user that runs Q3-Lab, without sudo. It asks for sudo when it needs root.",
         );
       }
       return yield* runServiceCommand(
@@ -445,7 +445,7 @@ const serviceProtectCommand = Command.make("protect", {
               }),
             );
             if (installed === undefined) {
-              return yield* Console.log("Q3-lab service protection is not set up.");
+              return yield* Console.log("Q3-Lab service protection is not set up.");
             }
             yield* Console.log(
               [
@@ -456,17 +456,17 @@ const serviceProtectCommand = Command.make("protect", {
                 ),
               ].join("\n"),
             );
-            if (!(yield* confirm(flags.yes, "Remove Q3-lab service protection?"))) return;
+            if (!(yield* confirm(flags.yes, "Remove Q3-Lab service protection?"))) return;
             yield* ServiceProtection.removeProtection(installed);
             return yield* Console.log(
-              `Removed Q3-lab service protection. The server's OOM score returns to normal after \`${restart}\`.`,
+              `Removed Q3-Lab service protection. The server's OOM score returns to normal after \`${restart}\`.`,
             );
           }
 
           yield* Console.log(
             [
-              "Keeps Q3-lab running when agents fill this machine's memory:",
-              "  - reserves memory for the Q3-lab server, so the kernel takes memory from agents first",
+              "Keeps Q3-Lab running when agents fill this machine's memory:",
+              "  - reserves memory for the Q3-Lab server, so the kernel takes memory from agents first",
               "  - makes the out-of-memory killer pick agents before the server",
               "It adds systemd drop-in files and changes nothing else. Undo with `q3lab service protect --undo`.",
             ].join("\n"),
@@ -499,8 +499,8 @@ const serviceProtectCommand = Command.make("protect", {
           yield* ServiceProtection.applyProtection(plan);
           yield* Console.log(
             memoryController
-              ? `Protected Q3-lab. Memory protection applies now; the server takes its OOM score after \`${restart}\`. Undo with \`q3lab service protect --undo\`.`
-              : `Protected Q3-lab's OOM score; the server takes it after \`${restart}\`. Memory protection applies once the kernel's memory controller is enabled. Undo with \`q3lab service protect --undo\`.`,
+              ? `Protected Q3-Lab. Memory protection applies now; the server takes its OOM score after \`${restart}\`. Undo with \`q3lab service protect --undo\`.`
+              : `Protected Q3-Lab's OOM score; the server takes it after \`${restart}\`. Memory protection applies once the kernel's memory controller is enabled. Undo with \`q3lab service protect --undo\`.`,
           );
         }).pipe(Effect.provide(ProcessRunner.layer)),
       );
@@ -509,7 +509,7 @@ const serviceProtectCommand = Command.make("protect", {
 );
 
 export const serviceCommand = Command.make("service").pipe(
-  Command.withDescription("Manage the Q3-lab background service."),
+  Command.withDescription("Manage the Q3-Lab background service."),
   Command.withSubcommands([
     serviceInstallCommand,
     serviceRestartCommand,

@@ -1018,7 +1018,7 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   t3Home: Flag.String("home-dir").pipe(
     Flag.withDescription(
-      "Explicit Q3-lab data directory; runtime state is stored under userdata (equivalent to Q3LAB_HOME). Inside a git worktree this defaults to that worktree's own .q3lab so dev state stays off the shared home.",
+      "Explicit Q3-Lab data directory; runtime state is stored under userdata (equivalent to Q3LAB_HOME). Inside a git worktree this defaults to that worktree's own .q3lab so dev state stays off the shared home.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1040,7 +1040,7 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   host: Flag.String("host").pipe(
     Flag.withDescription(
-      "Server host/interface override (forwards to Q3LAB_HOST). Ambient Q3LAB_HOST is ignored: agent shells inherit it from the Q3-lab server that spawned them.",
+      "Server host/interface override (forwards to Q3LAB_HOST). Ambient Q3LAB_HOST is ignored: agent shells inherit it from the Q3-Lab server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1048,7 +1048,7 @@ const devRunnerCli = Command.make("dev-runner", {
   port: Flag.Int("port").pipe(
     Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }))),
     Flag.withDescription(
-      "Server port override (forwards to Q3LAB_PORT). Ambient Q3LAB_PORT is ignored: agent shells inherit it from the Q3-lab server that spawned them.",
+      "Server port override (forwards to Q3LAB_PORT). Ambient Q3LAB_PORT is ignored: agent shells inherit it from the Q3-Lab server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),

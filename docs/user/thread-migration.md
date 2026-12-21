@@ -1,6 +1,6 @@
-# Threads from older Q3-lab versions
+# Threads from older Q3-Lab versions
 
-On your first V2 launch, Q3-lab automatically copies your V1 database (`state.sqlite`) to `statev2.sqlite` in the same data directory and migrates it. V1 and V2 stay independent afterward (changes in one do not sync to the other), while settings, attachments, and workspace files remain shared.
+On your first V2 launch, Q3-Lab automatically copies your V1 database (`state.sqlite`) to `statev2.sqlite` in the same data directory and migrates it. V1 and V2 stay independent afterward (changes in one do not sync to the other), while settings, attachments, and workspace files remain shared.
 
 ## What migrates
 
@@ -13,7 +13,7 @@ Sending your first message starts a fresh provider session using the [portable h
 
 ## Keeping a recovery copy
 
-Q3-lab does not have a whole-thread export command. Before a major server update, stop the server and back up your `userdata` directory (`~/.q3lab/userdata` by default, or `<base-dir>/userdata`).
+Q3-Lab does not have a whole-thread export command. Before a major server update, stop the server and back up your `userdata` directory (`~/.q3lab/userdata` by default, or `<base-dir>/userdata`).
 
 If a migrated transcript is missing, inspect your backup read-only without pointing a server at it:
 

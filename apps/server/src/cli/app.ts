@@ -62,7 +62,7 @@ export class DesktopAppUnreachableError extends Schema.TaggedError<DesktopAppUnr
   },
 ) {
   override get message(): string {
-    return "Could not reach the Q3-lab desktop app. Start or update the desktop app on this machine, then run `q3lab app` again. A running Q3-lab server is not enough.";
+    return "Could not reach the Q3-Lab desktop app. Start or update the desktop app on this machine, then run `q3lab app` again. A running Q3-Lab server is not enough.";
   }
 }
 
@@ -76,7 +76,7 @@ export class DesktopAppRequestFailedError extends Schema.TaggedError<DesktopAppR
   },
 ) {
   override get message(): string {
-    return `Q3-lab could not open ${this.workspaceRoot} (${this.code}).`;
+    return `Q3-Lab could not open ${this.workspaceRoot} (${this.code}).`;
   }
 }
 
@@ -278,7 +278,7 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
     });
   }
 
-  yield* Console.log(`Opened ${workspaceRoot} in Q3-lab.`);
+  yield* Console.log(`Opened ${workspaceRoot} in Q3-Lab.`);
 });
 
 export const appCommand = Command.make("app", {
@@ -288,6 +288,6 @@ export const appCommand = Command.make("app", {
     Argument.optional,
   ),
 }).pipe(
-  Command.withDescription("Open a project in the running Q3-lab desktop app."),
+  Command.withDescription("Open a project in the running Q3-Lab desktop app."),
   Command.withHandler(runAppCommand),
 );

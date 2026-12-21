@@ -147,7 +147,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       }),
     );
 
-    it.effect("drops an inherited Q3LAB_HOST and Q3LAB_LAN from a parent Q3-lab server", () =>
+    it.effect("drops an inherited Q3LAB_HOST and Q3LAB_LAN from a parent Q3-Lab server", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
@@ -188,7 +188,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
   });
 
   describe("runDevRunnerWithInput", () => {
-    it.effect("expands a home-relative Q3-lab home the way the server does", () =>
+    it.effect("expands a home-relative Q3-Lab home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
         const homeFor = (t3Home: string) =>

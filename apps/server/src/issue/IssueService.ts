@@ -974,7 +974,7 @@ const make = Effect.gen(function* () {
         if (found === null) {
           return yield* new IssueOperationError({
             operation: "resolveUrl",
-            detail: `No project in Q3-lab is on ${link.host}. Add any ${link.host} project to read its issues.`,
+            detail: `No project in Q3-Lab is on ${link.host}. Add any ${link.host} project to read its issues.`,
           });
         }
         return found.resolved;

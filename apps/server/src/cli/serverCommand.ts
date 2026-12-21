@@ -52,7 +52,7 @@ const runServerCommand = Effect.fnUntraced(function* (
   if (config.autoBootstrapProjectFromCwd && config.cwd !== config.cwd.trimEnd()) {
     return yield* new CliError.UserError({
       cause:
-        "Project paths cannot end in whitespace. Rename the folder or start Q3-lab from another directory.",
+        "Project paths cannot end in whitespace. Rename the folder or start Q3-Lab from another directory.",
     });
   }
   const run = Effect.raceFirst(
@@ -102,9 +102,9 @@ export const startCommand = Command.make("start", { ...sharedServerCommandFlags 
 const { autoBootstrapProjectFromCwd: _, ...serveCommandFlags } = sharedServerCommandFlags;
 
 export const serveCommand = Command.make("serve", serveCommandFlags).pipe(
-  Command.withShortDescription("Run Q3-lab in this terminal, with no browser."),
+  Command.withShortDescription("Run Q3-Lab in this terminal, with no browser."),
   Command.withDescription(
-    "Run Q3-lab in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `q3lab pair`. To set up access from your other devices, run `q3lab up`.",
+    "Run Q3-Lab in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `q3lab pair`. To set up access from your other devices, run `q3lab up`.",
   ),
   Command.withHandler((flags) =>
     runServerCommand(

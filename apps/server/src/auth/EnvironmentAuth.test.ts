@@ -427,7 +427,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const day = 24 * 60 * 60 * 1000;
         const issue = (peerLink: boolean) =>
           serverAuth.issueMcpClientSession({
-            label: peerLink ? "Q3-lab · A" : "ChatGPT",
+            label: peerLink ? "Q3-Lab · A" : "ChatGPT",
             access: "auto",
             peerLink,
             client: requestMetadata,
@@ -648,7 +648,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
         const paired = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
           pairing.credential,
           undefined,
-          { ...requestMetadata, label: "Q3-lab Desktop" },
+          { ...requestMetadata, label: "Q3-Lab Desktop" },
         );
         const first = yield* serverAuth.exchangeBootstrapCredentialForAccessToken(
           "desktop-bootstrap-token",

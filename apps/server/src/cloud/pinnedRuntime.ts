@@ -869,7 +869,7 @@ export const findPosixLaunchers = Effect.fn("cloud.pinned_runtime.find_posix_lau
     const linkTarget = yield* fs.readLink(input.launchedAs).pipe(Effect.option);
     if (Option.isSome(linkTarget)) {
       const resolved = path.resolve(path.dirname(input.launchedAs), linkTarget.value);
-      // The link and the Q3-lab home may name the same directory through different symlinks.
+      // The link and the Q3-Lab home may name the same directory through different symlinks.
       const realDir = yield* realPath(path.dirname(resolved));
       const intoVersionsDir =
         isVersionExecutable(path, input.versionsDir, resolved) ||
@@ -980,7 +980,7 @@ const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targ
       platform === "win32"
         ? yield* fs.readFileString(launcher).pipe(
             Effect.map(windowsShimTarget),
-            // The shim may name the Q3-lab home through a junction; process lists name the real path.
+            // The shim may name the Q3-Lab home through a junction; process lists name the real path.
             Effect.flatMap((shimTarget) =>
               shimTarget === undefined
                 ? Effect.undefined
@@ -988,7 +988,7 @@ const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targ
             ),
             Effect.orElseSucceed(() => undefined),
           )
-        : // Fully resolved, through chained links and a symlinked Q3-lab home alike.
+        : // Fully resolved, through chained links and a symlinked Q3-Lab home alike.
           yield* fs.realPath(launcher).pipe(Effect.orElseSucceed(() => undefined));
     if (resolved === undefined) continue;
     const scriptTarget =
@@ -1024,7 +1024,7 @@ const shellLauncherTargets = Effect.fn("cloud.pinned_runtime.shell_launcher_targ
 
 /**
  * Resolved executables rather than command lines: a server started through the `q3lab` symlink
- * shows up as `q3lab serve`, possibly from another Q3-lab home that runs this home's runtimes. Windows
+ * shows up as `q3lab serve`, possibly from another Q3-Lab home that runs this home's runtimes. Windows
  * has no symlink launcher, and its `q3lab.cmd` shim runs the absolute path, so command lines do there.
  */
 const runningExecutables = Effect.fn("cloud.pinned_runtime.running_executables")(function* () {
@@ -1159,7 +1159,7 @@ const selectUnusedRuntimes = Effect.fn("cloud.pinned_runtime.select_unused")(fun
     ...(yield* shellLauncherTargets(input.baseDir)),
     ...input.references,
   ].map(foldCase);
-  // Process executables are resolved, so they name the real path of a symlinked Q3-lab home.
+  // Process executables are resolved, so they name the real path of a symlinked Q3-Lab home.
   const realVersionsDir = yield* fs
     .realPath(versionsDir)
     .pipe(Effect.orElseSucceed(() => versionsDir));

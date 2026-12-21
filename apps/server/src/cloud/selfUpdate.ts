@@ -92,7 +92,7 @@ export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(functio
   const platform = yield* HostProcess.Platform;
   const executablePath = yield* HostProcess.ExecutablePath;
   const { entryPath } = pinnedRuntimePaths(path, input.baseDir, packageJson.version, platform);
-  // The executable path is resolved, so it names the real path of a symlinked Q3-lab home.
+  // The executable path is resolved, so it names the real path of a symlinked Q3-Lab home.
   const realEntryPath = yield* fs.realPath(entryPath).pipe(Effect.orElseSucceed(() => entryPath));
   if (!input.managed && executablePath !== entryPath && executablePath !== realEntryPath) {
     return [];
@@ -104,7 +104,7 @@ export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(functio
       ? Option.none<string>()
       : yield* fs.readFile(unitPath).pipe(Effect.map(decodeServiceUnit), Effect.option);
   const program = Option.flatMapNullishOr(unit, bootServiceProgramOf);
-  // The unit may name it through another spelling of a symlinked Q3-lab home.
+  // The unit may name it through another spelling of a symlinked Q3-Lab home.
   const references = Option.isNone(program)
     ? []
     : [
@@ -201,14 +201,14 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
         });
       }
       return yield* failWith(
-        "This server is managed by the Q3-lab desktop app on its machine; update the desktop app to update it.",
+        "This server is managed by the Q3-Lab desktop app on its machine; update the desktop app to update it.",
       );
     }
     // The target must accept the launcher that will run it, which can be older than this server.
     const launcherProtocol = launcher.protocol;
     if (capability === null || launcherProtocol === undefined) {
       return yield* failWith(
-        "Remote updates require the Q3-lab background service. Run `q3lab service install` on the server machine.",
+        "Remote updates require the Q3-Lab background service. Run `q3lab service install` on the server machine.",
       );
     }
 

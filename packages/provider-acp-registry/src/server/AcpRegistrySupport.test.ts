@@ -435,7 +435,7 @@ describe("AcpRegistrySupport", () => {
     });
   });
 
-  it.effect("installs into Q3-lab home a package and launches its exposed command", () => {
+  it.effect("installs into Q3-Lab home a package and launches its exposed command", () => {
     const agent = makeAgent({
       npx: { package: "@example/acp@V1.2.3", args: ["--stdio"] },
     });

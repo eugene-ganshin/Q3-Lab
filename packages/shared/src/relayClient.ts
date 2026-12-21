@@ -619,7 +619,7 @@ export const makeCloudflaredRelayClient = Effect.fn("cloudflared.make")(function
     if (!releaseAsset) {
       return yield* new RelayClientInstallError({
         reason: "unsupported_platform",
-        message: `Q3-lab does not provide a managed relay client binary for ${platform}-${arch}.`,
+        message: `Q3-Lab does not provide a managed relay client binary for ${platform}-${arch}.`,
       });
     }
 

@@ -104,7 +104,7 @@ describe("resolveMcpGate", () => {
           cause: "no_connector",
           reason: "Cloudflare has no live connection from this machine for the tunnel.",
           hint: null,
-          fix: "Restart Q3-lab.",
+          fix: "Restart Q3-Lab.",
         },
       },
       "offline",

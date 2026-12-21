@@ -41,14 +41,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
           return yield* describeRunningServer(statePath, current);
         });
 
-      assert.include(yield* describeRunningServer(statePath, installed), "No Q3-lab server");
+      assert.include(yield* describeRunningServer(statePath, installed), "No Q3-Lab server");
       assert.include(yield* running(installed), "loaded this policy.");
       assert.include(
         yield* running(yield* loaded("Other Corp")),
         "loaded Other Corp's policy from /etc/q3lab/policy.json",
       );
-      assert.include(yield* running(null), "loaded no policy. Restart Q3-lab");
-      assert.include(yield* running(installed, null), "Restart Q3-lab to apply");
+      assert.include(yield* running(null), "loaded no policy. Restart Q3-Lab");
+      assert.include(yield* running(installed, null), "Restart Q3-Lab to apply");
       assert.include(yield* running(null, null), "runs without a policy, as installed");
       assert.include(yield* running(undefined), "does not report which policy it loaded");
     }),

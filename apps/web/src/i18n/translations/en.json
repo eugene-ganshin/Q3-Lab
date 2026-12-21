@@ -23,10 +23,10 @@
   "ece7c59acc26a52f": "Resolving deltas",
   "72ff7998c0bc5796": "Checking out files",
   "f999afca00c8768e": "Stalled",
-  "096520fde6e5a0c5": [["organization"], " manages Q3-lab updates."],
-  "66db4bf7c6c92ff2": [
+  "d51819e737575831": [["organization"], " manages Q3-Lab updates."],
+  "b1103bfdaea08033": [
     ["organization"],
-    " manages Q3-lab updates. Only stable releases can be installed."
+    " manages Q3-Lab updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " limits threads to Supervised."],
   "3d01047596ba4f86": [["organization"], " limits threads to Auto-accept edits."],
@@ -48,12 +48,12 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
-  "22688d1578dc29b9": [
+  "5d57178a6fc660ee": [
     "Prepare context while the agent works with ",
     ["providers"],
     ". For ",
     ["openCode"],
-    ", changes apply the next time Q3-lab starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+    ", changes apply the next time Q3-Lab starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
@@ -62,7 +62,7 @@
   "173fdc5b4643db9d": "Not installed on this machine.",
   "844111bf06abda7b": "Needs Keychain access to read its cookies.",
   "5200d1e06ba2b6af": "No encryption key in your Keychain. Sign in to that browser once, then retry.",
-  "49976a7d3cad9e5d": "Give Q3-lab Full Disk Access in System Settings → Privacy & Security, then retry.",
+  "8489a49c0969bb28": "Give Q3-Lab Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Quit the browser first so its cookie database can be read.",
   "a9c9b92f663fa340": "Importing from this browser isn't possible on this platform.",
   "d8429a8868b599d8": "The system keyring could not be accessed. Make sure your desktop keyring is running and unlocked, then retry.",
@@ -2695,23 +2695,23 @@
     ["host"],
     "."
   ],
-  "baf796ca2acb31eb": [
-    "This client requires a newer server. Update Q3-lab on ",
+  "f145f51f4a4d4382": [
+    "This client requires a newer server. Update Q3-Lab on ",
     ["host"],
     " to connect."
   ],
   "061db4286660c980": "This device is offline",
   "7ada273df5553bca": "This device is still loading its T3 Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
-  "65b0aab924e449e6": [["host"], " runs an older Q3-lab"],
+  "4862898bf588dfba": [["host"], " runs an older Q3-Lab"],
   "1264a8595d7f54c0": "This device's clock is off",
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
   "57dea97fc7fb406f": ["T3 Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "'s tunnel is offline"],
-  "1f22f12b2384f6a9": ["Tunnel works, but Q3-lab on ", ["host"], " did not answer"],
-  "8fe34519840a4cca": ["Q3-lab on ", ["host"], " sent an unexpected answer"],
+  "5abedaf76c6128e5": ["Tunnel works, but Q3-Lab on ", ["host"], " did not answer"],
+  "c7622aaab12cfb92": ["Q3-Lab on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "'s tunnel address did not resolve"],
   "e10f24b8aaffb6cc": ["Secure connection to ", ["host"], "'s tunnel failed"],
   "89afd6fd3f7e1da0": [["host"], "'s tunnel refused the connection"],
@@ -2740,7 +2740,7 @@
     ["host"],
     "."
   ],
-  "8c237cceb778f30c": ["Update Q3-lab on ", ["host"], "."],
+  "3f340e01d35cf406": ["Update Q3-Lab on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
     ["host"],
@@ -2752,18 +2752,18 @@
     ["host"],
     ", open Settings > Sharing & access and turn T3 Connect on."
   ],
-  "d20f774ca04fdd3d": "Wait a minute. Q3-lab retries on its own.",
-  "8b53e4cb11451606": "Wait a few minutes. Q3-lab retries on its own.",
+  "dcb8f8ea258b6903": "Wait a minute. Q3-Lab retries on its own.",
+  "90ca83358509dcd7": "Wait a few minutes. Q3-Lab retries on its own.",
   "e3f82d69d5f4af68": "If it keeps failing, copy the diagnostics and report it.",
-  "f21a77ecef9b5c89": ["Make sure ", ["host"], " is awake and Q3-lab is running on it."],
+  "f8428d6aead9abf7": ["Make sure ", ["host"], " is awake and Q3-Lab is running on it."],
   "39eb7a38b5f05efa": [
     "A VPN or Tailscale exit node on ",
     ["host"],
     " can block the tunnel (port 7844). Turn it off or allow the tunnel."
   ],
-  "fa5d5d9fa3821118": ["Open or restart Q3-lab on ", ["host"], "."],
+  "5fcaaec5c63dab1d": ["Open or restart Q3-Lab on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Make sure ", ["host"], " is awake and online."],
-  "1b9754fa47babc6d": "Restart Q3-lab on this device.",
+  "2d6dd6c2edce3c3a": "Restart Q3-Lab on this device.",
   "a06bdd94d9a766d7": [
     "If it keeps failing, remove ",
     ["host"],
@@ -2781,11 +2781,11 @@
     ["host"],
     "."
   ],
-  "63c862f1bae9ca74": ["Make sure Q3-lab is running on ", ["host"], "."],
+  "6f31f71c0127ecf5": ["Make sure Q3-Lab is running on ", ["host"], "."],
   "908211dc25baaa25": "Retry. If it keeps failing, copy the diagnostics.",
   "d794ec1b0592d85a": "This device",
   "febd60fc49e52e52": [["host"], " tunnel"],
-  "2f8e5e87da2b798f": ["Q3-lab on ", ["host"]],
+  "b2ba191dfd65f1ef": ["Q3-Lab on ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "HTTP status",
   "5097e97ca9105f0b": "Attempts",
@@ -2799,8 +2799,8 @@
   "1a0b465bc6ae14a6": [["host"], " did not answer on any saved route."],
   "f5ab5f07f6647836": ["Connection profile ", ["connectionId"], " is unavailable."],
   "1b71a62f4551088c": ["Connection credential ", ["connectionId"], " is unavailable."],
-  "8c8dbd427868ac21": [
-    "This address now runs a different Q3-lab install (",
+  "7cefc0adfc98d2d6": [
+    "This address now runs a different Q3-Lab install (",
     ["actual"],
     ", not ",
     ["expected"],
@@ -2827,7 +2827,7 @@
     ],
     ")."
   ],
-  "18262073cff3e3ab": ["Q3-lab on ", ["host"], " was too busy to answer."],
+  "48fbe5a6c26b9c30": ["Q3-Lab on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "The pairing details are invalid.",
   "f0d1a3ad1f6a872f": [
     "That address reaches ",
@@ -2837,8 +2837,8 @@
   "9e0bfb0117e752dd": "The environment URL is invalid.",
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
   "3aebd53b885b54da": "The saved bearer credential is unavailable.",
-  "64aba5cdcae43cea": ["Update Q3-lab on ", ["host"], " manually; it cannot update itself."],
-  "dc0daff862f9f024": [["host"], " did not come back on a compatible Q3-lab version."],
+  "faf5b6a53383e244": ["Update Q3-Lab on ", ["host"], " manually; it cannot update itself."],
+  "2a680cbcf233ec5d": [["host"], " did not come back on a compatible Q3-Lab version."],
   "967e098b5f1cd486": "Available",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Connecting...",
@@ -2964,7 +2964,7 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "28fe34f5e5366650": "Offline for a while, so its T3 Connect tunnel was removed. Start Q3-lab on that computer and update it to the latest version to reconnect.",
+  "683a348fa8e6f01f": "Offline for a while, so its T3 Connect tunnel was removed. Start Q3-Lab on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -3094,7 +3094,7 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "616942a291b44514": "This environment's Q3-lab server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "41485417ed034187": "This environment's Q3-Lab server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "80f2e896f90df81a": "The environment is not connected.",
@@ -3338,8 +3338,8 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["This removes ", ["count"], " grouped project entries."],
-  "7b1acff4df441234": "Those threads and any archived threads are deleted from Q3-lab. Provider sessions are kept.",
-  "21c069ab7395baf9": "Any archived threads are deleted from Q3-lab. Provider sessions are kept.",
+  "8a73245c541fef65": "Those threads and any archived threads are deleted from Q3-Lab. Provider sessions are kept.",
+  "62d41d1fc23a117e": "Any archived threads are deleted from Q3-Lab. Provider sessions are kept.",
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
@@ -3404,7 +3404,7 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
-  "f6ac915ff012b825": "Q3-lab tools",
+  "87ed38770380157f": "Q3-Lab tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
@@ -3600,7 +3600,7 @@
   "86fd5e56fce46f08": "Configured hook",
   "983f531acc51c3c2": "Why am I being asked this?",
   "2f74dfe54d8347e3": "Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.",
-  "2451bf5b4fdd821b": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Q3-lab can't turn these off, so check the request and approve it if it's what you expect.",
+  "571646b5cfcef719": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Q3-Lab can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4378,87 +4378,87 @@
       }
     ]
   ],
-  "3ff2151522e4b176": [
+  "b54b8cb9dfcfdf52": [
     [
       "status",
       "select",
       {
-        "completed": "Created Q3-lab threads",
-        "declined": "Declined to create Q3-lab threads",
-        "failed": "Failed to create Q3-lab threads",
-        "inProgress": "Creating Q3-lab threads",
-        "other": "Creating Q3-lab threads",
-        "stopped": "Stopped creating Q3-lab threads"
+        "completed": "Created Q3-Lab threads",
+        "declined": "Declined to create Q3-Lab threads",
+        "failed": "Failed to create Q3-Lab threads",
+        "inProgress": "Creating Q3-Lab threads",
+        "other": "Creating Q3-Lab threads",
+        "stopped": "Stopped creating Q3-Lab threads"
       }
     ]
   ],
-  "09d682968de0da9c": [
+  "f4a98a779eb9eec3": [
     [
       "status",
       "select",
       {
-        "completed": "Started a Q3-lab thread",
-        "declined": "Declined to start a Q3-lab thread",
-        "failed": "Failed to start a Q3-lab thread",
-        "inProgress": "Starting a Q3-lab thread",
-        "other": "Starting a Q3-lab thread",
-        "stopped": "Stopped starting a Q3-lab thread"
+        "completed": "Started a Q3-Lab thread",
+        "declined": "Declined to start a Q3-Lab thread",
+        "failed": "Failed to start a Q3-Lab thread",
+        "inProgress": "Starting a Q3-Lab thread",
+        "other": "Starting a Q3-Lab thread",
+        "stopped": "Stopped starting a Q3-Lab thread"
       }
     ]
   ],
-  "81854f87acabc548": [
+  "ffc3aded820a4b84": [
     [
       "status",
       "select",
       {
-        "completed": "Listed Q3-lab threads",
-        "declined": "Declined to list Q3-lab threads",
-        "failed": "Failed to list Q3-lab threads",
-        "inProgress": "Listing Q3-lab threads",
-        "other": "Listing Q3-lab threads",
-        "stopped": "Stopped listing Q3-lab threads"
+        "completed": "Listed Q3-Lab threads",
+        "declined": "Declined to list Q3-Lab threads",
+        "failed": "Failed to list Q3-Lab threads",
+        "inProgress": "Listing Q3-Lab threads",
+        "other": "Listing Q3-Lab threads",
+        "stopped": "Stopped listing Q3-Lab threads"
       }
     ]
   ],
-  "144c42bc4ae94118": [
+  "b900db86ac19bb0f": [
     [
       "status",
       "select",
       {
-        "completed": "Read a Q3-lab thread",
-        "declined": "Declined to read a Q3-lab thread",
-        "failed": "Failed to read a Q3-lab thread",
-        "inProgress": "Reading a Q3-lab thread",
-        "other": "Reading a Q3-lab thread",
-        "stopped": "Stopped reading a Q3-lab thread"
+        "completed": "Read a Q3-Lab thread",
+        "declined": "Declined to read a Q3-Lab thread",
+        "failed": "Failed to read a Q3-Lab thread",
+        "inProgress": "Reading a Q3-Lab thread",
+        "other": "Reading a Q3-Lab thread",
+        "stopped": "Stopped reading a Q3-Lab thread"
       }
     ]
   ],
-  "c8080956ab62e016": [
+  "b6ea5a6692e299bb": [
     [
       "status",
       "select",
       {
-        "completed": "Sent to a Q3-lab thread",
-        "declined": "Declined to send to a Q3-lab thread",
-        "failed": "Failed to send to a Q3-lab thread",
-        "inProgress": "Sending to a Q3-lab thread",
-        "other": "Sending to a Q3-lab thread",
-        "stopped": "Stopped sending to a Q3-lab thread"
+        "completed": "Sent to a Q3-Lab thread",
+        "declined": "Declined to send to a Q3-Lab thread",
+        "failed": "Failed to send to a Q3-Lab thread",
+        "inProgress": "Sending to a Q3-Lab thread",
+        "other": "Sending to a Q3-Lab thread",
+        "stopped": "Stopped sending to a Q3-Lab thread"
       }
     ]
   ],
-  "9d4d7015a58f278e": [
+  "d8436b75e34ff5ed": [
     [
       "status",
       "select",
       {
-        "completed": "Waited for a Q3-lab thread",
-        "declined": "Declined to wait for a Q3-lab thread",
-        "failed": "Failed to wait for a Q3-lab thread",
-        "inProgress": "Waiting for a Q3-lab thread",
-        "other": "Waiting for a Q3-lab thread",
-        "stopped": "Stopped waiting for a Q3-lab thread"
+        "completed": "Waited for a Q3-Lab thread",
+        "declined": "Declined to wait for a Q3-Lab thread",
+        "failed": "Failed to wait for a Q3-Lab thread",
+        "inProgress": "Waiting for a Q3-Lab thread",
+        "other": "Waiting for a Q3-Lab thread",
+        "stopped": "Stopped waiting for a Q3-Lab thread"
       }
     ]
   ],
@@ -4490,17 +4490,17 @@
       }
     ]
   ],
-  "fd1bf5cdec2d0420": [
+  "f6beb2485b54556c": [
     [
       "status",
       "select",
       {
-        "completed": "Requested an interrupt of a Q3-lab thread",
-        "declined": "Declined to interrupt a Q3-lab thread",
-        "failed": "Failed to interrupt a Q3-lab thread",
-        "inProgress": "Interrupting a Q3-lab thread",
-        "other": "Interrupting a Q3-lab thread",
-        "stopped": "Stopped interrupting a Q3-lab thread"
+        "completed": "Requested an interrupt of a Q3-Lab thread",
+        "declined": "Declined to interrupt a Q3-Lab thread",
+        "failed": "Failed to interrupt a Q3-Lab thread",
+        "inProgress": "Interrupting a Q3-Lab thread",
+        "other": "Interrupting a Q3-Lab thread",
+        "stopped": "Stopped interrupting a Q3-Lab thread"
       }
     ]
   ],
@@ -5148,17 +5148,17 @@
       }
     ]
   ],
-  "a831b537d93ab6f0": [
+  "29193e3b9d796fbf": [
     [
       "status",
       "select",
       {
-        "completed": "Updated Q3-lab thread metadata",
-        "declined": "Declined to update Q3-lab thread metadata",
-        "failed": "Failed to update Q3-lab thread metadata",
-        "inProgress": "Updating Q3-lab thread metadata",
-        "other": "Updating Q3-lab thread metadata",
-        "stopped": "Stopped updating Q3-lab thread metadata"
+        "completed": "Updated Q3-Lab thread metadata",
+        "declined": "Declined to update Q3-Lab thread metadata",
+        "failed": "Failed to update Q3-Lab thread metadata",
+        "inProgress": "Updating Q3-Lab thread metadata",
+        "other": "Updating Q3-Lab thread metadata",
+        "stopped": "Stopped updating Q3-Lab thread metadata"
       }
     ]
   ],
@@ -5651,19 +5651,19 @@
   "b6696b946a92478c": [["name"], " (setup, on settle)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (on settle)"],
-  "5931d44aaeb8f092": [
+  "33018d02dd71d610": [
     "This prompt is longer than ",
     ["maxLength"],
-    " characters, so Q3-lab did not open it."
+    " characters, so Q3-Lab did not open it."
   ],
-  "3fa71c096a2cb025": "This prompt had only hidden characters, so it may be malicious. Q3-lab did not open it.",
-  "64af232e151642c9": "This link names a pull request Q3-lab cannot read.",
+  "86222d5fa059229a": "This prompt had only hidden characters, so it may be malicious. Q3-Lab did not open it.",
+  "96096221921f1402": "This link names a pull request Q3-Lab cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
-  "2f16777b8c908794": "This link names a repository Q3-lab cannot read.",
-  "bfb3cec1c550772e": [
+  "d5ff7fb24572c457": "This link names a repository Q3-Lab cannot read.",
+  "76805fbbc334e575": [
     "After you stop, ",
     ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Q3-lab requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Q3-Lab requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -5708,15 +5708,15 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "d7aa0cb7754f8dc8": "Create Q3-lab threads",
-  "9352bbf192a7cec3": "Start a Q3-lab thread",
-  "ff7a744080474117": "List Q3-lab threads",
-  "d733be95397cb451": "Read a Q3-lab thread",
-  "5e46f502e5630026": "Send to a Q3-lab thread",
-  "081d15788927661b": "Wait for a Q3-lab thread",
+  "d63bd8f9b43f2dbe": "Create Q3-Lab threads",
+  "ad3339420e354298": "Start a Q3-Lab thread",
+  "9dd52a80e69ee3fa": "List Q3-Lab threads",
+  "ce508f18e1bddb79": "Read a Q3-Lab thread",
+  "1e3af51787987d2a": "Send to a Q3-Lab thread",
+  "82364d42806963eb": "Wait for a Q3-Lab thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "6bf6b89bcaf9ec11": "Interrupt a Q3-lab thread",
+  "11bd7c49d36ae396": "Interrupt a Q3-Lab thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -5763,7 +5763,7 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "b7c1c89174231273": "Update Q3-lab thread metadata",
+  "4b88eca38d8b4f3b": "Update Q3-Lab thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -6119,7 +6119,7 @@
   "6d29eb163aa86dc7": ["Expires in ", ["duration"]],
   "33097b99f6ffff3b": "The file is unavailable on this computer.",
   "5e082ee6394012c0": "Unable to drag file",
-  "c61ee513941594aa": "Version mismatch. Try syncing the client and server to the same Q3-lab version.",
+  "14c04f8d1fd9385b": "Version mismatch. Try syncing the client and server to the same Q3-Lab version.",
   "5a9071da109c45cb": "That theme file is not valid JSON.",
   "891e0ec4c7b45484": "VS Code theme",
   "a7bcc4ed3e4e3383": "That VS Code theme has no \"editor.background\" color, so there is nothing to build a palette from.",
@@ -6194,8 +6194,8 @@
   "71ef516a6e88d519": "Could not load DPoP proof key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
   "ff1dd4ea3170126c": "Could not check relay client availability.",
-  "60830c56a9daeaf1": [
-    "Q3-lab cannot install the relay client automatically on ",
+  "5133cbf00b6ab6b5": [
+    "Q3-Lab cannot install the relay client automatically on ",
     ["platform"],
     "-",
     ["arch"],
@@ -6498,7 +6498,7 @@
   "a3bf0c85c10be78d": "Side chats cannot start side chats.",
   "809d0e3585ae77f9": "Subagent threads cannot start side chats.",
   "2bf8fbd744403f7e": "Side chats are not ready yet. Try again in a moment.",
-  "d574976d8131a798": "Update this environment's Q3-lab server to use side chats.",
+  "7deeac5c328b59c8": "Update this environment's Q3-Lab server to use side chats.",
   "7ce4baaec52762dd": "Return to the main window to start a side chat.",
   "04c97ae61f290b83": "Side chats start after the first message.",
   "48b6684ebd5e0190": "Available once the thread's worktree is set up.",
@@ -6565,7 +6565,7 @@
   "7ad1ff3a368cfe88": "New thread in...",
   "571ffaa4bc0b1432": "New thread without a project",
   "9a9813c9ac981d18": "Triage an issue",
-  "b67fdc0e3728eeab": "An agent investigates a Q3-lab problem and helps file an issue",
+  "248572cfa8318491": "An agent investigates a Q3-Lab problem and helps file an issue",
   "f6386ab1adfc0f0a": "Find in current thread",
   "0a11016604287688": "Find on page in browser",
   "1e4799a24780496c": "Copy prompt link",
@@ -6582,7 +6582,7 @@
   "5e80a98bcdfca4b7": "Open WSL folder",
   "62b66356b58cb841": "Open pull requests",
   "6e63446be265174c": "Open issues",
-  "f9db47125b8ed518": "Use Q3-lab in another app (MCP)",
+  "44bedf6905bcd4d6": "Use Q3-Lab in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
@@ -6891,7 +6891,7 @@
   "2c7dd1701c1e4878": "The provider recorded file content without a diff.",
   "7af7238975f15a8f": "Loading code...",
   "0b9f7b7a24d4faf3": ["Machine, ", ["label"]],
-  "235fd127591d5ccd": "Q3-lab environment",
+  "c7f94b253ef0fc9e": "Q3-Lab environment",
   "6f06b922ea9c03e7": "Machine not in this app",
   "ad68fc61081a248e": "Cloud VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7225,9 +7225,9 @@
   "809d74fd98dd8b0f": "Check out feature branch & continue",
   "cfb1a85746fe42a4": "Starring…",
   "567b7f461cf778d0": "Thanks for the star!",
-  "3df6f3370ed76337": "It really helps Q3-lab grow.",
+  "8ce0eb1dceb55963": "It really helps Q3-Lab grow.",
   "3c5be802ccc64b05": "Open GitHub",
-  "b6af68fe6401d6c2": "Enjoying Q3-lab?",
+  "22380f8db35c68bf": "Enjoying Q3-Lab?",
   "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
   "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Dismiss",
@@ -7235,7 +7235,7 @@
   "ae659281075cedc6": "No computer connected",
   "3ad17519c118edf8": "Turn it back on, or connect a different computer.",
   "1fa714c0c7855545": "Your agents run on your computer.",
-  "489eb945000c4156": "Your agents run on your computer. Start Q3-lab there first.",
+  "85b1119f7561ea12": "Your agents run on your computer. Start Q3-Lab there first.",
   "0e2f68b7c6915c72": "Open Environments",
   "6b4bbecf3df324fa": "Retry sign-in",
   "83be7aade7ff6360": "Signed in",
@@ -7578,7 +7578,7 @@
   "d71dae2d1974f886": ["Press ", ["shortcut"], " again to quit"],
   "95edd468c7119d8f": "Could not reopen view",
   "158a785cabe10dda": "Workspace panel",
-  "59f86fee71946559": "Browser previews are only available in the Q3-lab desktop app.",
+  "d0d64f17a7ff35fc": "Browser previews are only available in the Q3-Lab desktop app.",
   "0391227db64b87f9": "Terminal surfaces are only available from a project thread.",
   "102c7f0fb471514a": "Files are only available when a project is open.",
   "f50dec606ae09c8d": "Diff is only available for server threads in Git repositories.",
@@ -7695,8 +7695,8 @@
   "a44c52a5872e5f6a": "Failed to copy update command to the clipboard.",
   "d301890d58e8e79d": "Clipboard API is unavailable while copying relaunch command.",
   "2bf4d5fc40e2f0fa": "Failed to copy relaunch command to the clipboard.",
-  "dcba97da5a539275": [
-    "Update the Q3-lab desktop apps on ",
+  "d547d1ee9fe3d98c": [
+    "Update the Q3-Lab desktop apps on ",
     ["servers"],
     "? They will close and relaunch on those machines."
   ],
@@ -7718,8 +7718,8 @@
     "` using the same subcommand and options. This does not update an installed q3lab command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
-  "7a9444a1068e83b5": [
-    "Update the Q3-lab desktop app that runs the ",
+  "ae0aa33732b0de08": [
+    "Update the Q3-Lab desktop app that runs the ",
     ["serverLabel"],
     "? It will close and relaunch on that machine."
   ],
@@ -8404,9 +8404,9 @@
   "d8b012879dd4aea8": ["Image attachment, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Unavailable context, ", ["label"]],
   "37f1cbba3275d771": "This install is using the correct architecture.",
-  "e614144226630342": "This Mac has Apple Silicon, but Q3-lab is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
-  "cfb969d9bdc5485a": "This Mac has Apple Silicon, but Q3-lab is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
-  "984a86639c15b367": "This Mac has Apple Silicon, but Q3-lab is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
+  "b07500665bec4567": "This Mac has Apple Silicon, but Q3-Lab is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "22703b83ceed3135": "This Mac has Apple Silicon, but Q3-Lab is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "cdfdfe6578a166a7": "This Mac has Apple Silicon, but Q3-Lab is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": ["Update ", ["version"], " did not apply. Click to retry."],
   "5bfbd8914c1139f8": ["Download failed for ", ["version"], ". Click to retry."],
   "2e6c772c4d4be938": "Update available ready to download",
@@ -8427,12 +8427,12 @@
   "da7dbb06eb0521bc": "Up to date",
   "1d45e88138b4a837": "Update ready to download",
   "f44a122983fb1952": "Update ready to install",
-  "75f2f2c3dbdaa051": [
+  "609ca146bfeb1cb5": [
     "Install update ",
     ["version"],
-    " and restart Q3-lab?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " and restart Q3-Lab?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "6462be7ac2148764": "Install update and restart Q3-lab?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
+  "af4157bf25d38072": "Install update and restart Q3-Lab?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "Automatic updates are not available in this build.",
   "21f3082feec7a4a3": "Updates unavailable",
   "785d723afe13e35d": "Check for updates",
@@ -8559,13 +8559,13 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "37502d66e862a8a4": [
+  "af20b097911b211b": [
     ["label"],
-    " runs Q3-lab ",
+    " runs Q3-Lab ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the Q3-lab server on ",
+    ", and that server could not accept its pairing. Restart the Q3-Lab server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -8741,7 +8741,7 @@
   "d13cfe60eca8e859": ["Created ", ["name"], " without a first commit"],
   "9415847bb6dca558": [["error"], " The project is in ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " It will appear in the sidebar once this client catches up."],
-  "60fc5467d9e9e789": "Q3-lab could not add the project.",
+  "e6da57f744e79687": "Q3-Lab could not add the project.",
   "fb68ae7ea4686b5e": "Connect the selected environment and try again.",
   "12c17fc60b42a941": ["Connect ", ["environment"], " and try again."],
   "03a98c96b3759e56": [["title"], " on the current environment"],
@@ -8779,7 +8779,7 @@
     ["command"],
     " in a terminal on that machine instead."
   ],
-  "bce35c2110c8ed00": "Q3-lab could not open a new thread.",
+  "0e0b5b12a20fb9d9": "Q3-Lab could not open a new thread.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
   "73a5d7d37a9886ae": "Thread actions unavailable",
@@ -9010,7 +9010,7 @@
     " to change its settings."
   ],
   "886648d451e3a22e": "Preview is desktop-only",
-  "94fc1b67e58c70a8": "Open Q3-lab in the desktop app to use the in-app preview.",
+  "2c2314c19c4971e8": "Open Q3-Lab in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9181,8 +9181,8 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "973ec849f2c38961": [
-    "Get one from Use Q3-lab in another app (MCP), Settings → Sharing & access, or",
+  "c533a64b24d33e5b": [
+    "Get one from Use Q3-Lab in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
@@ -9931,16 +9931,16 @@
     },
     " app"
   ],
-  "b14fd939770624e9": ["Turn off ", ["server"], " for agents in Q3-lab"],
+  "cba7b2f9cfc9e657": ["Turn off ", ["server"], " for agents in Q3-Lab"],
   "247271111f0b1553": ["Sign in to ", ["server"]],
   "44217ed844aab32e": ["Don't ask to sign in to ", ["server"], " again"],
   "7833bb766b06f6d4": "Don't ask again",
   "34866ffe6c166212": "Turn off",
   "f43fa890850a3e27": "Turned off",
   "6e033e6754f40bdd": "Turn on",
-  "9f004decf8205f0a": "Servers from your agents' own configs. Adding one copies it to Q3-lab without changing their files.",
+  "344dc4d0cfb7ceb4": "Servers from your agents' own configs. Adding one copies it to Q3-Lab without changing their files.",
   "03266c0790a8be16": ["Signed in to ", ["server"]],
-  "337d1ed5a92be278": [["server"], " needs a sign-in in Q3-lab"],
+  "9143e701b937fe2b": [["server"], " needs a sign-in in Q3-Lab"],
   "40444c5493b45927": "The agent needs this sign-in to use the server. You'll finish it in your browser.",
   "8aecbd38f1facf71": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
   "2281dc87b05d4a4c": "Starting the sign-in…",
@@ -10235,13 +10235,13 @@
   "0a390286be34ef82": "Saving",
   "aa48b4d278b7fae5": "Editing in the composer",
   "49414ffb9aed57ab": "Remove from queue",
-  "f7e8dc33b399405a": "Sent by Q3-lab",
+  "2a11ce26117ecb33": "Sent by Q3-Lab",
   "ded43a280aed9f20": "Open thread",
   "7635dd64bbbe10ec": "Open automation",
   "6f0e108a57a89d78": "Pull requests unavailable",
-  "a8340a5437432f1e": "Update this environment's Q3-lab server to browse pull requests.",
+  "086dcf08aacc375d": "Update this environment's Q3-Lab server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "211cd861626a5832": "Update this environment's Q3-lab server to browse issues.",
+  "afaef5fc5be8309e": "Update this environment's Q3-Lab server to browse issues.",
   "d11234c744676a1e": ["Show ", ["label"]],
   "fe7cbb7c366db384": "The full key will appear in your draft and chat history if you send it.",
   "993dcd04611f9571": "Save securely",
@@ -10974,7 +10974,7 @@
   "75cdbffdefbbae3a": "Ultrafast mode on",
   "79c3a186139f8c86": "Fast mode on",
   "a772b49a38a3db40": "What went wrong?",
-  "4b64a20dc189de0e": "The agent reads Q3-lab's logs and source here, and asks before it applies a fix or posts anything.",
+  "c4582361b839dad6": "The agent reads Q3-Lab's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "This machine",
   "275a97b4af3c6482": "Copy command, for a terminal",
   "e7588632064e0364": "Copied",
@@ -11515,7 +11515,7 @@
   "491887c4084c9d9a": "Could not disconnect server",
   "edf6969e56e3b571": "Failed to disconnect.",
   "bc57fdef2cf44507": [["environment"], " server"],
-  "b5f81555e4f1dfc5": "server",
+  "6a45f11f2d0713bd": "server",
   "d64269d2c1506700": "Hide this server's threads. Switch it on again in Environments.",
   "b06850d51cab5711": [["environment"], " is waiting to approve this device"],
   "a6528cf818473317": [["environment"], " is reconnecting"],
@@ -11564,7 +11564,7 @@
   "5f22769ea6e0ca23": "Mobile clients",
   "e3fdf96d0915cc82": "Mobile devices that get notifications from your environments.",
   "fe4e834cd36123fe": "No mobile clients",
-  "865422a561926d34": "Install Q3-lab on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "ad74277172297062": "Install Q3-Lab on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "Could not load mobile clients",
   "789f6d23627d33da": "T3 Connect settings",
   "095fd3460c161958": "It's no longer on your T3 Connect account.",
@@ -11747,14 +11747,14 @@
   "cc1b93a186ef9ecd": "Validating executable",
   "3d8d39f959fa89d0": "Activating installation",
   "3b60fb128c3c1e17": "Install relay client?",
-  "724958cd69d5b496": "Q3-lab is preparing this environment for secure access through T3 Connect.",
-  "9c0e573e3a1ffd7c": "Q3-lab needs the relay client to make this environment available through T3 Connect.",
+  "bd8aa55af07a8534": "Q3-Lab is preparing this environment for secure access through T3 Connect.",
+  "2b5e30f8c847c671": "Q3-Lab needs the relay client to make this environment available through T3 Connect.",
   "6ea64dac7a097177": [["step"], " of ", ["total"]],
   "8ad71d41ce8a808e": "Relay client installation progress",
-  "48f5b6b707c9241a": "Keep Q3-lab open while the relay client is installed.",
+  "5a1e1584c4b78e4f": "Keep Q3-Lab open while the relay client is installed.",
   "0932e0330e2f409d": "Managed relay client",
-  "86f08cd3ec7b22c6": [
-    "Q3-lab will download and install version",
+  "ada231b4df3ada55": [
+    "Q3-Lab will download and install version",
     " ",
     {
       "i": 1,
@@ -11806,7 +11806,7 @@
   "be40f211fbbc30c2": "SSH verification prompt failed.",
   "525b4957642458df": "This SSH verification prompt expired. Try connecting again.",
   "f76ea65218a25f9f": "SSH verification required",
-  "0332c0ddc62c35f1": [
+  "2facf67b74d49329": [
     "Enter the password or verification code required by",
     " ",
     {
@@ -11817,7 +11817,7 @@
         "v": "v"
       }
     },
-    ". Q3-lab passes your response to the local SSH process and keeps it in memory to reuse for this host. Q3-lab does not write it to disk."
+    ". Q3-Lab passes your response to the local SSH process and keeps it in memory to reuse for this host. Q3-Lab does not write it to disk."
   ],
   "1c26f62937f27d39": "SSH keys may replace a password, but your server can still require a verification code.",
   "542ef10ed251b050": "Fold command timed out.",
@@ -12743,7 +12743,7 @@
     " that address. Each app still needs your approval."
   ],
   "0433d09e488ada99": ["Connect to ", ["environment"], " first."],
-  "d7d4ad075adf1179": ["Update Q3-lab on ", ["environment"]],
+  "3a2597148f604e51": ["Update Q3-Lab on ", ["environment"]],
   "77270e69fabec88c": ["This device needs the View relay permission on ", ["environment"], "."],
   "a9698336bd4db2c3": ["Fix: ", ["fix"]],
   "36416b5a3acb3ea3": ["Turn on T3 Connect for ", ["environment"]],
@@ -12778,8 +12778,8 @@
   "9ec433045537acfc": "Check again",
   "88f60e3d23ebcdd8": "Checking T3 Connect…",
   "5492129175e04f8d": "Your T3 Connect account is out of tunnels.",
-  "af0cb551b460ba50": [
-    "Restart Q3-lab on ",
+  "49f66b53270517b0": [
+    "Restart Q3-Lab on ",
     {
       "i": 1,
       "v": "v"
@@ -12873,7 +12873,7 @@
   "4c55f95d7bf70897": "Could not read settings",
   "a88b5d1676f9a308": "Still connecting",
   "a57764994115b134": "Your saved settings could not be loaded.",
-  "9eb8649658411155": "Q3-lab could not confirm this workspace.",
+  "697df69053360529": "Q3-Lab could not confirm this workspace.",
   "cc423ba542c74378": "Reload",
   "148cf2b3cf1dc68a": "Clipboard API is unavailable while copying the sign-in code.",
   "462408c0af7ee994": "Failed to copy the sign-in code to the clipboard.",
@@ -13023,7 +13023,7 @@
   ],
   "7f07dbeb56cf7789": ["Could not check projects again. ", ["error"]],
   "37594e7aadec2c39": "Phone",
-  "13b38e668b181fb2": "Q3-lab app for iPhone and Android",
+  "86bdeeb5b8a47318": "Q3-Lab app for iPhone and Android",
   "d555ef79e7e50037": "Check T3 Connect",
   "13cf23e550bff7c3": "T3 Connect is on, but the app cannot reach this computer.",
   "2a87380f9cfca8b4": "Signed in. Share this computer so the app can reach it.",
@@ -13073,8 +13073,8 @@
   ],
   "e91952ce5869d80c": "now",
   "216ab7514aea1d61": "Start without an agent",
-  "0f70333953cf5ab5": [
-    "Q3-lab collects pseudonymous product usage data to improve the app. To opt out, see the",
+  "6569b3017311bc84": [
+    "Q3-Lab collects pseudonymous product usage data to improve the app. To opt out, see the",
     " ",
     {
       "t": "a",
@@ -13107,8 +13107,8 @@
   "41c978af6006ea19": "More agents in the ACP Registry",
   "2e2db5059c528f47": "Browse",
   "53d6f3510e1d2505": "Bring in your projects",
-  "eff4c4ce7ccd36d1": [
-    "Q3-lab can read your ",
+  "cce0f34688c5dcb7": [
+    "Q3-Lab can read your ",
     {
       "i": 1,
       "v": "v"
@@ -13133,7 +13133,7 @@
     },
     " history"
   ],
-  "c53a62396c4a2013": "Use Q3-lab on your phone",
+  "0dd081fb235afa44": "Use Q3-Lab on your phone",
   "37c66042ce1906da": "Scan with your phone to get the app.",
   "1b4364ef89b07f35": "Could not check T3 Connect.",
   "7b10d40dd15938e5": "Your phone can reach this computer. Sign in to the app with the same account.",
@@ -13237,7 +13237,7 @@
   ],
   "ea8745cfdf25286d": "Clear cookies",
   "2f7b5572591cd41e": "Clear cache",
-  "7ddba3ea8f8bf63e": "Preview is only available in the Q3-lab desktop app.",
+  "bfeecaa8eea40623": "Preview is only available in the Q3-Lab desktop app.",
   "4c3c081c81a78125": "Pair this client again with preview access to control browser previews.",
   "62b5ae473fdf126c": ["Remove ", ["url"], " from history"],
   "88520f583bd9918c": "Hide details",
@@ -13306,7 +13306,7 @@
   "b0a1af4e89b4e8f3": "Could not capture the picked element",
   "41ac21fdaa637d6d": "The annotation was kept without the screenshot.",
   "9549a160004549ab": "Page didn't load. Pick is unavailable until the page renders",
-  "f47c52694849329d": "This tab is open in the Q3-lab desktop app.",
+  "ff6e4447df64ce90": "This tab is open in the Q3-Lab desktop app.",
   "f106196e1bc1a00a": "Unable to pop out preview",
   "0e3e43dd1a4b9723": "Floating browser preview",
   "8e68e7854bab1b9f": "Close popped-out preview",
@@ -13337,23 +13337,23 @@
   "38227f5b6b4c543f": "Open this prompt",
   "167cf684e9d85641": "It opens as a draft. Nothing runs until you press Send.",
   "7c0f0bd5e505a698": "Open this thread",
-  "f36db0ae0b94b8e1": "It opens in Q3-lab if you're connected to the machine it runs on.",
+  "9e7339269c00da1b": "It opens in Q3-Lab if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "Opens one of your threads.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Model ", ["model"]],
-  "5eed6037b8ec129d": [
+  "56b78ce0cee1beac": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Q3-lab removed ",
+          "Q3-Lab removed ",
           ["count"],
           " hidden character. Read the prompt before you send it."
         ],
         "other": [
-          "Q3-lab removed ",
+          "Q3-Lab removed ",
           ["count"],
           " hidden characters. Read the prompt before you send it."
         ]
@@ -13364,7 +13364,7 @@
   "60abb7032bfcfda5": "Open in desktop app",
   "74da45ffb53c3ab1": "This prompt had hidden characters, it may be malicious",
   "2053d7c11214c657": "Continue here",
-  "b5f11fb57d9d8e84": "Get Q3-lab",
+  "7968542141500331": "Get Q3-Lab",
   "d2e48075c05360e5": "Remember my choice",
   "f3498c9e655a4498": [
     "The link asked for ",
@@ -13379,7 +13379,7 @@
     " does not offer here, so its default model is used."
   ],
   "4b20f4873b1cf837": "None of your machines can start a thread without a project right now.",
-  "674b571f149f91c9": "This machine cannot clone from a link. Update Q3-lab on it, or clone the repository from the command palette.",
+  "773785cf07856646": "This machine cannot clone from a link. Update Q3-Lab on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "The clone started, but its project did not appear.",
   "59be9c259fa76f57": ["Cloning ", ["repository"]],
   "1fe57bd1a1dcff23": "Open this link again when the clone finishes.",
@@ -15090,7 +15090,7 @@
   "a29603c0eaad2794": "Search pull requests, or label:bug",
   "15ee8bc75c1646fe": "Select a pull request first",
   "73b5306b70c02abc": "Loading pull requests…",
-  "5909adec1397827b": "Update your Q3-lab servers to browse pull requests.",
+  "56eac99c3aa1d809": "Update your Q3-Lab servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Showing the last pull requests loaded."],
   "0dbb6316a2cd3f42": "Updating pull requests",
   "46980a32845968e2": "Loading more",
@@ -15517,7 +15517,7 @@
   "20f3cb39c1f669d7": "Could not disable ACP provider",
   "47d6ece51d3ebbb2": "Could not log out of ACP agent",
   "d625821545e3ae43": "Native sessions",
-  "816e7cece91ba1ff": "Resume agent-owned conversations as Q3-lab threads.",
+  "cdf3201b09db2079": "Resume agent-owned conversations as Q3-Lab threads.",
   "e516960215bf709e": "Add a project before importing sessions.",
   "8b3cdd5bc557db66": "Logging out",
   "5271f62a8c9e39ef": "Log out",
@@ -15901,8 +15901,8 @@
   "cd5e05a529847cb4": "Could not open System Settings. Try Allow again.",
   "47fc369e9a4a7dd4": "Full Disk Access",
   "a7d90441942c4c42": ["Read ", ["browser"], "'s cookies for this import."],
-  "c7c1856fcd29b742": "Access is still required. Quit and reopen Q3-lab if you just allowed it, then retry the import.",
-  "35586f18eb2703de": "If access doesn't update after you allow it, quit and reopen Q3-lab, then retry the import.",
+  "0bfef30b0e268a56": "Access is still required. Quit and reopen Q3-Lab if you just allowed it, then retry the import.",
+  "da8aa8dace00ba06": "If access doesn't update after you allow it, quit and reopen Q3-Lab, then retry the import.",
   "e4955b221bd7c8ed": "You've reached the profile limit. Choose an existing profile to import into.",
   "85ad4f28189b521f": "From",
   "d61bde17529b8cf1": "Into",
@@ -15979,21 +15979,21 @@
     " is open, so its cookies can’t be read yet. Quit it, then continue."
   ],
   "33e46d95a6e43975": "I’ve quit it",
-  "a01d71ebd3f1a0c3": [
-    "Let Q3-lab read ",
+  "1adbd164642122b6": [
+    "Let Q3-Lab read ",
     {
       "i": 1,
       "v": "v"
     },
     "’s cookies"
   ],
-  "aac65519305ca94a": [
+  "4bac9f4b9089e509": [
     "To import cookies from ",
     {
       "i": 1,
       "v": "v"
     },
-    ", Q3-lab needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
+    ", Q3-Lab needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
   ],
   "defcbc970d66a405": [
     "Import from ",
@@ -16044,7 +16044,7 @@
   "23c1cb8450787fa4": "Preparing changes…",
   "e5303c69b96c06dc": "Review changes",
   "c2ab637b0bf64772": "Connecting to your desktop…",
-  "9ac383c431c7837b": "Restart Q3-lab to finish connecting your shortcut.",
+  "f35e53577c5e66b0": "Restart Q3-Lab to finish connecting your shortcut.",
   "85474a0da7454f91": "Use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location.",
   "b62fb1454a000d47": "Use your desktop's shortcut settings file. On Omarchy, use your own bindings file, not its defaults.",
   "1fea9b88e86bfcea": ["Backup: ", ["path"]],
@@ -16058,10 +16058,10 @@
   "256a718904049152": "Shortcut",
   "8e69f303e7e62311": "Press your shortcut. Esc cancels.",
   "8ab8ef3dc5c9ccbe": "Only these changes will be saved. We'll keep a backup.",
-  "6c194c54681dce12": "Allow Q3-lab to read your desktop settings. You'll review any changes here before saving.",
+  "ab46b3956ae1b5ec": "Allow Q3-Lab to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "Troubleshooting",
   "b472a7b2482b54bf": "Settings file",
-  "454dadc69f3d0bdb": "Q3-lab also reads any files included by this file.",
+  "d89f1dfc1b1a3301": "Q3-Lab also reads any files included by this file.",
   "527020f2ae8b43af": [
     "Linked to ",
     {
@@ -16074,8 +16074,8 @@
   "e1fcc4b74faaae02": "Remove shortcut…",
   "efa55bbb1d3aa45e": "Review changes",
   "3e02b74615e20d82": "Manual setup",
-  "84d79ece68b14d65": [
-    "Turn capture off in Q3-lab to stop it. Remove the shortcut from ",
+  "b62808dd607f64e6": [
+    "Turn capture off in Q3-Lab to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "v": "v"
@@ -16091,7 +16091,7 @@
   "647aa17e2ff223b1": "Remove connection",
   "182883a609f139c2": "Continue with ChatGPT",
   "6b9b6ebc5d641bc1": "Your ChatGPT plan is connected",
-  "43ae67b3665f6f20": "Eligible usage in Q3-lab uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+  "72638779cfce0acb": "Eligible usage in Q3-Lab uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16106,12 +16106,12 @@
   "b7c829ad7ed4d049": "Could not install q3lab",
   "dbc8f2bc64b47b83": "Could not remove q3lab",
   "469962c547ce4300": "Could not add q3lab to PATH",
-  "9449a817cf260177": [
+  "edf8fdf43bfff576": [
     "Another q3lab at ",
     ["path"],
-    " runs first in a new terminal. Remove it to use Q3-lab's."
+    " runs first in a new terminal. Remove it to use Q3-Lab's."
   ],
-  "d7439ac8c7880410": ["Run Q3-lab's CLI as `q3lab` from any terminal in WSL (", ["distro"], ")."],
+  "f5850cb4ea40b104": ["Run Q3-Lab's CLI as `q3lab` from any terminal in WSL (", ["distro"], ")."],
   "985671631c3dd1db": [
     "Installed in WSL (",
     ["distro"],
@@ -16126,7 +16126,7 @@
     ["path"],
     ", which is not on your PATH yet. Add its folder to your PATH to run `q3lab`."
   ],
-  "7fc53d8f8376aacc": "Run Q3-lab's CLI as `q3lab` from any terminal.",
+  "3dd6ab331239b6c5": "Run Q3-Lab's CLI as `q3lab` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -16235,10 +16235,10 @@
   "73e395d4cb08ad28": "Installing Codex.",
   "2d911c334e9f2a0d": "Checking Codex.",
   "cbbe7293960a5d6f": ["Using your installed Codex · v", ["version"], "."],
-  "4ebf952f7c0be94f": ["Managed by Q3-lab · v", ["version"], "."],
+  "438dd6a093c35013": ["Managed by Q3-Lab · v", ["version"], "."],
   "ce84e0c74d921247": "Using your installed Codex.",
-  "cddbb81589a44be6": "Managed by Q3-lab.",
-  "2c0de47c4c46049b": "Q3-lab downloads and manages Codex for you.",
+  "4ef8801bb0b6aafd": "Managed by Q3-Lab.",
+  "e625c5da8ac5e57c": "Q3-Lab downloads and manages Codex for you.",
   "66f98835467ce801": "Finishing sign-in...",
   "222f13f4adfb81ed": ["Continue as ", ["email"], " on OpenAI."],
   "ba40572040ee5f0f": "Finish signing in in your browser.",
@@ -16259,7 +16259,7 @@
   "06356117a40f80ea": "Reconnect account",
   "564d9e9e3de4ea8d": "Could not read Codex setup status. Reconnect and try again.",
   "9a12ec418f919ea5": "Binary path",
-  "9dca4dd4d273a472": "Selected by Q3-lab.",
+  "e92ab6db9cbe1332": "Selected by Q3-Lab.",
   "5154ad8f04662671": "Codex binary path",
   "3dade534f028d632": "Could not read runtime path",
   "9fe8ab688d5a67b8": "CODEX_HOME path",
@@ -16281,11 +16281,11 @@
     },
     "."
   ],
-  "450c2c0928dedc82": "If sign-in doesn't return to Q3-lab, paste the URL from the final localhost page.",
+  "4c9225147d437d6a": "If sign-in doesn't return to Q3-Lab, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "Connect",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
-  "200f21d869384f05": "Use Q3-lab desktop for automatic return",
+  "c692d3373513e523": "Use Q3-Lab desktop for automatic return",
   "ee07cdc25d1562d0": "Update Codex",
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
@@ -16425,7 +16425,7 @@
   "4b3ae2362abf9fda": "WSL backend",
   "40054beb65cb31c5": "(default)",
   "d239ed7c6e542da6": "WSL only",
-  "b7bea84b0c47d084": "Run only the WSL backend. Q3-lab restarts when this changes.",
+  "8639d5553ac962e1": "Run only the WSL backend. Q3-Lab restarts when this changes.",
   "ba3bf51fa2a6ae22": "Run WSL only",
   "6a8d63ab52d247dd": "Use Tailscale Serve to expose this backend through a MagicDNS HTTPS URL.",
   "98d6a6eacdf5ff2b": "Enable Tailscale HTTPS",
@@ -16448,8 +16448,8 @@
   "a353886ba6693ab7": "Authorized clients",
   "320abbac2c297ca3": "Enable network access?",
   "e3f8e8aa11137a18": "Disable network access?",
-  "cb885ad02030ead7": "Let your other devices connect to Q3-lab over the network. Pair devices to give them access. Q3-lab will restart.",
-  "6eaf885dd35155cf": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Q3-lab will restart.",
+  "f2dce446daf52847": "Let your other devices connect to Q3-Lab over the network. Pair devices to give them access. Q3-Lab will restart.",
+  "0a0ae9102a760696": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Q3-Lab will restart.",
   "cbe80eca0e698d0a": "Restart and enable",
   "2628614d596fcd69": "Restart and disable",
   "a2d5eb6f5a1d67ea": "Turn off WSL and switch back to Windows?",
@@ -16458,12 +16458,12 @@
   "25514bc3306419ab": "Start the WSL backend",
   "05274816cd0b8669": "Run only the WSL backend?",
   "c3e67c8230a47a12": "Re-enable the Windows backend?",
-  "154a0a04d4b323a0": "Q3-lab will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
-  "dc6e75039040f17c": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Q3-lab until you re-enable WSL.",
-  "b3ceebe682103f6e": "Q3-lab will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
+  "3b9b40d544e3cf52": "Q3-Lab will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "9e8c7c20e0cedbfd": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Q3-Lab until you re-enable WSL.",
+  "b2673ab0d2087941": "Q3-Lab will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.",
-  "3192ebf0874e0991": "Q3-lab will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
-  "bb978975365e33d5": "Q3-lab will restart and bring the Windows backend back up alongside WSL.",
+  "a3ca1c0bef5963e4": "Q3-Lab will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "e7867a1962f8a089": "Q3-Lab will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "Use only WSL",
   "c920939b5c6dd8af": "Run both backends",
   "81c78109f4ae0e38": "Switch to Windows",
@@ -16493,10 +16493,10 @@
   "5efa21c55ba2ac54": "This connection can create access links but cannot view authorized clients.",
   "40335d08877bc746": "Applying…",
   "84fc63fcbcce915e": "Disable Tailscale HTTPS?",
-  "9d2f4adecc032394": "Q3-lab will restart the local backend without Tailscale Serve.",
+  "5dc289acf8c16ba3": "Q3-Lab will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "Restarting…",
   "cd7ad8d91a063d09": "Set up Tailscale HTTPS?",
-  "e6461aa09b834046": "Q3-lab will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
+  "327cb4288ed6f6ff": "Q3-Lab will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "HTTPS port",
   "7f4f2ba57d3d1c76": "Enter a port from 1 to 65535.",
   "82af9c66caf2f40c": "HTTPS endpoint",
@@ -16528,10 +16528,10 @@
   "60edca873aeab5aa": "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
   "63e94f9165c2d8be": [["amount"], " on ", ["environment"]],
   "5e566004b35a229c": ["Reclaiming ", ["amount"], " on ", ["environment"]],
-  "588e5a1bf1a425d1": ["Q3-lab there restarts and is back in about ", ["minutes"], " min."],
+  "dec7b7e735f43d0c": ["Q3-Lab there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Could not reclaim space on ", ["environment"]],
-  "9efd024f13db6138": [
-    "Restarts Q3-lab there. It will be offline for about ",
+  "86878103e355174f": [
+    "Restarts Q3-Lab there. It will be offline for about ",
     ["minutes"],
     " min."
   ],
@@ -16551,8 +16551,8 @@
     },
     "?"
   ],
-  "c2f7bb2894f19e19": [
-    "Q3-lab on ",
+  "06dec839b2fa0234": [
+    "Q3-Lab on ",
     {
       "i": 1,
       "v": "v"
@@ -16669,7 +16669,7 @@
   "e2ac02a6e1c73828": ["Failed to send ", ["signal"], "."],
   "ce6972cd8f367f64": ["Could not send ", ["signal"]],
   "ffdd21efa04271ce": "Process already exited",
-  "7e46b5accee7441a": "The process is not a child of the Q3-lab Server. It might already have exited.",
+  "f312b7b378c2d030": "The process is not a child of the Q3-Lab Server. It might already have exited.",
   "ed33043f6024489c": "Connect an environment to see diagnostics.",
   "09dcfad3da6317c4": "Checking diagnostics access…",
   "3eb589386105b027": "Live Processes",
@@ -16684,7 +16684,7 @@
   "d489f6ab9a0ef0cd": "Resource History",
   "2f19f17367b3ab23": "Refresh resource history",
   "cb4cf9fd738f6d4d": "CPU Time",
-  "243df1aa1c507a5e": "Approximate active CPU time for the Q3-lab server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
+  "ca6ebf99caee72aa": "Approximate active CPU time for the Q3-Lab server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "Samples",
   "c3b9d0afcb711282": "In-memory process samples retained by the server. The server samples only while diagnostics is open, and this resets when the server restarts.",
   "6fc1033f8bf7f4ed": "Interval",
@@ -17152,9 +17152,9 @@
   "82af8a0e0d14fc69": "Custom search URL",
   "31d7676b713825e4": "Use %s where the search terms go.",
   "a34a786b38317a5a": "Enter an http or https URL containing %s. Searches use DuckDuckGo until then.",
-  "360dec58938413c5": "Clicking a pull request link opens it in Q3-lab. Turn off to open pull request links like any other link, on your git host.",
-  "6f862b875adce8c9": "Reset open pull requests in Q3-lab to default",
-  "f1eb1715d8af8bc5": "Open pull requests in Q3-lab",
+  "f88e4b0a9c1989cb": "Clicking a pull request link opens it in Q3-Lab. Turn off to open pull request links like any other link, on your git host.",
+  "3c01e8e9c19927ad": "Reset open pull requests in Q3-Lab to default",
+  "07322e7dce366de5": "Open pull requests in Q3-Lab",
   "62017ef7b25bf4cd": "Device settings not saved on all environments",
   "1fa14cc049b3d8bc": ["Could not update ", ["environments"], "."],
   "b54d5742ca89d371": "Update",
@@ -17381,7 +17381,7 @@
   "0d1271defa812dae": "Open keybindings.json",
   "ba861fd9cbf4595e": "Connect an environment to change keybindings.",
   "d2579ef5c9a5da83": "This connection can view keybindings but cannot change them.",
-  "cfc87385eaa63e17": "Q3-lab does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+  "db64ff95be5744c1": "Q3-Lab does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "The most recent matching binding wins when both conditions can apply.",
   "bc73d7a0c9ccc021": "Fix the expression above to continue editing visually.",
   "7189314b73d9fe61": "Unassigned",
@@ -17393,8 +17393,8 @@
   "67b629d0f2dcabdb": "When I ask",
   "7649181bd2173f19": "Automatic",
   "a0027242afc82925": "Agents send no feedback to the T3 team.",
-  "9975a49606d0d89d": "When you ask, agents show you a short report about Q3-lab and send it to the T3 team if you approve.",
-  "4a5275bc4f4c0df4": "Agents also report Q3-lab problems they hit on their own, such as a T3 tool that failed.",
+  "248d3929536423aa": "When you ask, agents show you a short report about Q3-Lab and send it to the T3 team if you approve.",
+  "ab33686a55377a53": "Agents also report Q3-Lab problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Turn off boring sidebar",
@@ -17410,7 +17410,7 @@
   "0fe6e693462795bc": "beta thread group tint colour background highlight sidebar",
   "53d1365efb943e75": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to T3 Connect to use guest links.",
   "8d64869059ad6f90": "Guest links",
-  "fb7a870f4cc83664": "Run multi-step workflows from files in the workflows folder of this server's Q3-lab home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
+  "b0610d6a145c8c08": "Run multi-step workflows from files in the workflows folder of this server's Q3-Lab home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "1c1929d5704758d3": "Linked environments",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "How many skipped runs each workflow keeps in its history. Older skipped runs are deleted; runs that did something are always kept.",
@@ -17420,10 +17420,10 @@
   "8c876bf61f962449": "Show a predicted next message in the empty composer after a turn, for providers that support it. Tab uses it on web and desktop, Space on mobile. Each is an extra cached request on your plan. Open threads may need a restart to pick up a change.",
   "ab8c13ed56c1c28b": "Suggest next prompt",
   "bfe8496c33b2169d": "Background compaction",
-  "795da54d2990244a": "Agents reach HTTP MCP servers through Q3-lab, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "15c2210a6b586520": "Agents reach HTTP MCP servers through Q3-Lab, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
-  "1807a515bdfeda82": "On a Mac, clone new worktrees from a checkout cached in the Q3-lab home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "c6f69c072a8d9f0c": "On a Mac, clone new worktrees from a checkout cached in the Q3-Lab home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "Fast worktree checkout",
   "c883c4e2a030429c": "The selected machines use different agent feedback modes.",
   "81db114dcfa23e26": "Agent feedback",
@@ -17437,7 +17437,7 @@
     },
     ". Turning it off stops every guest link."
   ],
-  "5d072a13bd8a345e": [
+  "a30412d911c48efd": [
     "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
@@ -17453,7 +17453,7 @@
       "i": 2,
       "c": "Devices"
     },
-    ". An alpha that may change or break. Q3-lab never installs Simlock."
+    ". An alpha that may change or break. Q3-Lab never installs Simlock."
   ],
   "3836976622328d61": "What agents here may do there",
   "b20c269e7ad96f42": "An agent never gets more access there than its own mode here. Below full access, it can change only threads this link started, not that machine's own threads, projects or settings.",
@@ -17541,7 +17541,7 @@
   "03860d65c4052ab5": "Checking which machines are already linked…",
   "6ae265d3fb660da8": "Could not load linked environments",
   "0b6c86f601844b68": "No linked environments",
-  "54c9d1994c89f58c": "Link another machine running Q3-lab, such as a VPS, so agents here can launch and drive threads there.",
+  "9389918765f46f0e": "Link another machine running Q3-Lab, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " could not get a pairing code from ", ["target"]],
   "bd3cdefd7c725f7f": "Enter its address and a pairing code from it instead.",
   "0e731b3862330fb5": "Could not link the environment",
@@ -17566,8 +17566,8 @@
     " ends too if it answers."
   ],
   "0c2beb684fd0c722": [["label"], " did not answer"],
-  "8b95b786b510b933": [
-    "Revoke \"Q3-lab · …\" in ",
+  "1b9845190acacbcf": [
+    "Revoke \"Q3-Lab · …\" in ",
     ["label"],
     "'s Sharing & access to end the session there too."
   ],
@@ -17587,25 +17587,25 @@
   "0437f14dc850d81d": [["environment"], " load preference"],
   "a49a651079f9664d": "New threads in shared projects start on the machine with the most free CPU and memory, weighted by each machine's preference.",
   "eee9cceb562f819c": "Couldn't change this setting.",
-  "d67c56e3e247e528": "Run agents on this computer. Turn off to use Q3-lab only with remote environments.",
+  "a180df3a8269b653": "Run agents on this computer. Turn off to use Q3-Lab only with remote environments.",
   "6dae9abc78e31699": "Turned off. Agents only run in remote environments.",
   "c876a52d35e9bda6": "Local environment",
   "98f22d2462790e6b": "Turn off local environment?",
   "b0923967c1b81c03": "Turn on local environment?",
-  "83379436b7af88be": "Q3-lab will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
-  "5d552bef6f7fde7b": "Q3-lab will restart and start running a server on this computer again.",
+  "0d3dfc2ff5987904": "Q3-Lab will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "8b1fd52ee0abf961": "Q3-Lab will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Restart and turn off",
   "6cf55bab5d92fa90": "Restart and turn on",
   "46d479d1b152442f": ["Saved ", ["server"]],
   "d4a54e392cc7b9aa": ["Added ", ["server"]],
   "f59c4eab59b5c8dd": "Add an MCP server",
   "d3262164682ff1f5": ["Edit ", ["server"]],
-  "bd7b63f6f3ecd5da": ["Add ", ["server"], " to Q3-lab"],
-  "8f4f359811d28693": "How Q3-lab reaches it",
+  "55cb381539c54aab": ["Add ", ["server"], " to Q3-Lab"],
+  "191e89b9f89f7717": "How Q3-Lab reaches it",
   "b9c4c7d3dfe7987e": "Client registration",
   "e97d4e7821636f8b": "Saved. Type to replace it.",
   "29dd981bf838aad1": "Only if the client has one",
-  "d9d9566788876e8d": ["Q3-lab doesn't keep these settings: ", ["settings"], "."],
+  "3d375ab51d28f1f9": ["Q3-Lab doesn't keep these settings: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Header name",
   "1894118c5ac15892": "Variable name",
   "3bcdb4aa83c99ebf": "Value",
@@ -17613,7 +17613,7 @@
   "9d81377ebcc1ad8c": ["Value of ", ["name"]],
   "305dbd9eab931373": "Remove header",
   "a8f1086a51ee475d": "Remove variable",
-  "5c7b4df5e4df5c1b": "Every agent gets it from Q3-lab. The agent's own config stays as it is.",
+  "4eb4ae217e08bb88": "Every agent gets it from Q3-Lab. The agent's own config stays as it is.",
   "c6441dec648218e1": "Every agent in this environment gets it.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Arguments, one per line",
@@ -17633,15 +17633,15 @@
   "8bc4b2121710b2ea": "Client registration",
   "5f35cdb6701a255d": "Automatic",
   "503855211a14e0ae": "Manual",
-  "da64fb8ffa98d5be": "Use a client you registered with the server, for servers such as Google's that don't let Q3-lab register one.",
-  "dcfdbe1bd817a450": "Q3-lab registers a client itself when the server signs in with OAuth and allows it.",
+  "9015916c7f664dd0": "Use a client you registered with the server, for servers such as Google's that don't let Q3-Lab register one.",
+  "5e617be60a16c467": "Q3-Lab registers a client itself when the server signs in with OAuth and allows it.",
   "43c1f0f9ff920a00": "Client ID",
   "c684ff9c409fc8c0": "Client secret",
   "2645be659a9140fb": "Issuer, if not the server's own",
   "7cdd2d273988c65d": "Token endpoint, if not on the issuer's address",
   "ef9d2fa913e924e7": "This MCP server no longer exists.",
   "27b44316eab62b46": "Add server",
-  "7b0e03b95a8a8e31": "Q3-lab already has a server with this name.",
+  "44064334478aaa5c": "Q3-Lab already has a server with this name.",
   "d5ae1220fef464ca": "Use lowercase letters, digits, - and _, starting with a letter.",
   "b8f689eb90bde889": "Enter the command that starts the server.",
   "5997d8db800cf069": "Enter the server's URL.",
@@ -18129,7 +18129,7 @@
   "49c842ce00271970": "Path to the Kiro CLI binary.",
   "8c50f508a32ef536": "Path to the Muse Code binary on this environment. Sign in with muse login on that host.",
   "55c5e772a15a272b": "Path to the OpenCode binary.",
-  "a7e15a664c19cfad": "Leave blank to let Q3-lab spawn the server when needed.",
+  "ba1b4a9828fb5b79": "Leave blank to let Q3-Lab spawn the server when needed.",
   "85ed7d87f9d82e97": "Stored separately on the host.",
   "05100e67460b0231": "Path to the Pi coding agent binary.",
   "0cd1d572e8d4d0de": "Additional CLI arguments passed to pi --mode rpc on session start.",
@@ -18178,7 +18178,7 @@
   "e466d65f3252de93": ["Could not update ", ["provider"]],
   "f3d22b20bb1626fd": "The provider update command could not be started.",
   "bf8dc75bfb03ff52": "Could not update provider instance",
-  "e32db819efa884c9": "This environment does not support this setting. Update Q3-lab on it.",
+  "c2fea861fac8d4a4": "This environment does not support this setting. Update Q3-Lab on it.",
   "169deb753849aaea": ["Remove the ", ["provider"], " provider instance?"],
   "c7cbf68c5346e288": "Could not delete provider instance",
   "e2b388715f77b641": "Provider deleted, but managed files remain",
@@ -18246,7 +18246,7 @@
   "5970e844f127f37f": "Remove downloaded runtime",
   "b539d9ac22f1d10e": "Retry setup status",
   "47707c446d5d4f6b": "Skip for now",
-  "ef8e226fd91f3e4f": "Welcome to Q3-lab",
+  "808c98c55b637334": "Welcome to Q3-Lab",
   "b745d481a18e6108": "Off",
   "66767f7dc1521327": "Read PRs",
   "37db37a785bc7fb1": "Read and act",
@@ -18256,7 +18256,7 @@
   "e91d7f236678f00d": [["environment"], " pull request routing"],
   "ae4761ddc038b102": "Machines you trust here can read PR data through each other's source control access. Enable both machines. Read and act may use broader permissions than the machine that owns them. This applies only to this device.",
   "add9fe899cdbb545": "Connect to this environment to rename it.",
-  "626c3c8275cded06": "Update Q3-lab on this environment to rename it.",
+  "5827f98866d8d646": "Update Q3-Lab on this environment to rename it.",
   "d9b307729a2ddeaf": "Machine name",
   "7a5b4572ef7aeae7": "Rename environment",
   "5316e9d9a5da0eb9": [["value"], "s"],
@@ -18281,7 +18281,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "04d37f34626cd0db": "Q3-lab process",
+  "cb9866523520d69e": "Q3-Lab process",
   "addc78bb457301d6": "Storage bytes",
   "dbcb24b060cb8669": "Logical bytes",
   "002cdca641ce0cb6": "All I/O bytes",
@@ -18417,7 +18417,7 @@
   "cd6fd6913adfa373": "Count",
   "4d05417a58dd4fc2": "No instrumented application I/O has been recorded yet.",
   "ca04162de1fbce83": "Refresh telemetry snapshot",
-  "55eebd4e542ba754": "Q3-lab system footprint",
+  "0a44a791e48bebac": "Q3-Lab system footprint",
   "68adbf70a881158a": "Live native counters for the server, providers, terminals, desktop processes, and the monitor itself.",
   "d8aa38c63052c605": "Retry monitor",
   "1486685f8451aff4": "Host state",
@@ -18434,7 +18434,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logical bytes by operation",
-  "075e5b58e0c182ea": "Native counters identify which process is reading or writing. These application-level counters identify known Q3-lab operations so process spikes can be correlated with specific persistence and logging paths.",
+  "6149080455c1914b": "Native counters identify which process is reading or writing. These application-level counters identify known Q3-Lab operations so process spikes can be correlated with specific persistence and logging paths.",
   "e3349eb2353ee27c": "Approval for new devices is off, so a revoked device signed in to your T3 Connect account can connect again on its own.",
   "080160002915c666": "Require approval for new devices",
   "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
@@ -18460,7 +18460,7 @@
       }
     ]
   ],
-  "35f115a61a28badf": [["label"], " server"],
+  "b075de3961119a13": [["label"], " server"],
   "7c16da895b8f6c2a": "Update",
   "b0c86b3130480d20": ["Switch off ", ["label"]],
   "84cc62623bcaa084": ["Switch on ", ["label"]],
@@ -18501,7 +18501,7 @@
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
   "e4b3bb4462af14cd": "This environment was removed from T3 Connect. Run `q3lab connect link` on the host to link it again.",
-  "b964ae182d8c3114": "Run `q3lab connect link` on the host, then restart Q3-lab there.",
+  "acb8f21141d7062d": "Run `q3lab connect link` on the host, then restart Q3-Lab there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -18629,7 +18629,7 @@
   "4f24fa4f183c947d": "Invalid interval",
   "20ff7cde5d7004c3": "Enter an interval of at least one minute.",
   "5e234c337a1af33b": "Once is not available here",
-  "f1ece3c4a0c9d82e": "This environment runs an older Q3-lab. Update it to schedule a one-time task, or pick another schedule.",
+  "6afc5884e1cf3f67": "This environment runs an older Q3-Lab. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "Checkout path is required",
   "cab08d42617e77cc": "Enter the path of the checkout to run in.",
   "e9cb2528597b7ea5": "Could not save scheduled task",
@@ -18774,8 +18774,8 @@
   "64f4418aeb64d5dc": "Add a 1Password account, then pick it as the source of a provider variable.",
   "89f807b5e63060fe": "Toggle account visibility",
   "c65abbd37077ac5b": ["Unsupported provider (", ["kind"], ")"],
-  "e36b59565a044e1a": [
-    "Update Q3-lab on ",
+  "a8fbc585d28c3d8a": [
+    "Update Q3-Lab on ",
     {
       "i": 1,
       "v": "v"
@@ -19109,9 +19109,9 @@
   ],
   "f21837892a7c1322": "See your agents, import projects, and set up your phone.",
   "4caaafb5bd6e5556": "Legal",
-  "93e4b60eaaf1d7d9": "How we handle your data, including the pseudonymous product usage data Q3-lab collects.",
+  "8357decbefb8b438": "How we handle your data, including the pseudonymous product usage data Q3-Lab collects.",
   "839480a750be0623": ["How we handle your data. ", ["telemetryOff"]],
-  "731630de0681943b": "Notices for dependencies, assets, and optional tools used by Q3-lab.",
+  "841c675a7fe27fa7": "Notices for dependencies, assets, and optional tools used by Q3-Lab.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19474,7 +19474,7 @@
   "7c4ba57761477cff": "Couldn't allow app text capture",
   "f39eb68f8fe1edc6": "Could not check this shortcut.",
   "33de3826e1268c6a": "Press your shortcut. Esc cancels.",
-  "bc0fb1360df9ef2b": ["Q3-lab already uses this for \"", ["command"], "\"."],
+  "83394a40b436d6e1": ["Q3-Lab already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "Checking shortcut…",
   "8babdbdd84de9c84": "Ready to save.",
   "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
@@ -19513,7 +19513,7 @@
   "2d192f49e02b8859": "Access",
   "17c269657b2c23a1": "Shortcut",
   "1815b62081d354ef": "Install the extension",
-  "4b2dbae1d4cb0796": "The Q3-lab GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+  "0152b0700b9d20e3": "The Q3-Lab GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "Extension installed",
   "82803d4b15897dd5": "Save your work, then sign out and back in. Your setup will be waiting here.",
   "7fa9827113b721e0": "Update the extension",
@@ -19521,13 +19521,13 @@
   "c0b46f14d6e28750": "Allow GNOME extensions",
   "18d968335ebca0e2": "Open GNOME Extensions and turn on extensions, then check again.",
   "9f3f07294dea7d56": "Enable the extension",
-  "87be467e0121772a": "Enable Q3-lab SnapShots to start capturing windows.",
+  "b98c494807360e88": "Enable Q3-Lab SnapShots to start capturing windows.",
   "a89203266254bb69": "Capture is ready",
   "f9e09253d998c3a3": "Next, choose your shortcut.",
   "76a265aaea458a65": "Automatic capture isn't available",
   "a34017c7bb90d72b": "Use Take snapshot from the command palette to choose a window.",
   "9368ba432b822921": "Couldn't set up the extension",
-  "d93a7cb6d66a4b7e": "Check Q3-lab SnapShots in GNOME Extensions, then try again.",
+  "c1ac6ac0d71ca963": "Check Q3-Lab SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "Let's try that again",
   "b2ade4e31e35e148": "Couldn't check snapshots. Try again to continue.",
   "40ad1b4baf743921": "Check capture access",
@@ -19536,7 +19536,7 @@
   "0cc7fef8947a1735": "Try reinstalling the capture helper, then check again.",
   "09b4a36d585552d2": "Update the capture helper",
   "b360e6afc4560223": "Allow snapshots",
-  "2052eb7f0794786b": "Q3-lab's capture helper lets you capture other apps and return to your draft. It's included with Q3-lab.",
+  "6148afebe063efd3": "Q3-Lab's capture helper lets you capture other apps and return to your draft. It's included with Q3-Lab.",
   "1c17416799e52ded": "Choose a window each time",
   "83c414f0c86928ae": "Your desktop doesn't support automatic capture. You'll choose the window to capture instead.",
   "f23678ed61f02362": "Your desktop may ask for permission when you first capture.",
@@ -19567,7 +19567,7 @@
   "065d4e8c98bf7fd1": "Reinstall helper",
   "96f626130ea0ccc5": "Capture needs attention. Go back to check access.",
   "435b1ca4e061c17d": "Couldn't finish this step. Try again or check Advanced for help.",
-  "fc901c1d1a710265": "Included with Q3-lab. No download needed.",
+  "7069acf01b1b62d6": "Included with Q3-Lab. No download needed.",
   "e67452f247cc5272": "Disable extension",
   "199401965e68b97b": "Remove capture helper",
   "1da20f6040c60f86": [
@@ -20000,7 +20000,7 @@
   "4d6851557ad60082": "Uncommitted changes",
   "768b9a26068535b1": "Edited tracked files",
   "80efb3b748eec039": [["counts"], " on every machine"],
-  "fad493c0346e11e7": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Q3-lab home folder.",
+  "bf624a117e55981a": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Q3-Lab home folder.",
   "d8db23c37e3b4683": "Reset worktree location to default",
   "06488e13efb35ebc": "Worktree location",
   "95e2dbc011342486": ["Decrease ", ["label"]],
@@ -20378,7 +20378,7 @@
   "2d5c2ae988aab0e2": "That theme file is invalid.",
   "e0dba26c06830eb7": "Choose files",
   "7a0519cb192a9918": "Reading…",
-  "bfb5372b9c5fb01f": "Drop Q3-lab or VS Code .json files",
+  "a67726a5268fc222": "Drop Q3-Lab or VS Code .json files",
   "d9b33fc9ec6e71e5": "Add a theme",
   "bd980445dcea2bc1": "or import a file",
   "00980f2deaad3a4c": "Theme JSON",
@@ -20520,10 +20520,10 @@
   "7f29049c25857579": ["Signed out of ", ["server"]],
   "50c4ca8304c74866": ["Couldn't remove ", ["server"]],
   "e63d54d19bfab6c5": ["Removed ", ["server"]],
-  "b324e56ac8bada61": ["Remove ", ["server"], " from Q3-lab"],
+  "23fe447fca36340f": ["Remove ", ["server"], " from Q3-Lab"],
   "3945df5ce3096fc9": ["Sign out of ", ["server"]],
   "ca1bdac0c5379462": ["Check ", ["server"], " again"],
-  "217e3b05343351d9": ["Turn ", ["server"], " back on for agents in Q3-lab"],
+  "d818536fad685e3f": ["Turn ", ["server"], " back on for agents in Q3-Lab"],
   "68175de4e6df4d1d": ["Remove ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -20539,14 +20539,14 @@
   "30a9a76e5bc07697": ["Failed to start in ", ["provider"]],
   "ed16b7112186fcee": "Found in your agents",
   "ac0e43322ffe0fa7": "Show servers from",
-  "0b7be3e13f94f8be": "Already in Q3-lab.",
-  "791bcd755310a052": "Uses SSE, which Q3-lab doesn't support.",
+  "b29fa8d3b38a755d": "Already in Q3-Lab.",
+  "6e96ccdb641956ca": "Uses SSE, which Q3-Lab doesn't support.",
   "62f675cebd956a18": "Turned off",
-  "4fff65de5fde5d5c": "Turned off in settings. Q3-lab still holds its sign-in.",
+  "4f56d7a1d001b413": "Turned off in settings. Q3-Lab still holds its sign-in.",
   "0462bb0803bc46c8": "Local",
-  "3288dd49c1a3190d": "Runs on this machine. Q3-lab still holds its sign-in.",
+  "b1a9d102cc6c72f7": "Runs on this machine. Q3-Lab still holds its sign-in.",
   "4fb23f60717d69d3": "Plain HTTP",
-  "36471b54efecb8ca": "Plain HTTP to another machine; Q3-lab won't send it a sign-in. Q3-lab still holds its sign-in.",
+  "29c5b086ba5653cf": "Plain HTTP to another machine; Q3-Lab won't send it a sign-in. Q3-Lab still holds its sign-in.",
   "eb18941d08cbd941": "Unreachable",
   "56f2dbd498ad43c7": "Couldn't reach it to check for a sign-in.",
   "6e26e63dc5feafca": "Uses headers",
@@ -20556,7 +20556,7 @@
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
   "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
   "df44fd2648fe2216": "Runs on this machine; agents start it themselves.",
-  "d702f57ac52fb592": "Plain HTTP to another machine; Q3-lab won't send it a sign-in.",
+  "4d8705a1c005eaeb": "Plain HTTP to another machine; Q3-Lab won't send it a sign-in.",
   "87f474254f5564fe": "Turned off in settings.",
   "d7bf7c4fdd617190": "Checking your MCP servers…",
   "0b5843cf39b250c2": "Couldn't check your MCP servers",
@@ -20572,9 +20572,9 @@
   "1513719fec2eab1c": "Signed in",
   "09699211838572a5": "Needs sign-in",
   "4cfc9c05b5b568d7": "Other servers",
-  "6ab3fb5c947dd296": "Agents in Q3-lab will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
-  "9e66ebee63890d09": "Q3-lab signs out unless another configuration uses this sign-in.",
-  "f9bd5f5215ff399c": "Agents stop getting it from Q3-lab.",
+  "790544fc0c6cdcd4": "Agents in Q3-Lab will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
+  "d90ca1bcc47e21a4": "Q3-Lab signs out unless another configuration uses this sign-in.",
+  "ddbbcbaf6cf2fc77": "Agents stop getting it from Q3-Lab.",
   "ce3e67b64d87bb9c": "Signing out…",
   "7d15dc75ec276b91": "Reading your agents' configs…",
   "14f96c8b70800339": "Couldn't read your agents' configs",
@@ -20583,9 +20583,9 @@
   "3a47c1420ef44a91": "All agents",
   "e9f4c03a60bb16e0": "From",
   "1c5d25b5c3efcf91": "SSE transport",
-  "63b0c6712c4c36e8": "Added",
+  "ead94bed5b049572": "Added",
   "3b7f35692d960ae2": "Unsupported",
-  "858f84710fa8f024": "Add",
+  "8e769220f190801b": "Add",
   "885c3f0f158e54e3": "System monospace",
   "fcb3d30a4941a9ff": "Reset interface font to default",
   "cd06083d34011f56": "Everything outside code blocks and the terminal.",
@@ -20622,7 +20622,7 @@
   "f33eefd0ed491c5f": ["This app downloaded ", ["downloaded"], ", not ", ["version"], " or newer."],
   "203b0c7de6b8a59b": ["Switch to ", ["label"], "?"],
   "b12bea69716ccd10": "This app's updates are off here, so reinstall it yourself to switch.",
-  "d8f935e9765336e1": "If Q3-lab does not reopen after it restarts, open it again.",
+  "112dcf2661bbcbd9": "If Q3-Lab does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["Switch to ", ["label"]],
   "3f2a49a89d19f97d": [
     "Switch to ",
@@ -20804,13 +20804,13 @@
   "111dbc8f88feacff": "No languages match.",
   "003aa9115365f752": "Sort by",
   "736406a96ddadcd8": "Downloaded only",
-  "3cb2269b434704e4": [
+  "7e357a989e8790a9": [
     "We do not recommend managing multiple ",
     {
       "i": 1,
       "v": "v"
     },
-    " accounts in Q3-lab.",
+    " accounts in Q3-Lab.",
     " ",
     {
       "t": "a",
@@ -20818,7 +20818,7 @@
       "c": "More info"
     }
   ],
-  "deb4865e1f04fb2a": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Q3-lab is open.",
+  "61fc7963edcf87af": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Q3-Lab is open.",
   "0b5ab0399461fdbd": "Use existing",
   "790951b4fc82052f": "Test model",
   "a3eda37e8d337ebb": "Say a sentence. Cleanup is skipped, so you see exactly what the model heard.",
@@ -20891,7 +20891,7 @@
   "d0e96f3fe761fab8": "Custom API endpoint",
   "8666717172688da8": "Checking provider status",
   "e855a298a345f695": "Waiting for the server to report installation and authentication details.",
-  "0dd08b69546d164c": "This provider is installed but disabled for new sessions in Q3-lab.",
+  "5ca47c6634aee767": "This provider is installed but disabled for new sessions in Q3-Lab.",
   "0e32cc7d63961210": "Not found",
   "f07b905ec4f8c3cb": "CLI not detected on PATH.",
   "08edaeb8f59af541": ["Not authenticated · ", ["method"]],
@@ -20944,7 +20944,7 @@
   "12036a935185b94f": "Connect an environment to save this setting.",
   "a13bf104e9658b64": "Connect the selected checkouts, or update their environments, to reset this override.",
   "ccbf9b85953438d9": "Connect the environments to reset these overrides.",
-  "0b1ad30432cb58c1": "This setting no longer exists in the Q3-lab version this environment runs.",
+  "e19a2d9b2a507374": "This setting no longer exists in the Q3-Lab version this environment runs.",
   "bb07d11abf370eed": "Background policy details",
   "0a8e9faa011e7f80": ["Reset ", ["title"], " to default"],
   "c0b6755ebd063022": "Reset override to default",
@@ -21247,7 +21247,7 @@
   "5d79960ab601b701": "Choose shortcut",
   "2fbd421139ce3c29": "Go back",
   "c4828c33d09ed09c": "Go forward",
-  "86e0dd1e290ea68d": "Q3-lab home",
+  "14ac8ac5b0068057": "Q3-Lab home",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21265,7 +21265,7 @@
   "559c03ba240f117f": "This computer's server is not connected yet",
   "4f9941ad8ed5c541": "Try again when it connects.",
   "9a31dcf7a4717ebd": ["Could not add \"", ["name"], "\""],
-  "75f2d90188788102": "Q3-lab could not read the folder's path.",
+  "382f50f11a7ead73": "Q3-Lab could not read the folder's path.",
   "975137f883225ea8": "Only folders can be added as projects",
   "b1334089f58d4000": "Drop files on a thread to attach them.",
   "ba96aa0a018ba351": "Drop folders to add projects",
@@ -21285,17 +21285,17 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "07195af35e1ebed3": [
+  "f05c763a1ed50cce": [
     ["free"],
-    " left where Q3-lab keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " left where Q3-Lab keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "a2ef71d438eccb33": "Some tasks are waiting for a free CPU.",
   "17fa2f20e4ca5c3f": "Some tasks are waiting for disk reads or writes.",
-  "5e011b5f595b1c44": "macOS can include local agents and their tools in Q3-lab’s memory total.",
-  "e053cbf083faf16e": [
+  "cff555b0b95019b4": "macOS can include local agents and their tools in Q3-Lab’s memory total.",
+  "61d9c50765c61d7c": [
     "Local agents and their tools use about ",
     ["usage"],
-    ". macOS can include this in Q3-lab’s memory total."
+    ". macOS can include this in Q3-Lab’s memory total."
   ],
   "3bcac46e6636e88c": [
     [
@@ -21474,7 +21474,7 @@
   "f2b9f0ec0a0cdd88": "Could not start update download",
   "090e7070ddac5217": "Checking for updates…",
   "8c7ca771b5379228": "Could not update everything",
-  "ca67cbdbd472399b": ["Update Q3-lab to ", ["version"], " manually on this machine."],
+  "6ea4a5e0a368956a": ["Update Q3-Lab to ", ["version"], " manually on this machine."],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Update release notes",
   "9dd53d8800e2c835": "Intel build on Apple Silicon",
@@ -21591,7 +21591,7 @@
   "3d9a2f6b9c114039": "Providers",
   "f4baf8deafbb227d": "Skipped",
   "f938bb483eb3d189": "restarts last",
-  "d091414a4187a8ef": "update Q3-lab on that machine",
+  "323f15b4ac9b04b0": "update Q3-Lab on that machine",
   "4a537961b4c9ed6d": "not connected",
   "b65827a0bb2842d9": "needs a manual update",
   "034c3b83bc55849a": ["on the ", ["channel"], " channel"],
@@ -21858,8 +21858,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Not back after ", ["minutes"], " minutes"],
   "2d7f09fb99b5c4a9": "Update did not apply",
-  "1bc26a9330848733": [
-    "Q3-lab is still on ",
+  "fdb13074f27cc52b": [
+    "Q3-Lab is still on ",
     ["current"],
     ". Install ",
     ["version"],
@@ -21891,13 +21891,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", step ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", step ", ["number"]],
   "8d802467f2a7f93b": "Show agent usage?",
-  "bc08e39f234412c2": "Q3-lab reads these from each agent, system-wide. Pick which agents to allow.",
+  "5f6be535464d1b3a": "Q3-Lab reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Don't allow",
   "c23c1f8ee3808edb": "Allow",
   "bdce0ad68690fdc1": "Reads its session history, and its sign-in to match limits to your account and ask Anthropic for your reset credits.",
   "693a46777fff9c2c": "Reads its usage database, and its Go key to ask OpenCode for your Go limits.",
   "642b2fc0473884a4": "Reads its conversation history, and its sign-in to ask Google for your limits.",
-  "452cdd0ac4b0ac34": "Asks Grok Build for your account's usage, using the API key you gave Q3-lab.",
+  "8a6ede8d4080fc68": "Asks Grok Build for your account's usage, using the API key you gave Q3-Lab.",
   "dd05e52097323d6a": "Reads its session history.",
   "7c9ec5cf59c9dbda": "Ahead of pace: spending faster than the window elapses",
   "5c8b7faca2aff2b3": "On pace with the window",
@@ -21968,7 +21968,7 @@
       "v": "v"
     }
   ],
-  "2442cf6da9fd5549": "Q3-lab cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+  "d57251ddae7cc316": "Q3-Lab cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
   "8bd6f07136317c8f": "No provider on the selected environments reports subscription limits.",
   "d57eef71f53204b9": "Cost",
   "794c799ae95f95cd": "Unpriced",
@@ -22607,7 +22607,7 @@
   "16f1a3f1b6ae2035": "This thread is no longer there.",
   "4963c6955bddfb92": "Loading the thread…",
   "11dd359b78813cb2": "Workflows breadcrumb",
-  "8b5ad081ac33b211": "Environment",
+  "73ea543770559a2d": "Environment",
   "1cc2901cea59419c": "How to show workflows",
   "5a91caa9e89d9378": "Definitions",
   "97c2f81dfd3f97c7": "Workflows are off",
@@ -22812,7 +22812,7 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "f2befbd26a1e2efa": [
+  "b3635db46239a0eb": [
     "Reported: ",
     {
       "i": 1,
@@ -22823,7 +22823,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Q3-lab ",
+    ", Q3-Lab ",
     {
       "i": 3,
       "v": "v"
@@ -22862,20 +22862,20 @@
   "b71568956ab7ff02": ["Pin ", ["label"]],
   "4b3c32488aeb6888": ["This device's session on ", ["host"], " expired"],
   "4f999b756625e3c9": ["This device's access to ", ["host"], " was revoked"],
-  "ce07c0e057931ad8": ["Q3-lab on ", ["host"], " did not receive this device's sign-in"],
+  "b6f41c933c6c52cf": ["Q3-Lab on ", ["host"], " did not receive this device's sign-in"],
   "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
-  "626db428c7d36398": ["Q3-lab on ", ["host"], " rejected this device's sign-in proof"],
+  "099b568ab933f9bb": ["Q3-Lab on ", ["host"], " rejected this device's sign-in proof"],
   "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
-  "2a502aea28f02079": ["Q3-lab on ", ["host"], " did not accept this device"],
-  "140baf2ddd4e6aa3": ["Q3-lab on ", ["host"], " did not answer"],
+  "7652856bdf76d13b": ["Q3-Lab on ", ["host"], " did not accept this device"],
+  "358de37456e6e644": ["Q3-Lab on ", ["host"], " did not answer"],
   "0a2db33cb0391445": [
     "On ",
     ["host"],
     ", check Settings > Sharing & access or run `q3lab connect status`."
   ],
-  "ab97ad7d72cdac32": "Connect this device to the internet. Q3-lab reconnects on its own.",
-  "53c95dded597be4c": "Wait a moment. Q3-lab retries on its own.",
-  "a0f5d0a9fb2f6cdc": "If it keeps waiting, reload or restart Q3-lab on this device.",
+  "0b4a54839fe9f2c4": "Connect this device to the internet. Q3-Lab reconnects on its own.",
+  "8a3a935c2e1db02a": "Wait a moment. Q3-Lab retries on its own.",
+  "a63dc383225fdbf1": "If it keeps waiting, reload or restart Q3-Lab on this device.",
   "f121312ffb55e385": [
     "This device's session on ",
     ["host"],
@@ -22927,8 +22927,8 @@
     ["host"],
     " that grants the needed permissions."
   ],
-  "a5a5808bce57640e": [
-    "Q3-lab on ",
+  "769db4fa3e190d0e": [
+    "Q3-Lab on ",
     ["host"],
     " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
   ],
@@ -22937,7 +22937,7 @@
   "3db2fe8775c0c11c": "The environment session was revoked.",
   "dfed99393c514126": "This environment session has expired. Refresh the page or pair this device again.",
   "e86e515f1ecc08b7": "This environment session was revoked. Pair this device again to restore access.",
-  "2b553d13b1f0eb4f": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Q3-lab.",
+  "fe050befb4b7fef3": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Q3-Lab.",
   "34bb5bc6948a02bf": [
     "Could not load ",
     [
@@ -23091,7 +23091,7 @@
   "a7ed9f047a895afc": "Skip code blocks when reading",
   "c4bc14284dfb850e": "Preview",
   "327315889483ee44": "Play a short sample using the selected speech provider.",
-  "7251ebe132e20f2a": "This is Q3-lab. Your agent’s response is ready to read aloud.",
+  "b0b6f41015f41d5d": "This is Q3-Lab. Your agent’s response is ready to read aloud.",
   "95be9183d2878d55": "Stop preview",
   "92d17671e6a4dff8": "Play preview",
   "3b7e02db063aee0c": [
@@ -23130,7 +23130,7 @@
   "1ed563e1ec14a8ef": "Pair this address so it keeps working without T3 Connect. The host lists this device under Sharing & access.",
   "621b9cb6cfa5b290": "Pair directly",
   "4d46008614db6682": "Connect to this environment through T3 Connect before pairing directly.",
-  "ca024a678c7e4c56": "Update Q3-lab on this environment to pair directly.",
+  "2718b5645a0b6b30": "Update Q3-Lab on this environment to pair directly.",
   "392aee0f679754d8": "You signed out of T3 Connect while pairing.",
   "7277ba8fdbec9bf4": "paired directly",
   "cae9a2562d292fb2": "Removed when you sign out of T3 Connect or switch accounts.",
@@ -23251,8 +23251,8 @@
   "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
   "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
-  "391800c96a58ef96": [["target"], " is not online in Q3-lab."],
-  "8fc09c2a6af9a721": "Start Q3-lab there, then reconnect to link without a pairing code.",
+  "1a40d1fccf5e90fe": [["target"], " is not online in Q3-Lab."],
+  "d0da300b11d3e83b": "Start Q3-Lab there, then reconnect to link without a pairing code.",
   "fa895ba7c209a3e5": [
     "Your session on ",
     {
@@ -23468,7 +23468,7 @@
     ]
   ],
   "c9dfe145a351c5d0": "Home Screen widget",
-  "3db260846ca9aaf9": "Home Screen widgets aren't supported on this platform. The next version of the Q3-lab phone app can add this widget.",
+  "f8e8828fb946821b": "Home Screen widgets aren't supported on this platform. The next version of the Q3-Lab phone app can add this widget.",
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [

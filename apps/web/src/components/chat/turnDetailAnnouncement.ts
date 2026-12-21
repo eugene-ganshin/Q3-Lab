@@ -201,7 +201,7 @@ export interface TurnDetailMemory {
 }
 
 /** The heading every agent message has in the timeline. */
-const MESSAGE_AUTHOR = "Q3-lab";
+const MESSAGE_AUTHOR = "Q3-Lab";
 
 /**
  * Decides which of the turn's messages and steps a screen reader hears next.

@@ -2,16 +2,14 @@ import type { Messages } from "./en";
 
 export const ru: Messages = {
   layout: {
-    defaultTitle: "Q3-lab",
-    defaultDescription: "Q3-lab. Открытый пульт управления ИИ-агентами для программирования.",
+    defaultTitle: "Q3-Lab",
+    defaultDescription: "Q3-Lab. Открытый пульт управления ИИ-агентами для программирования.",
     socialImageAlt:
-      "Q3-lab: открытый пульт управления ИИ-агентами для программирования. Claude Code, Codex, OpenCode, Grok Build, Muse Code и Antigravity.",
-    homeLabel: "Главная страница Q3-lab",
+      "Q3-Lab: открытый пульт управления ИИ-агентами для программирования. Claude Code, Codex, OpenCode, Grok Build, Muse Code и Antigravity.",
+    homeLabel: "Главная страница Q3-Lab",
     docs: "Документация",
     webApp: "Веб-версия",
     download: "Скачать",
-    starsLabel: "Поставить звезду Q3-lab на GitHub, звёзд: {stars}",
-    githubStars: "{stars} звёзд на GitHub",
     language: "Язык",
     mitLicensed: "Лицензия MIT",
     iosApp: "Приложение для iOS",
@@ -21,8 +19,8 @@ export const ru: Messages = {
     security: "Безопасность",
   },
   home: {
-    title: "Q3-lab | Открытый пульт управления ИИ-агентами для программирования",
-    description: "Q3-lab. Открытый пульт управления ИИ-агентами для программирования.",
+    title: "Q3-Lab | Открытый пульт управления ИИ-агентами для программирования",
+    description: "Q3-Lab. Открытый пульт управления ИИ-агентами для программирования.",
     heroTitle: ["Открытый пульт", "управления", "ИИ-агентами для кода."],
     heroSub:
       "Управляйте Claude Code, Codex, Antigravity, OpenCode, Grok Build и Muse Code из одного окна. Пользуйтесь своей подпиской. Форкайте всё целиком.",
@@ -33,14 +31,14 @@ export const ru: Messages = {
     downloadForAndroid: "Скачать для Android",
     sourceLink: "Украдите наш код (легально)",
     alsoOnPhone: "Есть и для телефона:",
-    screenshotAlt: "Q3-lab запускает субагентов Claude, Codex, Muse и Gemini в одном треде",
+    screenshotAlt: "Q3-Lab запускает субагентов Claude, Codex, Muse и Gemini в одном треде",
     endorsementsTitle: "Более {users} разработчиков не против",
     endorsementsSub: "Некоторые даже написали об этом в X.",
     endorsementsLabel: "Отзывы разработчиков",
     readPost: "Читать пост {handle} в X",
     harnessTitle: "Со своей подпиской",
     harnessBody:
-      "Q3-lab не перепродаёт токены. Подключайте Claude Code, Codex, Antigravity, OpenCode, Grok Build или Muse Code с учётными данными, которые у вас уже есть. Мы управляем агентами, тариф остаётся вашим.",
+      "Q3-Lab не перепродаёт токены. Подключайте Claude Code, Codex, Antigravity, OpenCode, Grok Build или Muse Code с учётными данными, которые у вас уже есть. Мы управляем агентами, тариф остаётся вашим.",
     googleSignIn: "Вход через Google",
     harnessPoints: [
       "Никакой перепродажи ключей. Никаких лимитов.",
@@ -48,7 +46,7 @@ export const ru: Messages = {
       "Новые агенты каждую неделю.",
     ],
     gitVisualLabel:
-      "Схема работы с Git в Q3-lab: просмотр диффа, коммит и пуш изменений, создание пул-реквеста.",
+      "Схема работы с Git в Q3-Lab: просмотр диффа, коммит и пуш изменений, создание пул-реквеста.",
     prReady: "Готово",
     prCommits: "3 коммита",
     viewDiff: "Открыть дифф",
@@ -69,12 +67,10 @@ export const ru: Messages = {
       { lead: "Добавьте агента.", rest: "Подключите свои инструменты, модели и сценарии." },
       { lead: "Выпустите свою сборку.", rest: "Хостите сами или распространяйте как свою." },
     ],
-    stars: "{stars} звёзд",
-    forkOnGithub: "Форкнуть на GitHub",
     browseSource: "Исходный код",
     ctaTitle: "Ваши агенты заслуживают лучшего, чем терминал.",
     ctaSub:
-      "Q3-lab бесплатный, открытый и быстрый. Установите его, подключите провайдера, которому уже платите, и агенты сразу возьмутся за дело.",
+      "Q3-Lab бесплатный, открытый и быстрый. Установите его, подключите провайдера, которому уже платите, и агенты сразу возьмутся за дело.",
     otherPlatforms: "Другие платформы",
   },
   download: {

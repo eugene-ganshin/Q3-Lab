@@ -24,7 +24,7 @@ const hostFlag = Flag.String("host").pipe(
 );
 export const baseDirFlag = Flag.String("base-dir").pipe(
   Flag.withDescription(
-    "Explicit Q3-lab data directory; runtime state is stored under userdata (equivalent to Q3LAB_HOME).",
+    "Explicit Q3-Lab data directory; runtime state is stored under userdata (equivalent to Q3LAB_HOME).",
   ),
   Flag.optional,
 );

@@ -237,9 +237,9 @@ describe("scoreThreadSearch", () => {
     expect(
       rankTitles("t3code", [
         thread("Fix sidebar lag", { ...busy, projectTitle: "t3code", branch: "t3code/sidebar" }),
-        thread("Q3-lab vs Gemini Token Volume", { projectTitle: "slophouse" }),
+        thread("Q3-Lab vs Gemini Token Volume", { projectTitle: "slophouse" }),
       ])[0],
-    ).toBe("Q3-lab vs Gemini Token Volume");
+    ).toBe("Q3-Lab vs Gemini Token Volume");
   });
 
   it("matches pull request numbers, branches, and projects with every token somewhere", () => {

@@ -411,8 +411,8 @@ export function linkPairingNotice(
       };
     case "offline":
       return {
-        title: resolve(msg`${{ target }} is not online in Q3-lab.`),
-        detail: resolve(msg("Start Q3-lab there, then reconnect to link without a pairing code.")),
+        title: resolve(msg`${{ target }} is not online in Q3-Lab.`),
+        detail: resolve(msg("Start Q3-Lab there, then reconnect to link without a pairing code.")),
         reconnect: true,
       };
   }

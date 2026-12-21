@@ -163,7 +163,7 @@ it.layer(NodeServices.layer)("q3lab install", (it) => {
       const windows = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
         provide(effect.pipe(Effect.provideService(HostProcess.Platform, "win32")));
       const desktopShim =
-        '@echo off\r\nrem Written by Q3-lab\r\n"C:\\Q3-lab\\Q3-lab.exe" "x" %*\r\n';
+        '@echo off\r\nrem Written by Q3-Lab\r\n"C:\\Q3-Lab\\Q3-Lab.exe" "x" %*\r\n';
       yield* fs.writeFileString(shim, desktopShim);
       const foreignShim = yield* windows(installCli()).pipe(Effect.flip);
       assert.include(foreignShim.message, "Another q3lab is already at");
@@ -188,7 +188,7 @@ it.layer(NodeServices.layer)("q3lab install", (it) => {
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
       // A PowerShell command for this window; the saved PATH is left to the user.
       assert.equal(windowsInstalled.pathCommand, `$env:Path += ';${path.join(root, "bin")}'`);
-      // A shim written through a junctioned Q3-lab home is still ours.
+      // A shim written through a junctioned Q3-Lab home is still ours.
       const olderExe = path.join(runtimeDir, "versions/0.0.1/q3lab.exe");
       yield* fs.writeFileString(olderExe, "");
       const junction = path.join(root, "junction");

@@ -44,7 +44,7 @@ export class DeviceToolchainInstallError extends Schema.TaggedError<DeviceToolch
 ) {
   override get message(): string {
     if (this.reason === "npm_not_found")
-      return "Device support needs npm, which is not on the Q3-lab server's PATH. Install npm (it comes with Node.js from nodejs.org), restart Q3-lab, then retry.";
+      return "Device support needs npm, which is not on the Q3-Lab server's PATH. Install npm (it comes with Node.js from nodejs.org), restart Q3-Lab, then retry.";
     const suffix = this.exitCode === undefined ? "" : ` (exit code ${this.exitCode})`;
     return `Installing ${this.tool} failed while ${this.step}${suffix}.`;
   }

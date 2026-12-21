@@ -273,8 +273,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "Q3-lab captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "Q3-lab reads project files you open in the desktop app.",
+      "Q3-Lab captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "Q3-Lab reads project files you open in the desktop app.",
   };
 }
 

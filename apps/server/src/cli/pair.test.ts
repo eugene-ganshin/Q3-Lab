@@ -394,7 +394,7 @@ describe("q3lab pair", () => {
         const rendered = String(
           typeof error === "object" && error !== null && "cause" in error ? error.cause : error,
         );
-        assert.include(rendered, "No running Q3-lab server found.");
+        assert.include(rendered, "No running Q3-Lab server found.");
         for (const subcommand of ["serve", "connect"]) {
           const { command } = yield* resolveHostCliCommand(subcommand, ["--base-dir", baseDir]);
           assert.include(rendered, `\`${command}\``);
@@ -434,7 +434,7 @@ describe("q3lab pair", () => {
           ),
         );
 
-        assert.include(String(error), "No running Q3-lab server found.");
+        assert.include(String(error), "No running Q3-Lab server found.");
         assert.notInclude(String(error), sharedHome);
         assert.deepEqual(NodeFS.readdirSync(NodePath.join(sharedHome, "userdata")), [
           "server-runtime.json",

@@ -1,19 +1,19 @@
 # MCP servers and skills
 
-Q3-lab can add MCP servers to the agent sessions on an environment and hide skills from its
+Q3-Lab can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. Add, edit and remove servers in **Settings → Tools**, or ask an agent to add one: it asks you
-for any key in a private card. Either way, a value marked **Secret** goes to Q3-lab's secret store,
+for any key in a private card. Either way, a value marked **Secret** goes to Q3-Lab's secret store,
 never into settings.json. You can also edit the environment's `<t3-home>/userdata/settings.json`
-(`~/.q3lab/userdata/settings.json` by default) yourself. Q3-lab reads the file as soon as it's saved.
+(`~/.q3lab/userdata/settings.json` by default) yourself. Q3-Lab reads the file as soon as it's saved.
 Agent sessions get the change when they next start.
 
 **Found in your agents** in Settings → Tools lists the servers Claude, Codex, Grok Build, Kiro,
 Antigravity and fx load from their own config files on that environment. **Add** copies one
-into Q3-lab's list, so every agent gets it. `${NAME}` references come along; keys and other values
-written into the agent's config don't, so the form asks for them again. Q3-lab never changes those
-files. A server that signs in with OAuth needs signing in again in Q3-lab.
+into Q3-Lab's list, so every agent gets it. `${NAME}` references come along; keys and other values
+written into the agent's config don't, so the form asks for them again. Q3-Lab never changes those
+files. A server that signs in with OAuth needs signing in again in Q3-Lab.
 
-If the file isn't valid JSON or holds a value Q3-lab can't read, Q3-lab runs on default settings
+If the file isn't valid JSON or holds a value Q3-Lab can't read, Q3-Lab runs on default settings
 until the file is fixed. The server log says what it couldn't read.
 
 ## MCP servers
@@ -35,14 +35,14 @@ works as written. Never put a key or token in this file. Name an environment var
 }
 ```
 
-Q3-lab fills in variables when an agent session starts, from the environment Q3-lab runs in. On
+Q3-Lab fills in variables when an agent session starts, from the environment Q3-Lab runs in. On
 macOS and Linux it also reads them from your login shell, so an `export` in your shell profile works
 for the desktop app too. A server that names a variable that isn't set is left out of the session,
 and the server log says which variable.
 
 A key an agent saved shows in the file as an empty value with `"valueRedacted": true`. Leave that
 line as it is to keep the key. Keys are stored under the server's name, so after renaming a server,
-ask an agent to set its keys again. Q3-lab reads a value you write as written: a key typed into the
+ask an agent to set its keys again. Q3-Lab reads a value you write as written: a key typed into the
 file reaches the server as written. Header values and OAuth client secrets show hidden in the app,
 and the next settings save moves them to the secret store.
 
@@ -66,18 +66,18 @@ agent like any other key:
 }
 ```
 
-With **Settings → Labs → MCP gateway** on, Q3-lab signs in to such servers itself, and every agent
-that gets your servers reaches them through Q3-lab, which keeps the sign-in out of the agent's
+With **Settings → Labs → MCP gateway** on, Q3-Lab signs in to such servers itself, and every agent
+that gets your servers reaches them through Q3-Lab, which keeps the sign-in out of the agent's
 config. With it off, only Claude and Codex use `oauth`; other agents connect without it.
 
 Set `"enabled": false` on a server to switch it off without removing it. The names `t3-code` and
-`t3-code-direct` are taken by Q3-lab's own servers.
+`t3-code-direct` are taken by Q3-Lab's own servers.
 
-These servers come on top of the ones each agent loads from its own config, which Q3-lab never
+These servers come on top of the ones each agent loads from its own config, which Q3-Lab never
 edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and Antigravity) get
 them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
-Q3-lab signed in to through the MCP gateway. OpenCode 1.x gets
-them only when Q3-lab starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
+Q3-Lab signed in to through the MCP gateway. OpenCode 1.x gets
+them only when Q3-Lab starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
 ## Skills

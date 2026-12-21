@@ -129,7 +129,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.quantron.Q3Lab/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "Q3LAB_HOME='/home/alice/.q3lab-desktop'");
-        assert.include(identity.desktopEntry ?? "", "Name=Q3-lab (Beta)");
+        assert.include(identity.desktopEntry ?? "", "Name=Q3-Lab (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/q3lab;");
         assert.include(
           identity.desktopEntry ?? "",

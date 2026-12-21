@@ -1,12 +1,12 @@
-import { GITHUB_REPOSITORY_URL } from "./site";
+import { REPOSITORY_URL } from "./site";
 
 export const SITE_ORIGIN = import.meta.env.SITE ?? "https://t3.codes";
-export const SITE_NAME = "Q3-lab";
+export const SITE_NAME = "Q3-Lab";
 export const SITE_TAGLINE = "The open-source control plane for coding agents";
 
 // The canonical set of official properties. Search engines and AI answer engines read `sameAs`
 // to tie an entity to its real homes, which is the signal a look-alike domain cannot copy.
-export const OFFICIAL_PROFILES = [GITHUB_REPOSITORY_URL] as const;
+export const OFFICIAL_PROFILES = [REPOSITORY_URL] as const;
 
 export type JsonLd = Record<string, unknown>;
 
@@ -19,10 +19,10 @@ export const absoluteUrl = (pathname: string): string => new URL(pathname, SITE_
 export const organizationJsonLd = (): JsonLd => ({
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
-  name: "Q3-lab contributors",
+  name: "Q3-Lab contributors",
   url: SITE_ORIGIN,
   logo: absoluteUrl("/apple-touch-icon.png"),
-  sameAs: [GITHUB_REPOSITORY_URL],
+  sameAs: [REPOSITORY_URL],
 });
 
 export const websiteJsonLd = (): JsonLd => ({

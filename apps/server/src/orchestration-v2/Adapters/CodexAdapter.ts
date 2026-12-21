@@ -2045,7 +2045,7 @@ const CODEX_THREAD_ENV_CONFIG_KEY = `shell_environment_policy.set.${PortScanner.
 
 /**
  * One app-server serves every Codex thread on an instance, so each frame is routed to the
- * Q3-lab thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
+ * Q3-Lab thread it belongs to. Frames tied to no thread, such as `initialize`, go to the global log.
  */
 function makeCodexProtocolThreadRouter() {
   const threadIdsByNativeId = new Map<string, ThreadId>();
@@ -7381,7 +7381,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                         context,
                         `mcp-approval-save-failed:${artifacts.request.id}`,
                         "Tool approval not saved",
-                        `Approved ${projectApproval.tool} for this call only. Q3-lab couldn't save the project approval and will ask again next time.`,
+                        `Approved ${projectApproval.tool} for this call only. Q3-Lab couldn't save the project approval and will ask again next time.`,
                         "warning",
                       ),
                   }),
@@ -10858,7 +10858,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                   catch: () =>
                     new ProviderMcpSignInError({
                       server,
-                      detail: `Codex returned a sign-in page for ${server} that Q3-lab can't open.`,
+                      detail: `Codex returned a sign-in page for ${server} that Q3-Lab can't open.`,
                     }),
                 });
                 const redirectUri = params.get("redirect_uri");

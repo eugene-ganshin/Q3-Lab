@@ -117,7 +117,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
     if (reserved !== undefined) {
       return {
         ok: false,
-        message: `Pi launch argument '${reserved}' is controlled by Q3-lab and cannot be overridden.`,
+        message: `Pi launch argument '${reserved}' is controlled by Q3-Lab and cannot be overridden.`,
       };
     }
     if (arg === "--") {
@@ -151,7 +151,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
       continue;
     }
     if (arg.startsWith("-")) {
-      return { ok: false, message: `Pi launch argument '${arg}' is not supported by Q3-lab.` };
+      return { ok: false, message: `Pi launch argument '${arg}' is not supported by Q3-Lab.` };
     }
     return {
       ok: false,

@@ -292,7 +292,7 @@ export function ServerUpdateSection(props: {
         ? m(msg("Installing update…"))
         : m(msg("Downloading update…"))
     : props.outdated && release === null
-      ? m(msg`This app needs a newer version of ${{ product: "Q3-lab" }} on this machine.`)
+      ? m(msg`This app needs a newer version of ${{ product: "Q3-Lab" }} on this machine.`)
       : release === null
         ? null
         : release.targetVersion === null
@@ -300,7 +300,7 @@ export function ServerUpdateSection(props: {
           : m(msg`Version ${{ version: release.targetVersion }} is available.`);
 
   return (
-    <GroupedSection title="Q3-lab">
+    <GroupedSection title="Q3-Lab">
       <TextBlock
         title={version === null ? m(msg("Update required")) : m(msg`Version ${{ version }}`)}
         lines={[

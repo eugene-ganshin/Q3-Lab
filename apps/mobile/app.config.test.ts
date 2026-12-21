@@ -38,7 +38,7 @@ it.each([
     expect(config.android?.package).toBe(identifier);
     expect(config.scheme).toBe(scheme);
     expect(config.updates?.enabled).toBe(false);
-    // Q3-lab has its own deep links. The upstream hosted client belongs to T3 Code.
+    // Q3-Lab has its own deep links. The upstream hosted client belongs to T3 Code.
     const host = new URL(DEFAULT_HOSTED_APP_URL).host;
     expect(config.ios?.associatedDomains).not.toContain(`applinks:${host}`);
     expect(appleAppSiteAssociation.applinks.details[0]?.appIDs).toContain(

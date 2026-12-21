@@ -104,10 +104,10 @@ function museFailureDetail(cause: unknown): string {
   if (error?.quota !== undefined || isMuseUsageLimitFailure(error?.message))
     return "Muse Code usage limit reached. Try again after it resets.";
   if (error?.kind === "authRequired")
-    return "Muse Code is not signed in. Run `muse login` on this Q3-lab server host.";
+    return "Muse Code is not signed in. Run `muse login` on this Q3-Lab server host.";
   if (error?.kind === "modelError")
     return "Muse Code's model request failed. Try again or choose another Muse model.";
-  return "Muse Code text generation failed. Check Muse login and availability on this Q3-lab server host.";
+  return "Muse Code text generation failed. Check Muse login and availability on this Q3-Lab server host.";
 }
 
 async function generateMuseText(
@@ -150,7 +150,7 @@ async function generateMuseText(
       await host.connection.command("userInput/cancel", {
         sessionId,
         userInputId: request.userInputId,
-        reason: "Q3-lab text generation cannot request user input.",
+        reason: "Q3-Lab text generation cannot request user input.",
       });
     }
   };
@@ -199,7 +199,7 @@ async function generateMuseText(
   });
   host.connection.onProtocolError(rejectCompletion);
   host.connection.onServerRequest(async () => {
-    const error = new Error("Q3-lab text generation cannot approve interactive requests.");
+    const error = new Error("Q3-Lab text generation cannot approve interactive requests.");
     rejectCompletion(error);
     throw error;
   });

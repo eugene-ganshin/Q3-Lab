@@ -149,13 +149,13 @@ it.effect.each([
     expect(result.loads).toEqual([LOAD]);
     expect(result.profile).toBe(input.written);
     expect(result.output).toContain(input.said);
-    expect(result.output).toContain("This host is ready for Q3-lab's browser.");
+    expect(result.output).toContain("This host is ready for Q3-Lab's browser.");
   }),
 );
 
 const OAUTH_URL = "https://github.com/login/device?code=AB&next=/";
 const inThread = (url: string) =>
-  `Opened in Q3-lab's browser. If the page does not load, use this URL: ${url}`;
+  `Opened in Q3-Lab's browser. If the page does not load, use this URL: ${url}`;
 const onHost = (url: string) =>
   `Opened in this host's default browser. If no page opens, use this URL: ${url}`;
 const nowhere = (url: string) => `No browser could open the page. Use this URL: ${url}`;

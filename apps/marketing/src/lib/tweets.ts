@@ -120,7 +120,7 @@ export const tweets = [
   },
   {
     handle: "tannerlinsley",
-    content: "I would just use Q3-lab at that point and contribute back.",
+    content: "I would just use Q3-Lab at that point and contribute back.",
     link: "https://x.com/tannerlinsley/status/2035067912659341399",
   },
   {

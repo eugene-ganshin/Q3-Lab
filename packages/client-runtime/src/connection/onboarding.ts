@@ -304,7 +304,7 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
       }
       if (!supportsDirectPairing(prepared.descriptor)) {
         return yield* directPairingError(
-          msg("Update Q3-lab on this environment to pair directly."),
+          msg("Update Q3-Lab on this environment to pair directly."),
         );
       }
       return yield* executeConnectedEnvironmentHttpRequest({

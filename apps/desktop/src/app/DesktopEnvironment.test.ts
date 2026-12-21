@@ -13,9 +13,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/Q3-lab.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Q3-Lab.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/Q3-lab.app/Contents/Resources",
+  resourcesPath: "/Applications/Q3-Lab.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 

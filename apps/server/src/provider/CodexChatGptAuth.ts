@@ -634,7 +634,7 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
               ? { prompt: "consent" }
               : {}),
           }
-        : { agent_name_hint: "Q3-lab" }),
+        : { agent_name_hint: "Q3-Lab" }),
       ext_agent_host_id: hostId,
       response_type: "code",
       redirect_uri: redirectUri,

@@ -1,4 +1,4 @@
-import { REPOSITORY as GITHUB_STAR_PROMPT_REPOSITORY } from "@t3tools/shared/product";
+import { GITHUB_RELEASE_REPOSITORY as GITHUB_STAR_PROMPT_REPOSITORY } from "@t3tools/shared/product";
 import { type EnvironmentId, SourceControlProviderKind } from "@t3tools/contracts";
 
 // The GitHub star prompt's rules, shared by every client: when to ask, what counts as a

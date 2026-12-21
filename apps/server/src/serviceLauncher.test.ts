@@ -679,7 +679,7 @@ process.exit(0);
   );
 
   it.effect(
-    "waits without exiting and restarts once the other owner releases the Q3-lab home",
+    "waits without exiting and restarts once the other owner releases the Q3-Lab home",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -717,7 +717,7 @@ process.exit(0);
           {
             stateDirOwnerPollMs: 10,
             writeLog: (line) => {
-              if (line.includes("owns this Q3-lab home")) refused.resolve();
+              if (line.includes("owns this Q3-Lab home")) refused.resolve();
             },
             onChildSpawn: (child) => {
               spawnCount += 1;
@@ -801,7 +801,7 @@ process.exit(0);
           {
             stateDirOwnerPollMs: 10,
             writeLog: (line) => {
-              if (line.includes("owns this Q3-lab home")) refused.resolve();
+              if (line.includes("owns this Q3-Lab home")) refused.resolve();
             },
             onChildSpawn: (child) => {
               child.on("message", (message) => {

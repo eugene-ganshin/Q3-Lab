@@ -63,12 +63,12 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another q3lab at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Q3-lab's.`,
+        msg`Another q3lab at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Q3-Lab's.`,
       )
     : state.wslDistro !== undefined
       ? !installed
         ? resolve(
-            msg`Run Q3-lab's CLI as \`q3lab\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
+            msg`Run Q3-Lab's CLI as \`q3lab\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
           )
         : state.onPath
           ? resolve(
@@ -78,7 +78,7 @@ export function CliCommandSettingsRow() {
               msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`q3lab\`.`,
             )
       : !installed
-        ? resolve(msg("Run Q3-lab's CLI as `q3lab` from any terminal."))
+        ? resolve(msg("Run Q3-Lab's CLI as `q3lab` from any terminal."))
         : state.onPath
           ? resolve(
               msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,

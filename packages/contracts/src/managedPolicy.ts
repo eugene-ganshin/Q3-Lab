@@ -152,7 +152,7 @@ export type ManagedPolicySummary = typeof ManagedPolicySummary.Type;
 
 /** The message every surface shows when the policy stops an update. */
 export function managedUpdatesMessage(organization: string): string {
-  return `${organization} manages Q3-lab updates.`;
+  return `${organization} manages Q3-Lab updates.`;
 }
 
 /** The message when the policy allows only stable releases. */

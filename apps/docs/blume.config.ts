@@ -30,24 +30,23 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "Q3-lab Docs",
+  title: "Q3-Lab Docs",
   description:
-    "How to install, use, and run Q3-lab, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Q3-lab", href: "https://github.com/eugene-ganshin/q3-lab" },
-  github: { owner: "eugene-ganshin", repo: "q3-lab", dir: "apps/docs" },
+    "How to install, use, and run Q3-Lab, the open-source control plane for coding agents.",
+  logo: { image: "/logo.svg", text: "Q3-Lab", href: "https://gitverse.ru/quantron/q3lab" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://github.com/eugene-ganshin/q3-lab", label: "Source" }],
-    // The footer lists GitHub as a text link, like t3.codes.
+    actions: [{ href: "https://gitverse.ru/quantron/q3lab", label: "Source" }],
+    // The footer lists GitVerse as a text link, like t3.codes.
     repo: false,
   },
   // Mirrors the t3.codes footer in apps/marketing/src/layouts/Layout.astro.
   footer: {
     copyright: `© ${new Date().getFullYear()} T3 Tools Inc · MIT licensed`,
     links: [
-      { label: "GitHub", href: "https://github.com/eugene-ganshin/q3-lab" },
+      { label: "GitVerse", href: "https://gitverse.ru/quantron/q3lab" },
       { label: "Discord", href: "https://discord.gg/jn4EGJjrvv" },
       { label: "Download", href: "https://t3.codes/download" },
       {

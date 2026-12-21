@@ -4,7 +4,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/eugene-ganshin/q3-lab",
+    "url": "https://gitverse.ru/quantron/q3lab",
     "directory": "apps/server"
   },
   "bin": {

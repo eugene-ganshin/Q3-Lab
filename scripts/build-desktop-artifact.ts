@@ -2903,8 +2903,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    ? "Q3-lab (Nightly)"
-    : (desktopPackageJson.productName ?? "Q3-lab");
+    ? "Q3-Lab (Nightly)"
+    : (desktopPackageJson.productName ?? "Q3-Lab");
 }
 
 export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
@@ -2928,7 +2928,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/prepare-server-compile-cache.cjs"),
     appId: DESKTOP_APP_ID,
     productName: resolveDesktopProductName(version),
-    artifactName: "Q3-lab-${version}-${arch}.${ext}",
+    artifactName: "Q3-Lab-${version}-${arch}.${ext}",
     electronLanguages: [...DESKTOP_ELECTRON_LANGUAGES],
     // runAsNode stays on: the app starts its server, helpers and the `q3lab` shim by running this
     // binary as Node, and that mode still accepts inspector flags.
@@ -2998,23 +2998,23 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
         // macOS 26 offers Messages/Mail codes in every text field unless opted out.
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
         NSLocalNetworkUsageDescription:
-          "Q3-lab connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
+          "Q3-Lab connects to devices on your local network for remote environments and commands run by terminals and coding agents.",
         NSCalendarsUsageDescription:
-          "Commands you run in Q3-lab may need access to your calendars.",
+          "Commands you run in Q3-Lab may need access to your calendars.",
         NSCalendarsFullAccessUsageDescription:
-          "Commands you run in Q3-lab may need to read and write your calendar events.",
+          "Commands you run in Q3-Lab may need to read and write your calendar events.",
         NSCalendarsWriteOnlyAccessUsageDescription:
-          "Commands you run in Q3-lab may need to add events to your calendars.",
+          "Commands you run in Q3-Lab may need to add events to your calendars.",
         NSScreenCaptureUsageDescription:
-          "Q3-lab captures the active window when you use the window capture shortcut.",
+          "Q3-Lab captures the active window when you use the window capture shortcut.",
         NSCameraUsageDescription:
-          "Q3-lab lets commands run by terminals and coding agents use the camera.",
+          "Q3-Lab lets commands run by terminals and coding agents use the camera.",
         NSMicrophoneUsageDescription:
-          "Q3-lab lets commands run by terminals and coding agents use the microphone.",
+          "Q3-Lab lets commands run by terminals and coding agents use the microphone.",
         NSAppleEventsUsageDescription:
-          "Q3-lab lets commands run by terminals and coding agents control other apps.",
+          "Q3-Lab lets commands run by terminals and coding agents control other apps.",
         NSSpeechRecognitionUsageDescription:
-          "Q3-lab transcribes your dictation on this Mac when you choose Apple Speech.",
+          "Q3-Lab transcribes your dictation on this Mac when you choose Apple Speech.",
         // macOS lists an app under Default web browser only when it opens web
         // pages as documents as well as http and https links (see protocols).
         CFBundleDocumentTypes: [
@@ -3028,7 +3028,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       },
       protocols: [
         {
-          name: "Q3-lab",
+          name: "Q3-Lab",
           schemes: ["q3lab", "q3lab-dev"],
         },
         {
@@ -3081,7 +3081,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       maintainer: "T3 Tools <hello@t3.codes>",
       protocols: [
         {
-          name: "Q3-lab",
+          name: "Q3-Lab",
           schemes: ["q3lab", "q3lab-dev"],
         },
       ],
@@ -3096,7 +3096,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     if (buildConfig.publish) {
       buildConfig.appImage = {
         artifactName:
-          updateChannel === "nightly" ? "Q3-lab-Nightly-${arch}.${ext}" : "Q3-lab-${arch}.${ext}",
+          updateChannel === "nightly" ? "Q3-Lab-Nightly-${arch}.${ext}" : "Q3-Lab-${arch}.${ext}",
       };
     }
     buildConfig.deb = {
@@ -4204,7 +4204,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     private: true,
     packageManager: rootPackageJson.packageManager,
     description:
-      "Q3-lab is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
+      "Q3-Lab is an open-source desktop app for coding agents. Work with your existing agent subscriptions, review code changes, and run commands in your projects. Connect from desktop, web, or mobile to continue working remotely.",
     license: "MIT",
     homepage: "https://t3.codes",
     author: "T3 Tools",
@@ -4531,7 +4531,7 @@ const buildDesktopArtifactCli = Command.make("build-desktop-artifact", {
     Flag.optional,
   ),
 }).pipe(
-  Command.withDescription("Build a desktop artifact for Q3-lab."),
+  Command.withDescription("Build a desktop artifact for Q3-Lab."),
   Command.withHandler((input) => Effect.flatMap(resolveBuildOptions(input), buildDesktopArtifact)),
 );
 

@@ -249,7 +249,7 @@ describe("DesktopClerk", () => {
           revealed.resolve();
         }),
     } as unknown as ElectronWindow.ElectronWindow["Service"];
-    const launcher = { stageLabel: "Dev", execPath: "/opt/Q3-lab/q3lab" };
+    const launcher = { stageLabel: "Dev", execPath: "/opt/Q3-Lab/q3lab" };
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
@@ -392,7 +392,7 @@ describe("DesktopClerk", () => {
     } as unknown as ElectronWindow.ElectronWindow["Service"];
     const nightly = {
       stageLabel: "Nightly",
-      execPath: NodePath.join(clerkStateDir, "Q3-lab (Nightly)"),
+      execPath: NodePath.join(clerkStateDir, "Q3-Lab (Nightly)"),
     };
 
     return Effect.gen(function* () {

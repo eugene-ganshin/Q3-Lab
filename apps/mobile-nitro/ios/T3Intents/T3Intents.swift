@@ -21,7 +21,7 @@ struct OpenThreadIntent: OpenIntent {
 
 struct SendMessageIntent: AppIntent {
   static let title: LocalizedStringResource = "Send Message to Agent"
-  static let description = IntentDescription("Send a message to an agent's thread in Q3-lab.")
+  static let description = IntentDescription("Send a message to an agent's thread in Q3-Lab.")
   static let openAppWhenRun = true
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
@@ -53,7 +53,7 @@ struct SendMessageIntent: AppIntent {
 
 struct NewChatIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Chat"
-  static let description = IntentDescription("Start a new agent chat in a Q3-lab project.")
+  static let description = IntentDescription("Start a new agent chat in a Q3-Lab project.")
   static let openAppWhenRun = true
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
@@ -78,7 +78,7 @@ struct NewChatIntent: AppIntent {
 
 struct RunScheduledTaskIntent: AppIntent {
   static let title: LocalizedStringResource = "Run Scheduled Task"
-  static let description = IntentDescription("Run a Q3-lab scheduled task now.")
+  static let description = IntentDescription("Run a Q3-Lab scheduled task now.")
   static let openAppWhenRun = true
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
@@ -107,7 +107,7 @@ struct RunScheduledTaskIntent: AppIntent {
 /// Answers from the catalog the app last published, so it works without opening the app.
 struct CheckAgentsIntent: AppIntent {
   static let title: LocalizedStringResource = "Check Agents"
-  static let description = IntentDescription("Hear what your Q3-lab agents are doing.")
+  static let description = IntentDescription("Hear what your Q3-Lab agents are doing.")
   // The summary names threads, so it is not read out on a locked device.
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 

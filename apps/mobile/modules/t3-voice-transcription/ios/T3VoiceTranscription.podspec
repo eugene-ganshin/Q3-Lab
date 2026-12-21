@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   s.name = 'T3VoiceTranscription'
   s.version = '1.0.0'
-  s.summary = 'Local recording conversion for Q3-lab dictation.'
+  s.summary = 'Local recording conversion for Q3-Lab dictation.'
   s.author = 'T3 Tools'
   s.homepage = 'https://t3tools.com'
   s.platform = :ios, '18.0'
